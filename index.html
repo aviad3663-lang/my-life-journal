@@ -22,11 +22,10 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
 
-      /* סדר וצבעי 4 הנושאים של הרשומות */
-      --cat-plan: #3b82f6;       /* 1. תכנון אירועים - כחול */
-      --cat-experience: #10b981; /* 2. חוויות וזכרונות - ירוק */
-      --cat-thought: #a855f7;    /* 3. מחשבות - סגול */
-      --cat-insight: #f59e0b;    /* 4. תובנות - זהב/ענבר */
+      --cat-plan: #3b82f6;
+      --cat-experience: #10b981;
+      --cat-thought: #a855f7;
+      --cat-insight: #f59e0b;
 
       --time-morning: rgba(245, 158, 11, 0.16);
       --time-morning-border: #f59e0b;
@@ -75,7 +74,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1360px;
       background: var(--bg-overlay);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -296,7 +295,7 @@
       gap: 10px;
     }
 
-    /* ===== 8. יומן פרוס מול העיניים + פס תאריך קומפקטי וייחודי ===== */
+    /* ===== 8. יומן ===== */
     .journal-top-composer {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.98));
       border: 1.5px solid rgba(16, 185, 129, 0.45);
@@ -371,7 +370,6 @@
       margin-bottom: 12px;
     }
 
-    /* פס תאריך קטן יותר, צר יותר וייחודי (טורקיז-כסף) שלא מתבלבל עם כחול של "תכנון אירועים" */
     .journal-day-banner {
       display: flex;
       justify-content: space-between;
@@ -418,7 +416,7 @@
     .cat-thought .entry-badge { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; }
     .cat-insight .entry-badge { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
 
-    /* ===== 9. חלונית כתיבה ומסמכים לפי נושאים (כתיבה ישירה לחלון הגדול + הוספה לרשימה + עריכה) ===== */
+    /* ===== 9. חלונית כתיבה ומסמכים + פרויקטים ===== */
     .workspace-split-layout {
       display: grid;
       grid-template-columns: 245px 1fr;
@@ -434,25 +432,27 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .sidebar-topic-btn {
       width: 100%;
       text-align: right;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.18s ease;
     }
+    .sidebar-topic-btn:hover { transform: translateX(-2px); }
     .sidebar-topic-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.35));
-      border-color: #38bdf8;
       color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .workspace-main-panel {
@@ -463,6 +463,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .doc-composer-box {
@@ -507,7 +508,7 @@
     .topic-note-title { font-size: 0.96rem; font-weight: 800; color: #f8fafc; }
     .topic-note-body { font-size: 0.88rem; color: #cbd5e1; white-space: pre-wrap; line-height: 1.6; }
 
-    /* ===== סרגל ניווט תחתון: פתקים (הכי ימין) | לוח | בית (באמצע) | פרויקטים | יומן (הכי שמאל) ===== */
+    /* ===== סרגל ניווט תחתון ===== */
     .bottom-dock {
       position: fixed;
       bottom: 12px;
@@ -567,7 +568,212 @@
     .project-task-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 7px; padding: 6px 9px; font-size: 0.84rem; }
     .project-task-input { width: 100%; background: rgba(0, 0, 0, 0.35); border: 1px dashed #64748b; border-radius: 6px; padding: 7px 10px; color: #fff; font-size: 0.82rem; outline: none; }
 
-    /* סגנונות לוחות ורכיבים נוספים */
+    /* ===== לוח מעקב כושר ובריאות חודשי ===== */
+    .fitness-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .fitness-stat-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .fitness-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .fitness-day-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 4px;
+      min-height: 66px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .fitness-day-cell:hover { border-color: #34d399; }
+    .fitness-day-cell.planned {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
+    }
+    .fitness-day-cell.done {
+      background: rgba(16, 185, 129, 0.30);
+      border: 2px solid #10b981;
+      color: #a7f3d0;
+    }
+
+    /* ===== לוח בישול ואפייה ===== */
+    .cooking-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .cooking-columns { grid-template-columns: 1fr; } }
+    .cooking-col-box {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .recipe-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 4px solid #f97316;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .recipe-img-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    /* ===== לשונית יצירות נפתחת ===== */
+    .creations-drawer-box {
+      background: rgba(236, 72, 153, 0.10);
+      border: 1.5px solid rgba(236, 72, 153, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideDown 0.22s ease;
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .creations-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .creation-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ===== 2. תצוגה שבועית + חלונית בלוקים בצד ואנימציה ===== */
+    .weekly-builder-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .weekly-builder-layout.palette-closed {
+      grid-template-columns: 1fr;
+    }
+    .weekly-builder-layout.palette-closed .weekly-blocks-sidebar {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      .weekly-builder-layout { grid-template-columns: 1fr; }
+    }
+
+    .weekly-blocks-sidebar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 675px;
+      overflow-y: auto;
+    }
+
+    .sched-block-chip {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      user-select: none;
+    }
+    .sched-block-chip:hover {
+      transform: translateX(-3px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .flying-block-clone {
+      position: fixed;
+      z-index: 300000;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes blockPopIn {
+      0% { transform: scale(0.75); opacity: 0.2; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .timeline-event-block.just-added {
+      animation: blockPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .weekly-timeline-wrapper { display: flex; flex-direction: column; border: 1px solid var(--card-border); border-radius: 14px; background: rgba(15, 23, 42, 0.8); overflow: hidden; }
+    .weekly-timeline-header-row { display: flex; border-bottom: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.04); overflow-y: hidden; scrollbar-gutter: stable; }
+    .weekly-time-gutter-header { width: 65px; flex-shrink: 0; border-left: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.76rem; color: #94a3b8; }
+    .weekly-day-headers-grid, .weekly-days-columns-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; }
+    .weekly-day-header-cell { padding: 10px 4px; text-align: center; border-left: 1px solid rgba(255, 255, 255, 0.06); }
+    .weekly-day-header-cell.today { background: rgba(56, 189, 248, 0.15); }
+    .weekly-day-header-cell .day-name { font-size: 0.92rem; font-weight: 800; }
+    .weekly-day-header-cell .day-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+    .weekly-timeline-scroll { height: 600px; overflow-y: auto; position: relative; display: flex; scrollbar-gutter: stable; }
+    .weekly-time-gutter { width: 65px; flex-shrink: 0; border-left: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.25); position: relative; }
+    .weekly-hour-marker { height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.74rem; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; }
+    .weekly-day-column { position: relative; border-left: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; }
+    .weekly-day-column.drag-over { background: rgba(56, 189, 248, 0.14); }
+    .weekly-grid-line { height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .weekly-grid-line.period-morning, .weekly-hour-marker.period-morning { background: rgba(245, 158, 11, 0.09); }
+    .weekly-grid-line.period-afternoon, .weekly-hour-marker.period-afternoon { background: rgba(56, 189, 248, 0.08); }
+    .weekly-grid-line.period-evening, .weekly-hour-marker.period-evening { background: rgba(139, 92, 246, 0.12); }
+    .period-label { font-size: 0.66rem; font-weight: 800; }
+    .period-morning .period-label { color: #fbbf24; }
+    .period-afternoon .period-label { color: #38bdf8; }
+    .period-evening .period-label { color: #c4b5fd; }
+    .timeline-event-block { position: absolute; border-radius: 7px; padding: 4px 6px; color: #fff; font-size: 0.78rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1.5px solid rgba(255, 255, 255, 0.35); z-index: 5; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+    .timeline-event-time { font-size: 0.66rem; font-weight: 800; opacity: 0.92; }
+    .timeline-event-title { font-weight: 800; line-height: 1.2; word-break: break-word; }
+    .timeline-event-detail { font-size: 0.68rem; opacity: 0.92; margin-top: 2px; line-height: 1.15; word-break: break-word; }
+
+    /* שאר הרכיבים */
     .goal-item.done, .quick-task-item.done, .sem-goal-box.done, .project-task-item.done {
       background: rgba(34, 197, 94, 0.18) !important;
       border: 1px solid rgba(34, 197, 94, 0.5) !important;
@@ -607,30 +813,6 @@
 
     .entry-img-thumb { width: 80px; height: 60px; object-fit: cover; border-radius: 6px; margin-top: 6px; cursor: pointer; border: 1px solid var(--card-border); }
     .doc-link-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: 700; align-self: flex-start; }
-
-    .weekly-timeline-wrapper { display: flex; flex-direction: column; border: 1px solid var(--card-border); border-radius: 14px; background: rgba(15, 23, 42, 0.8); overflow: hidden; }
-    .weekly-timeline-header-row { display: flex; border-bottom: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.04); overflow-y: hidden; scrollbar-gutter: stable; }
-    .weekly-time-gutter-header { width: 65px; flex-shrink: 0; border-left: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.76rem; color: #94a3b8; }
-    .weekly-day-headers-grid, .weekly-days-columns-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; }
-    .weekly-day-header-cell { padding: 10px 4px; text-align: center; border-left: 1px solid rgba(255, 255, 255, 0.06); }
-    .weekly-day-header-cell.today { background: rgba(56, 189, 248, 0.15); }
-    .weekly-day-header-cell .day-name { font-size: 0.92rem; font-weight: 800; }
-    .weekly-day-header-cell .day-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
-    .weekly-timeline-scroll { height: 600px; overflow-y: auto; position: relative; display: flex; scrollbar-gutter: stable; }
-    .weekly-time-gutter { width: 65px; flex-shrink: 0; border-left: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.25); position: relative; }
-    .weekly-hour-marker { height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.74rem; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; }
-    .weekly-day-column { position: relative; border-left: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; }
-    .weekly-grid-line { height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-    .weekly-grid-line.period-morning, .weekly-hour-marker.period-morning { background: rgba(245, 158, 11, 0.09); }
-    .weekly-grid-line.period-afternoon, .weekly-hour-marker.period-afternoon { background: rgba(56, 189, 248, 0.08); }
-    .weekly-grid-line.period-evening, .weekly-hour-marker.period-evening { background: rgba(139, 92, 246, 0.12); }
-    .period-label { font-size: 0.66rem; font-weight: 800; }
-    .period-morning .period-label { color: #fbbf24; }
-    .period-afternoon .period-label { color: #38bdf8; }
-    .period-evening .period-label { color: #c4b5fd; }
-    .timeline-event-block { position: absolute; border-radius: 6px; padding: 4px 6px; color: #fff; font-size: 0.78rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); z-index: 5; cursor: pointer; }
-    .timeline-event-time { font-size: 0.68rem; font-weight: 800; }
-    .timeline-event-title { font-weight: 700; line-height: 1.25; word-break: break-word; }
 
     .month-day-preview-bar { background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98)); border: 1.5px solid #38bdf8; border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; }
     .preview-bar-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 8px; }
@@ -905,7 +1087,7 @@
       </div>
     </div>
 
-    <!-- 8. יומן (היום והעבר בלבד, תאריך עברי ללא שנה, מעבר חודשים מודגש, פס יום צר וייחודי) -->
+    <!-- 8. יומן -->
     <div id="viewJournal" class="view-container">
       <div class="journal-top-composer">
         <div class="journal-composer-meta">
@@ -948,7 +1130,7 @@
       <div id="journalArchiveContainer"></div>
     </div>
 
-    <!-- 9. חלונית כתיבה ומסמכים לפי נושאים (כתיבה לחלון הגדול + הוספה לרשימה + עריכה) -->
+    <!-- 9. חלונית כתיבה ומסמכים לפי נושאים -->
     <div id="viewDocs" class="view-container">
       <div class="workspace-split-layout">
         <aside class="workspace-sidebar">
@@ -1018,25 +1200,41 @@
       </div>
     </div>
 
-    <!-- 2. תצוגה שבועית -->
+    <!-- 2. תצוגה שבועית + חלונית בלוקים לבניית לו"ז בצד -->
     <div id="viewWeekly" class="view-container">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <div>
             <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה</h3>
-            <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על כל יום להוספת פגישה/שיעור שנמתחים במדויק</div>
+            <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על בלוק מימין (או גרור אותו ליום ושעה) כדי לשבץ אותו בלו"ז עם פירוט</div>
           </div>
-          <button class="btn-primary" onclick="openAddWeeklyEventDialog()" style="padding:5px 12px; font-size:0.8rem;">+ הוסף אירוע/שיעור</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-tool" onclick="toggleWeeklyBlocksPalette()">🧱 הצג/הסתר תבנית בלוקים</button>
+            <button class="btn-primary" onclick="openAddWeeklyEventDialog()" style="padding:5px 12px; font-size:0.8rem;">+ אירוע חופשי</button>
+          </div>
         </div>
 
-        <div class="weekly-timeline-wrapper">
-          <div class="weekly-timeline-header-row">
-            <div class="weekly-time-gutter-header">שעה</div>
-            <div class="weekly-day-headers-grid" id="weeklyDayHeadersGrid"></div>
-          </div>
-          <div class="weekly-timeline-scroll" id="weeklyTimelineScroll">
-            <div class="weekly-time-gutter" id="weeklyTimeGutter"></div>
-            <div class="weekly-days-columns-grid" id="weeklyDaysColumnsGrid"></div>
+        <div class="weekly-builder-layout" id="weeklyBuilderLayout">
+          <!-- חלונית בלוקים בצד -->
+          <aside class="weekly-blocks-sidebar">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:6px;">
+              <strong style="color:#7dd3fc; font-size:0.92rem;">🧱 בלוקים לבניית לו"ז</strong>
+              <button class="btn-tool" style="padding:2px 7px; font-size:0.72rem;" onclick="promptAddCustomScheduleBlock()">+ חדש</button>
+            </div>
+            <div style="font-size:0.74rem; color:#94a3b8;">לחץ על בלוק או גרור ללוח:</div>
+            <div id="weeklyBlocksListContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </aside>
+
+          <!-- לוח הזמנים השבועי -->
+          <div class="weekly-timeline-wrapper">
+            <div class="weekly-timeline-header-row">
+              <div class="weekly-time-gutter-header">שעה</div>
+              <div class="weekly-day-headers-grid" id="weeklyDayHeadersGrid"></div>
+            </div>
+            <div class="weekly-timeline-scroll" id="weeklyTimelineScroll">
+              <div class="weekly-time-gutter" id="weeklyTimeGutter"></div>
+              <div class="weekly-days-columns-grid" id="weeklyDaysColumnsGrid"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1093,31 +1291,18 @@
       <div class="panel"><div class="sem-calendar-single-column" id="semCalendarMonthsContainer"></div></div>
     </div>
 
-    <!-- 5. פרויקטים עם סרגל צד לנושאים ("קורסים" 3 בשורה ונושאים נוספים) -->
+    <!-- 5. פרויקטים מותאמים לכל נושא ותחום -->
     <div id="viewProjects" class="view-container">
       <div class="workspace-split-layout">
         <aside class="workspace-sidebar">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <strong style="color:#c084fc; font-size:1rem;">🗂️ נושאי פרויקטים</strong>
-            <button class="btn-primary" style="background:#8b5cf6; padding:4px 9px; font-size:0.76rem;" onclick="promptAddProjectTopic()">+ נושא</button>
+            <strong style="color:#c084fc; font-size:1rem;">🗂️ תחומי פרויקטים</strong>
+            <button class="btn-primary" style="background:#8b5cf6; padding:4px 9px; font-size:0.76rem;" onclick="promptAddProjectTopic()">+ תחום</button>
           </div>
           <div id="projectTopicsSidebarList" style="display:flex; flex-direction:column; gap:6px;"></div>
         </aside>
 
-        <section class="workspace-main-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-              <h2 id="activeProjectTopicTitle" style="font-size:1.3rem; color:#c084fc; margin:0;">🚀 פרויקטים</h2>
-              <div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">ניהול פרויקטים ומטלות לפי נושא</div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-primary" style="background:#8b5cf6;" onclick="openCreateDirectProjectDialog()">+ פרויקט חדש בנושא</button>
-              <button class="btn-tool" onclick="openSelectGoalForProjectDialog()">🎯 הוסף מיעד</button>
-            </div>
-          </div>
-
-          <div class="projects-grid" id="projectsGridContainer"></div>
-        </section>
+        <section class="workspace-main-panel" id="projectTopicMainWorkspace"></section>
       </div>
     </div>
 
@@ -1158,7 +1343,7 @@
     </div>
   </div>
 
-  <!-- סרגל כלים תחתון: פתקים (הכי ימין) | לוח | בית (באמצע) | פרויקטים | יומן (הכי שמאל) -->
+  <!-- סרגל כלים תחתון -->
   <nav class="bottom-dock" aria-label="ניווט ראשי">
     <button id="dockBtnNotes" class="dock-btn" onclick="switchView('notes')">
       <span class="dock-icon">📌</span>
@@ -1237,6 +1422,84 @@
       <div style="display:flex; gap:6px;">
         <input type="text" id="stepsModalNewInput" placeholder="רשום צעד או הישג ביניים..." style="flex:1; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 12px; color:#fff; font-size:0.88rem; outline:none;" onkeydown="if(event.key==='Enter') addStepFromModal()">
         <button onclick="addStepFromModal()" style="background:#0284c7; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; cursor:pointer;">הוסף צעד</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודל שיבוץ בלוק ללו"ז השבועי -->
+  <div class="modal" id="scheduleBlockModal">
+    <div class="modal-content" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="schedBlockModalTitle" style="color:#38bdf8;">🧱 שיבוץ בלוק בלו"ז</h3>
+        <button onclick="closeScheduleBlockModal()">✕</button>
+      </div>
+      <label>📅 באיזה יום בשבוע?</label>
+      <select id="schedBlockDaySelect"></select>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label>⏰ שעת התחלה:</label>
+          <input type="time" id="schedBlockStartTime" value="09:00">
+        </div>
+        <div>
+          <label>🏁 שעת סיום:</label>
+          <input type="time" id="schedBlockEndTime" value="10:30">
+        </div>
+      </div>
+
+      <label>📝 פירוט קצר (מה בדיוק עושים בבלוק זה?):</label>
+      <input type="text" id="schedBlockDetailInput" placeholder="למשל: חזרה על הרצאה 4 / ריצת 5 ק״מ / פרק בהלכה..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmScheduleBlockPlacement(); }">
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button onclick="closeScheduleBlockModal()">ביטול</button>
+        <button class="btn-primary" onclick="confirmScheduleBlockPlacement()">שבץ בלו"ז ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודל הוספת מתכון בישול ואפייה -->
+  <div class="modal" id="recipeModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:#fb923c;">🍳 הוספת מתכון חדש</h3>
+        <button onclick="closeRecipeModal()">✕</button>
+      </div>
+      <label>שם המתכון / המנה:</label>
+      <input type="text" id="recipeTitleInput" placeholder="למשל: עוגיות שוקולד צ׳יפס / שקשוקה...">
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label>סוג המתכון:</label>
+          <select id="recipeCategorySelect">
+            <option value="baked">🥐 מאפים</option>
+            <option value="cooked">🍲 אוכל מבושל</option>
+            <option value="dessert">🍰 קינוחים</option>
+          </select>
+        </div>
+        <div>
+          <label>סטטוס:</label>
+          <select id="recipeStatusSelect">
+            <option value="to_try">📋 רוצה לנסות</option>
+            <option value="tried">⭐ כבר ניסיתי</option>
+          </select>
+        </div>
+      </div>
+
+      <label>מרכיבים / הוראות הכנה / קישור:</label>
+      <textarea id="recipeNotesInput" rows="3" placeholder="כתוב כאן מרכיבים, טיפים או קישור למתכון..."></textarea>
+
+      <label>💬 חוות דעת / מסקנות (אופציונלי):</label>
+      <input type="text" id="recipeReviewInput" placeholder="איך יצא? מה לשפר בפעם הבאה?">
+
+      <label>📸 תמונה של המנה (אופציונלי):</label>
+      <input type="file" id="recipePhotoInput" accept="image/*" onchange="previewRecipeImage(event)">
+      <div id="recipeImgPreviewWrap" style="display:none; margin-top:6px;">
+        <img id="recipeImgPreview" style="width:90px; height:70px; object-fit:cover; border-radius:8px;">
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+        <button onclick="closeRecipeModal()">ביטול</button>
+        <button class="btn-primary" style="background:#f97316;" onclick="saveNewRecipe()">שמור מתכון</button>
       </div>
     </div>
   </div>
@@ -1389,6 +1652,27 @@
       { code: "#ec4899", name: "ורוד" }, { code: "#f97316", name: "כתום" }, { code: "#10b981", name: "ירוק" }
     ];
 
+    /* תבנית בלוקים לבניית לו"ז שבועי */
+    const defaultWeeklyScheduleBlocks = [
+      { id: "blk_torah", title: "📖 לימוד תורה", color: "#059669" },
+      { id: "blk_courses", title: "🎓 לימודי קורסים", color: "#2563eb" },
+      { id: "blk_music", title: "🎵 מוזיקה", color: "#9333ea" },
+      { id: "blk_fitness", title: "🏃‍♂️ כושר", color: "#16a34a" },
+      { id: "blk_english", title: "🇬🇧 אנגלית", color: "#0284c7" },
+      { id: "blk_sleep", title: "🌙 הכנה לשינה", color: "#4f46e5" },
+      { id: "blk_cooking", title: "🍳 בישול ואפייה", color: "#ea580c" },
+      { id: "blk_writing", title: "✍️ כתיבה הבעה וביטוי עצמי", color: "#db2777" },
+      { id: "blk_self", title: "🪞 חשיבה ופגישה עם עצמי", color: "#7c3aed" },
+      { id: "blk_edu", title: "🌱 העשרה בחינוך", color: "#0d9488" },
+      { id: "blk_couple", title: "💛 לימוד זוגיות", color: "#e11d48" },
+      { id: "blk_rest", title: "☕ התרעננות ומנוחה", color: "#0891b2" },
+      { id: "blk_friends", title: "🤝 חברים וחוויות", color: "#d97706" },
+      { id: "blk_horizons", title: "🔭 הרחבת אופקים", color: "#4338ca" },
+      { id: "blk_errands", title: "📋 סידורים ובירוקרטיה", color: "#475569" },
+      { id: "blk_giving", title: "🎁 נתינה לאחר", color: "#be123c" },
+      { id: "blk_middot", title: "🧭 התפתחות אישית - עבודת המידות", color: "#b45309" }
+    ];
+
     const defaultSemesterGoals = [
       { id: "cat_studies", title: "🎓 לימודים אקדמיים", color: "#3b82f6", items: [{ id: "s1", text: "הגשת כל תרגילי הבית בזמן", done: false, steps: [], subtasks: [] }] },
       { id: "cat_torah", title: "📖 תורה ועבודת ה׳", color: "#10b981", items: [{ id: "t1", text: "לימוד יומי קבוע", done: false, steps: [], subtasks: [] }] },
@@ -1401,10 +1685,27 @@
       { id: "topic_emuna", title: "✨ אמונה", notes: [] }
     ];
 
+    /* 11 נושאי פרויקטים עם צבעים מובחנים ולוחות מותאמים */
     const defaultProjectTopics = [
-      { id: "ptopic_courses", title: "🎓 קורסים" },
-      { id: "ptopic_personal", title: "🛠️ פרויקטים אישיים" },
-      { id: "ptopic_community", title: "🤝 התנדבות וקהילה" }
+      { id: "ptopic_courses", title: "🎓 לימודי קורסים", color: "#3b82f6", mode: "courses" },
+      { id: "ptopic_fitness", title: "🏃‍♂️ כושר ובריאות", color: "#10b981", mode: "fitness" },
+      { id: "ptopic_cooking", title: "🍳 בישול ואפייה", color: "#f97316", mode: "cooking" },
+      { id: "ptopic_torah", title: "📖 לימודי תורה", color: "#14b8a6", mode: "standard" },
+      { id: "ptopic_english", title: "🇬🇧 אנגלית", color: "#0ea5e9", mode: "standard" },
+      { id: "ptopic_writing", title: "✍️ כתיבה והבעה", color: "#ec4899", mode: "standard" },
+      { id: "ptopic_self", title: "🪞 דיבור ומפגש עם עצמי", color: "#8b5cf6", mode: "standard" },
+      { id: "ptopic_couple", title: "💛 לימודי זוגיות", color: "#f43f5e", mode: "standard" },
+      { id: "ptopic_challenges", title: "🏔️ אתגרים ללמוד", color: "#eab308", mode: "standard" },
+      { id: "ptopic_music", title: "🎵 מוזיקה", color: "#a855f7", mode: "standard" },
+      { id: "ptopic_creations", title: "🎨 יצירות", color: "#db2777", mode: "creations" }
+    ];
+
+    const defaultCreationsList = [
+      { id: "cr_1", title: "🤝 שאלות היכרות", items: ["מה הדבר שהכי מרגש אותך בתקופה הזו?", "איזה ספר או רעיון שינה לך נקודת מבט?"] },
+      { id: "cr_2", title: "🖼️ תמונות בחידות", items: ["חידת פתגם מצויר - דרגת קושי בינונית"] },
+      { id: "cr_3", title: "😄 חידות ובדיחות", items: ["חידות היגיון קצרות למפגשים חברתיים"] },
+      { id: "cr_4", title: "🧭 שאלות מכווינות לחשבון נפש", items: ["במה התקדמתי השבוע לעומת חודש שעבר?", "איפה אני פועל מתוך הרגל ולא מתוך בחירה?"] },
+      { id: "cr_5", title: "💬 סוגיות לבירור שיח והעמקה", items: ["איזון בין שאפתנות לבין שמחה בחלקי"] }
     ];
 
     const MAIN_KEY = 'hebrew_life_journal_v8';
@@ -1417,10 +1718,14 @@
       dailyReflections: {},
       weeklyBoxes: {},
       weeklyTimelineEvents: {},
+      weeklyScheduleBlocks: defaultWeeklyScheduleBlocks,
       yearlyGoals: [],
       quickTasks: [],
       projects: [],
       projectTopics: defaultProjectTopics,
+      fitnessTracker: {},
+      cookingRecipes: [],
+      creationsList: defaultCreationsList,
       topicDocs: defaultTopicDocs,
       semesterGoals: defaultSemesterGoals,
       semesterExams: {},
@@ -1434,30 +1739,42 @@
       if (!db.dailyReflections) db.dailyReflections = {};
       if (!db.weeklyBoxes) db.weeklyBoxes = {};
       if (!db.weeklyTimelineEvents) db.weeklyTimelineEvents = {};
+      if (!Array.isArray(db.weeklyScheduleBlocks) || db.weeklyScheduleBlocks.length === 0) {
+        db.weeklyScheduleBlocks = JSON.parse(JSON.stringify(defaultWeeklyScheduleBlocks));
+      }
       if (!Array.isArray(db.yearlyGoals)) db.yearlyGoals = [];
       if (!Array.isArray(db.quickTasks)) db.quickTasks = [];
       if (!Array.isArray(db.projects)) db.projects = [];
 
       if (!Array.isArray(db.projectTopics) || db.projectTopics.length === 0) {
         db.projectTopics = JSON.parse(JSON.stringify(defaultProjectTopics));
-      } else if (!db.projectTopics.some(pt => pt.title.includes('קורסים'))) {
-        db.projectTopics.unshift({ id: "ptopic_courses", title: "🎓 קורסים" });
+      } else {
+        defaultProjectTopics.forEach(defPt => {
+          const existing = db.projectTopics.find(pt => pt.id === defPt.id || pt.title.includes(defPt.title.replace(/^[^\s]+\s/, '')));
+          if (!existing) {
+            db.projectTopics.push(JSON.parse(JSON.stringify(defPt)));
+          } else {
+            if (!existing.color) existing.color = defPt.color;
+            if (!existing.mode) existing.mode = defPt.mode;
+          }
+        });
       }
 
       db.projects.forEach(p => {
         if (!p.topicId) p.topicId = db.projectTopics[0].id;
       });
 
+      if (!db.fitnessTracker || typeof db.fitnessTracker !== 'object') db.fitnessTracker = {};
+      if (!Array.isArray(db.cookingRecipes)) db.cookingRecipes = [];
+      if (!Array.isArray(db.creationsList) || db.creationsList.length === 0) {
+        db.creationsList = JSON.parse(JSON.stringify(defaultCreationsList));
+      }
+
       if (!Array.isArray(db.topicDocs) || db.topicDocs.length === 0) {
         db.topicDocs = JSON.parse(JSON.stringify(defaultTopicDocs));
       }
       db.topicDocs.forEach(t => {
         if (!Array.isArray(t.notes)) t.notes = [];
-        // אם היה טקסט מסמך קודם, נעביר אותו כפתק/מסמך אם הרשימה ריקה
-        if (t.docText && t.docText.trim() && t.notes.length === 0) {
-          t.notes.push({ id: Date.now() + Math.random(), title: "מסמך ראשי", text: t.docText.trim(), date: "" });
-          t.docText = "";
-        }
       });
 
       if (!db.semesterGoals) db.semesterGoals = defaultSemesterGoals;
@@ -1470,12 +1787,17 @@
     let anchorDate = new Date();
     let selectedPreviewDate = new Date();
     let tempImageBase64 = null;
+    let tempRecipeImageBase64 = null;
     let editingContext = null;
     let currentStepsGoalContext = null;
     let customPopupCallback = null;
     let activeDocTopicIdx = 0;
     let activeProjectTopicIdx = 0;
     let editingTopicNoteCtx = null;
+    let pendingScheduleBlock = null;
+    let lastAddedEventId = null;
+    let cookingCategoryFilter = 'all';
+    let creationsDrawerOpen = true;
 
     const JOURNAL_CATS = {
       plan:       { label: '📅 תכנון אירועים', short: '📅 תכנון אירועים', order: 1 },
@@ -1817,7 +2139,7 @@
       }, 80);
     }
 
-    /* ===== 8. יומן ===== */
+    /* ===== 8. יומן (תיקון כפילות המילה "יום") ===== */
     function setJournalComposerDateToday() {
       document.getElementById('journalComposerDate').value = formatDateKey(new Date());
     }
@@ -1918,7 +2240,8 @@
         const [y, m, d] = dKey.split('-').map(Number);
         const curDate = new Date(y, m - 1, d);
         const heb = getHebrewDateInfo(curDate);
-        const wd = new Intl.DateTimeFormat('he-IL', { weekday: 'long' }).format(curDate);
+        let wd = new Intl.DateTimeFormat('he-IL', { weekday: 'long' }).format(curDate);
+        if (!wd.startsWith('יום ') && wd !== 'שבת') wd = 'יום ' + wd;
         daySheets.push({ dKey, curDate, heb, wd, matched });
       });
 
@@ -1978,7 +2301,7 @@
         html += `<section id="jDaySheet_${ds.dKey}" class="journal-day-sheet">
           <div class="journal-day-banner">
             <div>
-              <span class="journal-day-heb-main">יום ${ds.wd} • ${ds.heb.hebrewDayAndMonth}</span>
+              <span class="journal-day-heb-main">${ds.wd} • ${ds.heb.hebrewDayAndMonth}</span>
               <span class="journal-day-greg-sub"> (${gregFull}${ds.heb.holiday ? ' • ' + ds.heb.holiday : ''}${ds.heb.shabbat ? ' • ' + ds.heb.shabbat : ''})</span>
             </div>
             <button class="btn-tool" style="padding:3px 9px; font-size:0.74rem;" onclick="prepareComposerForDay('${ds.dKey}')">+ פתק ליום זה</button>
@@ -1997,7 +2320,7 @@
       setTimeout(() => titleInp.focus(), 150);
     }
 
-    /* ===== 9. חלונית כתיבה ומסמכים (כתיבה ישירה לחלון הגדול + הוספה לרשימה + עריכה) ===== */
+    /* ===== 9. חלונית כתיבה ומסמכים ===== */
     function renderDocsView() {
       if (!Array.isArray(db.topicDocs) || db.topicDocs.length === 0) db.topicDocs = JSON.parse(JSON.stringify(defaultTopicDocs));
       if (activeDocTopicIdx >= db.topicDocs.length) activeDocTopicIdx = 0;
@@ -2041,8 +2364,8 @@
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                     <span class="topic-note-title">${escapeHtml(n.title || 'מסמך / פתק')}</span>
                     <div style="display:flex; gap:4px;">
-                      <button onclick="openEditTopicNoteModal(${activeDocTopicIdx}, ${nIdx})" style="background:rgba(255,255,255,0.08); border:none; color:#38bdf8; cursor:pointer; font-size:0.78rem; padding:2px 6px; border-radius:5px;" title="ערוך">✏️ ערוך</button>
-                      <button onclick="deleteTopicNote(${activeDocTopicIdx}, ${nIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.82rem; padding:2px 4px;" title="מחק">✕</button>
+                      <button onclick="openEditTopicNoteModal(${activeDocTopicIdx}, ${nIdx})" style="background:rgba(255,255,255,0.08); border:none; color:#38bdf8; cursor:pointer; font-size:0.78rem; padding:2px 6px; border-radius:5px;">✏️ ערוך</button>
+                      <button onclick="deleteTopicNote(${activeDocTopicIdx}, ${nIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.82rem; padding:2px 4px;">✕</button>
                     </div>
                   </div>
                   <div class="topic-note-body">${escapeHtml(n.text || '')}</div>
@@ -2095,10 +2418,8 @@
     function saveEditedTopicNote() {
       if (!editingTopicNoteCtx) return;
       const { topicIdx, noteIdx } = editingTopicNoteCtx;
-      const newTitle = document.getElementById('editTopicNoteTitle').value.trim();
-      const newText = document.getElementById('editTopicNoteText').value.trim();
-      db.topicDocs[topicIdx].notes[noteIdx].title = newTitle || 'מסמך / פתק';
-      db.topicDocs[topicIdx].notes[noteIdx].text = newText;
+      db.topicDocs[topicIdx].notes[noteIdx].title = document.getElementById('editTopicNoteTitle').value.trim() || 'מסמך / פתק';
+      db.topicDocs[topicIdx].notes[noteIdx].text = document.getElementById('editTopicNoteText').value.trim();
       saveDB();
       closeEditTopicNoteModal();
       renderDocsView();
@@ -2292,7 +2613,7 @@
     function openLightbox(src) { document.getElementById('lightboxImgTarget').src = src; document.getElementById('imageLightboxModal').style.display = 'flex'; }
     function closeLightbox() { document.getElementById('imageLightboxModal').style.display = 'none'; }
 
-    /* ===== 2. תצוגה שבועית ===== */
+    /* ===== 2. תצוגה שבועית + בלוקים לבניית לו"ז ואנימציה ===== */
     function timeToDec(t) { var p = (t || '00:00').split(':').map(Number); return p[0] + (p[1] || 0) / 60; }
     function computeLanes(evs) {
       var items = evs.map(function (ev, i) { var s = timeToDec(ev.startTime); return { i: i, s: s, e: Math.max(s + 0.5, timeToDec(ev.endTime)) }; }).sort(function (a, b) { return a.s - b.s; });
@@ -2307,7 +2628,145 @@
       flush(); return res;
     }
 
+    function toggleWeeklyBlocksPalette() {
+      const layout = document.getElementById('weeklyBuilderLayout');
+      layout.classList.toggle('palette-closed');
+    }
+
+    function renderWeeklyBlocksPalette() {
+      const listEl = document.getElementById('weeklyBlocksListContainer');
+      if (!listEl) return;
+      const blocks = db.weeklyScheduleBlocks || defaultWeeklyScheduleBlocks;
+
+      listEl.innerHTML = blocks.map((blk, idx) => `
+        <div class="sched-block-chip" draggable="true"
+             id="paletteBlock_${blk.id}"
+             style="background: linear-gradient(135deg, ${blk.color}, ${hexToRgba(blk.color, 0.82)});"
+             ondragstart="handleBlockDragStart(event, ${idx})"
+             onclick="openScheduleBlockModalForBlock(${idx}, null, '09:00', this)">
+          <span>${escapeHtml(blk.title)}</span>
+          <span style="font-size:0.75rem; opacity:0.85;">＋</span>
+        </div>
+      `).join('');
+    }
+
+    function handleBlockDragStart(e, blkIdx) {
+      e.dataTransfer.setData('text/plain', String(blkIdx));
+      e.dataTransfer.effectAllowed = 'copy';
+    }
+
+    function promptAddCustomScheduleBlock() {
+      showCustomPrompt("הוספת בלוק לתבנית", "הזן שם נושא לבלוק (למשל: פרויקט גמר / נגינה):", "", (title) => {
+        if (!title || !title.trim()) return;
+        const colors = ["#2563eb", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4", "#ea580c"];
+        const chosen = colors[Math.floor(Math.random() * colors.length)];
+        db.weeklyScheduleBlocks.push({
+          id: "blk_" + Date.now(),
+          title: title.trim(),
+          color: chosen
+        });
+        saveDB();
+        renderWeeklyBlocksPalette();
+      });
+    }
+
+    function animateBlockFlight(sourceEl, targetColEl, blk) {
+      if (!sourceEl || !targetColEl) return;
+      const sRect = sourceEl.getBoundingClientRect();
+      const tRect = targetColEl.getBoundingClientRect();
+
+      const clone = document.createElement('div');
+      clone.className = 'flying-block-clone';
+      clone.textContent = blk.title;
+      clone.style.background = blk.color;
+      clone.style.left = sRect.left + 'px';
+      clone.style.top = sRect.top + 'px';
+      clone.style.width = sRect.width + 'px';
+      document.body.appendChild(clone);
+
+      requestAnimationFrame(() => {
+        clone.style.left = (tRect.left + 8) + 'px';
+        clone.style.top = (tRect.top + 80) + 'px';
+        clone.style.width = Math.max(90, tRect.width - 16) + 'px';
+        clone.style.opacity = '0.25';
+        clone.style.transform = 'scale(0.88)';
+      });
+
+      setTimeout(() => clone.remove(), 540);
+    }
+
+    function openScheduleBlockModalForBlock(blkIdx, targetDateKey = null, defaultStart = "09:00", sourceEl = null) {
+      const blk = (db.weeklyScheduleBlocks || defaultWeeklyScheduleBlocks)[blkIdx];
+      if (!blk) return;
+
+      const startOfWeek = new Date(anchorDate);
+      startOfWeek.setDate(anchorDate.getDate() - anchorDate.getDay());
+      const dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+      const daySelect = document.getElementById('schedBlockDaySelect');
+      daySelect.innerHTML = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        const dk = formatDateKey(d);
+        const opt = document.createElement('option');
+        opt.value = dk;
+        opt.textContent = `יום ${dayNames[i]} (${d.getDate()}/${d.getMonth() + 1})`;
+        if (targetDateKey === dk || (!targetDateKey && i === 0)) opt.selected = true;
+        daySelect.appendChild(opt);
+      }
+
+      const [sh, sm] = defaultStart.split(':').map(Number);
+      const endH = Math.min(23, sh + 1);
+      const defaultEnd = `${String(endH).padStart(2, '0')}:${String(sm || 0).padStart(2, '0')}`;
+
+      pendingScheduleBlock = { blk, sourceEl };
+      document.getElementById('schedBlockModalTitle').textContent = `🧱 שיבוץ: ${blk.title}`;
+      document.getElementById('schedBlockStartTime').value = defaultStart;
+      document.getElementById('schedBlockEndTime').value = defaultEnd;
+      document.getElementById('schedBlockDetailInput').value = '';
+      document.getElementById('scheduleBlockModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('schedBlockDetailInput').focus(), 40);
+    }
+
+    function closeScheduleBlockModal() {
+      document.getElementById('scheduleBlockModal').style.display = 'none';
+      pendingScheduleBlock = null;
+    }
+
+    function confirmScheduleBlockPlacement() {
+      if (!pendingScheduleBlock) return;
+      const { blk, sourceEl } = pendingScheduleBlock;
+      const dKey = document.getElementById('schedBlockDaySelect').value;
+      const startTime = document.getElementById('schedBlockStartTime').value || "09:00";
+      const endTime = document.getElementById('schedBlockEndTime').value || "10:00";
+      const detail = document.getElementById('schedBlockDetailInput').value.trim();
+
+      if (!db.weeklyTimelineEvents) db.weeklyTimelineEvents = {};
+      if (!db.weeklyTimelineEvents[dKey]) db.weeklyTimelineEvents[dKey] = [];
+
+      const newId = Date.now();
+      lastAddedEventId = newId;
+      db.weeklyTimelineEvents[dKey].push({
+        id: newId,
+        title: blk.title,
+        detail: detail,
+        startTime: startTime,
+        endTime: endTime,
+        color: blk.color
+      });
+
+      const targetCol = document.querySelector(`.weekly-day-column[data-date="${dKey}"]`);
+      const srcEl = sourceEl || document.getElementById(`paletteBlock_${blk.id}`);
+      animateBlockFlight(srcEl, targetCol, blk);
+
+      saveDB();
+      closeScheduleBlockModal();
+      renderWeeklyTimelineView();
+    }
+
     function renderWeeklyTimelineView() {
+      renderWeeklyBlocksPalette();
       const startOfWeek = new Date(anchorDate); startOfWeek.setDate(anchorDate.getDate() - anchorDate.getDay());
       const endOfWeek = new Date(startOfWeek); endOfWeek.setDate(startOfWeek.getDate() + 6);
       const hebStart = getHebrewDateInfo(startOfWeek), hebEnd = getHebrewDateInfo(endOfWeek);
@@ -2331,11 +2790,29 @@
 
         const col = document.createElement('div');
         col.className = `weekly-day-column ${isToday ? 'today' : ''}`;
+        col.dataset.date = dKey;
         col.style.height = `${totalHours * hourHeight}px`;
         for (let h = 0; h < totalHours; h++) {
           const hr = startHour + h, period = hr >= 18 ? 'evening' : (hr >= 12 ? 'afternoon' : 'morning');
           col.innerHTML += `<div class="weekly-grid-line period-${period}"></div>`;
         }
+
+        col.ondragover = (e) => {
+          e.preventDefault();
+          col.classList.add('drag-over');
+        };
+        col.ondragleave = () => col.classList.remove('drag-over');
+        col.ondrop = (e) => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          const blkIdxStr = e.dataTransfer.getData('text/plain');
+          if (blkIdxStr === '') return;
+          const blkIdx = parseInt(blkIdxStr, 10);
+          const rect = col.getBoundingClientRect();
+          const hourFloor = Math.max(startHour, Math.min(endHour, Math.floor(startHour + ((e.clientY - rect.top) / hourHeight))));
+          openScheduleBlockModalForBlock(blkIdx, dKey, `${String(hourFloor).padStart(2, '0')}:00`, null);
+        };
+
         col.onclick = (e) => {
           if (e.target.closest('.timeline-event-block')) return;
           const rect = col.getBoundingClientRect();
@@ -2347,7 +2824,7 @@
         const laneInfo = computeLanes(dayEvents);
         dayEvents.forEach((ev, evIdx) => {
           const block = document.createElement('div');
-          block.className = 'timeline-event-block';
+          block.className = `timeline-event-block ${ev.id === lastAddedEventId ? 'just-added' : ''}`;
           block.style.background = ev.color || '#3b82f6';
           const [sh, sm] = (ev.startTime || "09:00").split(':').map(Number);
           const [eh, em] = (ev.endTime || "10:00").split(':').map(Number);
@@ -2356,16 +2833,25 @@
           var li = laneInfo[evIdx];
           block.style.left = `calc(${li.lane * 100 / li.total}% + 2px)`;
           block.style.width = `calc(${100 / li.total}% - 4px)`;
-          block.style.height = `${Math.max(28, (eDec - sDec) * hourHeight)}px`;
-          block.innerHTML = `<div class="timeline-event-time">${ev.startTime} - ${ev.endTime}</div><div class="timeline-event-title">${escapeHtml(ev.title)}</div>`;
+          block.style.height = `${Math.max(32, (eDec - sDec) * hourHeight)}px`;
+          block.innerHTML = `
+            <div class="timeline-event-time">${ev.startTime} - ${ev.endTime}</div>
+            <div class="timeline-event-title">${escapeHtml(ev.title)}</div>
+            ${ev.detail ? `<div class="timeline-event-detail">${escapeHtml(ev.detail)}</div>` : ''}
+          `;
           block.onclick = (e) => {
             e.stopPropagation();
-            showCustomConfirm("מחיקת אירוע", `האם למחוק את "${escapeHtml(ev.title)}"?`, () => { db.weeklyTimelineEvents[dKey].splice(evIdx, 1); saveDB(); renderWeeklyTimelineView(); });
+            showCustomConfirm("מחיקת בלוק מהלו״ז", `האם למחוק את "${escapeHtml(ev.title)}"${ev.detail ? `\n(${escapeHtml(ev.detail)})` : ''}?`, () => {
+              db.weeklyTimelineEvents[dKey].splice(evIdx, 1);
+              saveDB();
+              renderWeeklyTimelineView();
+            });
           };
           col.appendChild(block);
         });
         daysColumnsGrid.appendChild(col);
       }
+      lastAddedEventId = null;
     }
 
     function promptAddTimelineEvent(dKey, defStart = "09:00", defEnd = "10:30") {
@@ -2375,7 +2861,7 @@
           let [sTime, eTime] = (timeStr || `${defStart}-${defEnd}`).split('-');
           const chosenColor = availableCategoryColors[Math.floor(Math.random() * availableCategoryColors.length)].code;
           if (!db.weeklyTimelineEvents[dKey]) db.weeklyTimelineEvents[dKey] = [];
-          db.weeklyTimelineEvents[dKey].push({ id: Date.now(), title: title.trim(), startTime: (sTime || defStart).trim(), endTime: (eTime || defEnd).trim(), color: chosenColor });
+          db.weeklyTimelineEvents[dKey].push({ id: Date.now(), title: title.trim(), detail: '', startTime: (sTime || defStart).trim(), endTime: (eTime || defEnd).trim(), color: chosenColor });
           saveDB(); renderWeeklyTimelineView();
         });
       });
@@ -2525,57 +3011,330 @@
       });
     }
 
-    /* ===== 5. פרויקטים (3 בשורה בקורסים) ===== */
+    /* ===== 5. פרויקטים מותאמים לכל נושא ===== */
     function renderProjectsBoard() {
       if (!Array.isArray(db.projectTopics) || db.projectTopics.length === 0) db.projectTopics = JSON.parse(JSON.stringify(defaultProjectTopics));
       if (activeProjectTopicIdx >= db.projectTopics.length) activeProjectTopicIdx = 0;
 
       const curTopic = db.projectTopics[activeProjectTopicIdx];
-      document.getElementById('activeProjectTopicTitle').textContent = curTopic.title;
+      const topicColor = curTopic.color || '#8b5cf6';
 
       const sidebarList = document.getElementById('projectTopicsSidebarList');
       sidebarList.innerHTML = db.projectTopics.map((pt, idx) => {
+        const c = pt.color || '#8b5cf6';
+        const isAct = idx === activeProjectTopicIdx;
         const count = (db.projects || []).filter(p => p.topicId === pt.id).length;
-        return `<button class="sidebar-topic-btn ${idx === activeProjectTopicIdx ? 'active' : ''}" onclick="activeProjectTopicIdx=${idx}; renderProjectsBoard();">
+        return `<button class="sidebar-topic-btn ${isAct ? 'active' : ''}"
+          style="border-right: 5px solid ${c}; background: ${isAct ? `linear-gradient(135deg, ${hexToRgba(c, 0.42)}, ${hexToRgba(c, 0.2)})` : hexToRgba(c, 0.08)}; border-color: ${isAct ? c : hexToRgba(c, 0.25)};"
+          onclick="activeProjectTopicIdx=${idx}; renderProjectsBoard();">
           <span>${escapeHtml(pt.title)}</span>
-          <span style="font-size:0.72rem; opacity:0.8;">${count}</span>
+          ${count > 0 ? `<span style="font-size:0.72rem; background:${hexToRgba(c, 0.3)}; padding:1px 6px; border-radius:8px;">${count}</span>` : ''}
         </button>`;
       }).join('');
 
-      const container = document.getElementById('projectsGridContainer');
-      const isCoursesTopic = curTopic.title.includes('קורסים') || curTopic.id === 'ptopic_courses';
-      container.classList.toggle('courses-three-col', isCoursesTopic);
+      const mainPanel = document.getElementById('projectTopicMainWorkspace');
+      mainPanel.style.background = `linear-gradient(160deg, ${hexToRgba(topicColor, 0.14)}, rgba(15, 23, 42, 0.92))`;
+      mainPanel.style.borderColor = hexToRgba(topicColor, 0.55);
 
+      const mode = curTopic.mode || (curTopic.id === 'ptopic_fitness' ? 'fitness' : curTopic.id === 'ptopic_cooking' ? 'cooking' : curTopic.id === 'ptopic_creations' ? 'creations' : curTopic.id === 'ptopic_courses' ? 'courses' : 'standard');
+
+      if (mode === 'fitness') {
+        renderFitnessWorkspace(mainPanel, curTopic, topicColor);
+      } else if (mode === 'cooking') {
+        renderCookingWorkspace(mainPanel, curTopic, topicColor);
+      } else if (mode === 'creations') {
+        renderCreationsWorkspace(mainPanel, curTopic, topicColor);
+      } else {
+        renderStandardProjectsWorkspace(mainPanel, curTopic, topicColor, mode === 'courses');
+      }
+    }
+
+    /* 5א. לוח מעקב כושר ובריאות חודשי */
+    function renderFitnessWorkspace(panel, topic, color) {
+      const now = new Date();
+      const year = now.getFullYear(), month = now.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDayWeek = new Date(year, month, 1).getDay();
+      const monthName = new Intl.DateTimeFormat('he-IL', { month: 'long', year: 'numeric' }).format(now);
+
+      let plannedCount = 0, doneCount = 0, currentStreak = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dk = `${year}-${pad(month + 1)}-${pad(d)}`;
+        const st = db.fitnessTracker[dk];
+        if (st === 'planned') plannedCount++;
+        if (st === 'done') { doneCount++; currentStreak++; }
+        else if (d < now.getDate() && st === 'planned') currentStreak = 0;
+      }
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDayWeek; i++) cellsHtml += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dk = `${year}-${pad(month + 1)}-${pad(d)}`;
+        const st = db.fitnessTracker[dk] || '';
+        const statusIcon = st === 'done' ? '✔ בוצע' : (st === 'planned' ? '🎯 אימון' : '—');
+        cellsHtml += `
+          <div class="fitness-day-cell ${st}" onclick="cycleFitnessDay('${dk}')">
+            <strong style="font-size:0.95rem;">${d}</strong>
+            <span style="font-size:0.72rem; font-weight:700;">${statusIcon}</span>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)} • ${monthName}</h2>
+            <div style="font-size:0.84rem; color:#cbd5e1;">לחץ על יום בטבלה: לחיצה 1 = סימון יום אימון (🎯) • לחיצה 2 = סומן שבוצע (✔) • לחיצה 3 = איפוס</div>
+          </div>
+          <button class="btn-primary" style="background:${color};" onclick="openCreateDirectProjectDialog()">+ יעד כושר / תוכנית</button>
+        </div>
+
+        <div class="fitness-stats-row">
+          <div class="fitness-stat-box">
+            <div style="font-size:1.45rem; font-weight:900; color:#34d399;">${doneCount}</div>
+            <div style="font-size:0.78rem; color:#cbd5e1;">אימונים שבוצעו החודש</div>
+          </div>
+          <div class="fitness-stat-box">
+            <div style="font-size:1.45rem; font-weight:900; color:#fbbf24;">${plannedCount}</div>
+            <div style="font-size:0.78rem; color:#cbd5e1;">אימונים מתוכננים בהמשך</div>
+          </div>
+          <div class="fitness-stat-box">
+            <div style="font-size:1.45rem; font-weight:900; color:#38bdf8;">🔥 ${currentStreak}</div>
+            <div style="font-size:0.78rem; color:#cbd5e1;">רצף אימונים פעיל</div>
+          </div>
+        </div>
+
+        <div class="month-names-grid" style="margin-bottom:4px;">
+          <div>א׳</div><div>ב׳</div><div>ג׳</div><div>ד׳</div><div>ה׳</div><div>ו׳</div><div>שבת</div>
+        </div>
+        <div class="fitness-cal-grid">${cellsHtml}</div>
+      `;
+    }
+
+    function cycleFitnessDay(dk) {
+      const cur = db.fitnessTracker[dk] || '';
+      if (!cur) db.fitnessTracker[dk] = 'planned';
+      else if (cur === 'planned') db.fitnessTracker[dk] = 'done';
+      else delete db.fitnessTracker[dk];
+      saveDB();
+      renderProjectsBoard();
+    }
+
+    /* 5ב. לוח בישול ואפייה */
+    function renderCookingWorkspace(panel, topic, color) {
+      const catLabels = { all: 'הכל', baked: '🥐 מאפים', cooked: '🍲 אוכל מבושל', dessert: '🍰 קינוחים' };
+      const allRecipes = db.cookingRecipes || [];
+      const filtered = allRecipes.map((r, idx) => ({ r, idx })).filter(({ r }) => cookingCategoryFilter === 'all' || r.category === cookingCategoryFilter);
+
+      const toTry = filtered.filter(({ r }) => r.status !== 'tried');
+      const tried = filtered.filter(({ r }) => r.status === 'tried');
+
+      const renderRecipeCard = ({ r, idx }) => `
+        <div class="recipe-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-size:0.72rem; background:rgba(249,115,22,0.25); color:#fdba74; padding:2px 7px; border-radius:6px; font-weight:700;">${catLabels[r.category] || '🍲 מתכון'}</span>
+            <div style="display:flex; gap:5px;">
+              <button class="btn-tool" style="padding:2px 7px; font-size:0.72rem;" onclick="toggleRecipeStatus(${idx})">${r.status === 'tried' ? '↩️ העבר לנסות' : '⭐ סמן שנוסה'}</button>
+              <button onclick="deleteRecipe(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+            </div>
+          </div>
+          <strong style="font-size:0.98rem; color:#fff;">${escapeHtml(r.title)}</strong>
+          ${r.notes ? `<div style="font-size:0.84rem; color:#cbd5e1; white-space:pre-wrap;">${escapeHtml(r.notes)}</div>` : ''}
+          ${r.review ? `<div style="font-size:0.82rem; color:#fde047; background:rgba(234,179,8,0.12); padding:6px 8px; border-radius:6px;">💬 <strong>חוות דעת:</strong> ${escapeHtml(r.review)}</div>` : ''}
+          ${r.img ? `<img src="${r.img}" class="recipe-img-preview" onclick="openLightbox('${r.img}')">` : ''}
+        </div>
+      `;
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2>
+            <div style="font-size:0.84rem; color:#cbd5e1;">ניהול מתכונים לפי סוג, העלאת תמונות מנות וחוות דעת אישית</div>
+          </div>
+          <button class="btn-primary" style="background:${color};" onclick="openRecipeModal()">+ הוסף מתכון חדש</button>
+        </div>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${Object.keys(catLabels).map(k => `<button class="${cookingCategoryFilter === k ? 'active' : ''}" style="${cookingCategoryFilter === k ? `background:${color}; border-color:${color};` : ''}" onclick="cookingCategoryFilter='${k}'; renderProjectsBoard();">${catLabels[k]}</button>`).join('')}
+        </div>
+
+        <div class="cooking-columns">
+          <div class="cooking-col-box">
+            <h3 style="color:#fdba74; font-size:1.05rem;">📋 מתכונים שאני רוצה לנסות (${toTry.length})</h3>
+            ${toTry.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">אין מתכונים ברשימה זו.</div>' : toTry.map(renderRecipeCard).join('')}
+          </div>
+
+          <div class="cooking-col-box" style="border-color:rgba(34,197,94,0.4);">
+            <h3 style="color:#86efac; font-size:1.05rem;">⭐ מתכונים שניסיתי (${tried.length})</h3>
+            ${tried.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">עדיין לא סומנו מתכונים שנוסו.</div>' : tried.map(renderRecipeCard).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openRecipeModal() {
+      tempRecipeImageBase64 = null;
+      document.getElementById('recipeTitleInput').value = '';
+      document.getElementById('recipeNotesInput').value = '';
+      document.getElementById('recipeReviewInput').value = '';
+      document.getElementById('recipePhotoInput').value = '';
+      document.getElementById('recipeImgPreviewWrap').style.display = 'none';
+      document.getElementById('recipeModal').style.display = 'flex';
+    }
+    function closeRecipeModal() { document.getElementById('recipeModal').style.display = 'none'; }
+    function previewRecipeImage(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const im = new Image();
+        im.onload = () => {
+          const sc = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          tempRecipeImageBase64 = c.toDataURL('image/jpeg', 0.72);
+          document.getElementById('recipeImgPreview').src = tempRecipeImageBase64;
+          document.getElementById('recipeImgPreviewWrap').style.display = 'block';
+        };
+        im.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveNewRecipe() {
+      const title = document.getElementById('recipeTitleInput').value.trim();
+      if (!title) return showCustomAlert("חסר שם", "הזן שם למתכון.", "🍳");
+      db.cookingRecipes.unshift({
+        id: Date.now(),
+        title,
+        category: document.getElementById('recipeCategorySelect').value,
+        status: document.getElementById('recipeStatusSelect').value,
+        notes: document.getElementById('recipeNotesInput').value.trim(),
+        review: document.getElementById('recipeReviewInput').value.trim(),
+        img: tempRecipeImageBase64
+      });
+      saveDB(); closeRecipeModal(); renderProjectsBoard();
+    }
+    function toggleRecipeStatus(idx) {
+      db.cookingRecipes[idx].status = db.cookingRecipes[idx].status === 'tried' ? 'to_try' : 'tried';
+      saveDB(); renderProjectsBoard();
+    }
+    function deleteRecipe(idx) {
+      showCustomConfirm("מחיקת מתכון", "למחוק מתכון זה?", () => { db.cookingRecipes.splice(idx, 1); saveDB(); renderProjectsBoard(); });
+    }
+
+    /* 5ג. לוח יצירות נפתח */
+    function renderCreationsWorkspace(panel, topic, color) {
+      const list = db.creationsList || defaultCreationsList;
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2>
+            <div style="font-size:0.84rem; color:#cbd5e1;">אוסף רשימות, חידות, שאלות ויצירות שאתה מפתח</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" style="background:${color};" onclick="creationsDrawerOpen=!creationsDrawerOpen; renderProjectsBoard();">
+              ${creationsDrawerOpen ? '📂 סגור רשימת יצירות ▲' : '📂 פתח רשימת יצירות ▼'} (${list.length})
+            </button>
+            <button class="btn-tool" onclick="promptAddCreationCategory()">+ יצירה / אוסף חדש</button>
+          </div>
+        </div>
+
+        ${creationsDrawerOpen ? `
+          <div class="creations-drawer-box">
+            <strong style="color:#f472b6; font-size:0.95rem;">✨ רשימות ויצירות בעבודה:</strong>
+            <div class="creations-items-grid">
+              ${list.map((cr, cIdx) => `
+                <div class="creation-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="color:#f9a8d4; font-size:0.96rem;">${escapeHtml(cr.title)}</strong>
+                    <button onclick="deleteCreationCategory(${cIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.8rem;">✕</button>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:5px;">
+                    ${(cr.items || []).map((it, iIdx) => `
+                      <div style="background:rgba(255,255,255,0.05); padding:6px 8px; border-radius:6px; font-size:0.84rem; display:flex; justify-content:space-between; gap:6px;">
+                        <span>• ${escapeHtml(it)}</span>
+                        <button onclick="deleteCreationItem(${cIdx}, ${iIdx})" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:0.75rem;">✕</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <input type="text" id="crInp_${cIdx}" class="project-task-input" placeholder="+ הוסף פריט / שאלה / חידה (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCreationItem(${cIdx}); }">
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function promptAddCreationCategory() {
+      showCustomPrompt("יצירה / אוסף חדש", "שם היצירה או הרשימה החדשה:", "", (title) => {
+        if (!title || !title.trim()) return;
+        db.creationsList.push({ id: "cr_" + Date.now(), title: title.trim(), items: [] });
+        creationsDrawerOpen = true;
+        saveDB(); renderProjectsBoard();
+      });
+    }
+    function addCreationItem(cIdx) {
+      const inp = document.getElementById(`crInp_${cIdx}`);
+      if (!inp.value.trim()) return;
+      db.creationsList[cIdx].items.push(inp.value.trim());
+      inp.value = ''; saveDB(); renderProjectsBoard();
+    }
+    function deleteCreationItem(cIdx, iIdx) {
+      db.creationsList[cIdx].items.splice(iIdx, 1); saveDB(); renderProjectsBoard();
+    }
+    function deleteCreationCategory(cIdx) {
+      showCustomConfirm("מחיקת רשימה", "למחוק רשימת יצירה זו?", () => { db.creationsList.splice(cIdx, 1); saveDB(); renderProjectsBoard(); });
+    }
+
+    /* 5ד. לוח פרויקטים וקורסים סטנדרטי (3 בשורה בקורסים, מותאם לצבע הנושא) */
+    function renderStandardProjectsWorkspace(panel, curTopic, topicColor, isCoursesTopic) {
       const filteredProjects = (db.projects || [])
         .map((proj, realIdx) => ({ proj, realIdx }))
         .filter(({ proj }) => proj.topicId === curTopic.id);
 
-      if (filteredProjects.length === 0) {
-        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:35px; color:#94a3b8;">
-          <h3>אין פרויקטים בנושא "${escapeHtml(curTopic.title)}"</h3>
-          <p style="font-size:0.86rem; margin-top:4px;">לחץ על <strong>"+ פרויקט חדש בנושא"</strong> להוספת קורס, פרויקט או מטלה.</p>
-        </div>`;
-        return;
-      }
+      const cardsHtml = filteredProjects.length === 0
+        ? `<div style="grid-column:1/-1; text-align:center; padding:35px; color:#94a3b8;">
+            <h3>אין פרויקטים בנושא "${escapeHtml(curTopic.title)}"</h3>
+            <p style="font-size:0.86rem; margin-top:4px;">לחץ על <strong>"+ הוסף פרויקט / קורס"</strong> להתחיל לעבוד על תחום זה.</p>
+          </div>`
+        : filteredProjects.map(({ proj, realIdx }) => {
+            const cardColor = proj.color || topicColor;
+            const tasks = proj.tasks || [], completed = tasks.filter(t => t.done).length, pct = tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
+            return `<div class="project-card" style="border-top-color:${cardColor}; background: linear-gradient(180deg, ${hexToRgba(cardColor, 0.14)}, rgba(24, 32, 44, 0.88));">
+              <div class="project-card-header">
+                <div><span style="font-size:0.75rem; color:${cardColor}; font-weight:800;">${escapeHtml(curTopic.title)}</span><div class="project-card-title">${escapeHtml(proj.title)}</div></div>
+                <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#cbd5e1;">
+                <span>התקדמות: <strong>${pct}%</strong> (${completed}/${tasks.length})</span>
+              </div>
+              <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${cardColor};"></div></div>
+              <div class="project-tasks-list">${tasks.map((t, tIdx) => `<div class="project-task-item ${t.done ? 'done' : ''}"><label style="display:flex; align-items:center; gap:8px; flex:1; cursor:pointer;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})"><span>${escapeHtml(t.text)}</span></label><button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button></div>`).join('')}</div>
+              <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה / צעד (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
+            </div>`;
+          }).join('');
 
-      container.innerHTML = filteredProjects.map(({ proj, realIdx }) => {
-        const tasks = proj.tasks || [], completed = tasks.filter(t => t.done).length, pct = tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
-        return `<div class="project-card" style="border-top-color:${proj.color || '#8b5cf6'}">
-          <div class="project-card-header">
-            <div><span style="font-size:0.75rem; color:${proj.color || '#c084fc'}; font-weight:800;">${escapeHtml(curTopic.title)}</span><div class="project-card-title">${escapeHtml(proj.title)}</div></div>
-            <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.3rem; color:${topicColor}; margin:0;">${escapeHtml(curTopic.title)}</h2>
+            <div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">ניהול פרויקטים, משימות והתקדמות בתחום</div>
           </div>
-          <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${proj.color || '#8b5cf6'};"></div></div>
-          <div class="project-tasks-list">${tasks.map((t, tIdx) => `<div class="project-task-item ${t.done ? 'done' : ''}"><label style="display:flex; align-items:center; gap:8px; flex:1; cursor:pointer;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})"><span>${escapeHtml(t.text)}</span></label><button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button></div>`).join('')}</div>
-          <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
-        </div>`;
-      }).join('');
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" style="background:${topicColor};" onclick="openCreateDirectProjectDialog()">+ הוסף פרויקט / קורס</button>
+            <button class="btn-tool" onclick="openSelectGoalForProjectDialog()">🎯 הוסף מיעד</button>
+          </div>
+        </div>
+        <div class="projects-grid ${isCoursesTopic ? 'courses-three-col' : ''}">${cardsHtml}</div>
+      `;
     }
 
     function promptAddProjectTopic() {
-      showCustomPrompt("נושא חדש לפרויקטים", "הזן שם נושא (למשל: עבודה, בית, מחקר):", "", (name) => {
+      showCustomPrompt("נושא חדש לפרויקטים", "הזן שם נושא:", "", (name) => {
         if (!name || !name.trim()) return;
-        db.projectTopics.push({ id: "ptopic_" + Date.now(), title: name.trim() });
+        const chosenColor = availableCategoryColors[Math.floor(Math.random() * availableCategoryColors.length)].code;
+        db.projectTopics.push({ id: "ptopic_" + Date.now(), title: name.trim(), color: chosenColor, mode: "standard" });
         activeProjectTopicIdx = db.projectTopics.length - 1;
         saveDB(); renderProjectsBoard();
       });
@@ -2583,15 +3342,14 @@
 
     function openCreateDirectProjectDialog() {
       const curTopic = db.projectTopics[activeProjectTopicIdx];
-      showCustomPrompt("פרויקט / קורס חדש", `שם הקורס / פרויקט תחת "${escapeHtml(curTopic.title)}":`, "", (title) => {
+      showCustomPrompt("פרויקט / קורס חדש", `שם הפרויקט / הקורס תחת "${escapeHtml(curTopic.title)}":`, "", (title) => {
         if (!title || !title.trim()) return;
-        const chosenColor = availableCategoryColors[Math.floor(Math.random() * availableCategoryColors.length)].code;
         db.projects.unshift({
           id: "proj_" + Date.now(),
           topicId: curTopic.id,
           title: title.trim(),
           catTitle: curTopic.title,
-          color: chosenColor,
+          color: curTopic.color || '#8b5cf6',
           tasks: []
         });
         saveDB(); renderProjectsBoard();
@@ -2624,7 +3382,7 @@
       if (!item.id) item.id = 'g_' + Date.now();
       const curTopic = db.projectTopics[activeProjectTopicIdx] || db.projectTopics[0];
       if (!findProjectByGoal(item)) {
-        db.projects.unshift({ id: 'proj_' + Date.now(), goalId: item.id, topicId: curTopic.id, title: item.text, catTitle: cat.title, color: cat.color, tasks: [] });
+        db.projects.unshift({ id: 'proj_' + Date.now(), goalId: item.id, topicId: curTopic.id, title: item.text, catTitle: cat.title, color: curTopic.color || cat.color, tasks: [] });
         saveDB(); renderSemesterGoals();
       }
       switchView('projects');
