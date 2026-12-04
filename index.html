@@ -271,7 +271,20 @@
       padding-bottom: 8px;
     }
     .home-widget-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .home-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; padding-left: 3px; }
+
+    .home-day-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+    .home-day-label-box { text-align: center; line-height: 1.25; flex: 1; }
+
+    .home-list { display: flex; flex-direction: column; gap: 7px; max-height: 410px; overflow-y: auto; padding-left: 4px; }
     .home-item-row {
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -283,31 +296,52 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .home-hour-slot {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-right: 3px solid rgba(148, 163, 184, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.83rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 4px solid rgba(148, 163, 184, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
+    .home-hour-slot.morning-slot { border-right-color: #f59e0b; background: rgba(245, 158, 11, 0.07); }
+    .home-hour-slot.afternoon-slot { border-right-color: #38bdf8; background: rgba(56, 189, 248, 0.07); }
+    .home-hour-slot.evening-slot { border-right-color: #a855f7; background: rgba(168, 85, 247, 0.08); }
     .home-hour-slot.has-event {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.35);
-      border-right: 4px solid #38bdf8;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.42);
+      border-right: 5px solid #10b981;
     }
     .home-hour-slot.now-slot {
       border: 1.5px solid #fbbf24;
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(251, 191, 36, 0.16);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
     }
-    .home-hour-time {
-      font-weight: 800;
-      color: #e2e8f0;
-      min-width: 48px;
-      font-size: 0.8rem;
+    .home-hour-time { font-weight: 900; color: #f8fafc; min-width: 52px; font-size: 0.84rem; }
+
+    .weather-hero-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .weather-temp-big { font-size: 2.1rem; font-weight: 900; color: #f8fafc; line-height: 1; }
+    .weather-hourly-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+    .weather-hour-chip {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 7px 5px;
+      text-align: center;
+      font-size: 0.76rem;
     }
 
     .home-credo-banner {
@@ -443,72 +477,24 @@
     .cat-thought .entry-badge { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; }
     .cat-insight .entry-badge { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
 
-    /* ===== מסמכים ופרויקטים - לוח נושאים עליון מסודר ונקי ===== */
-    .docs-split-layout {
-      display: grid;
-      grid-template-columns: 245px 1fr;
-      gap: 16px;
-      min-height: 500px;
-    }
+    /* ===== מסמכים ופרויקטים ===== */
+    .docs-split-layout { display: grid; grid-template-columns: 245px 1fr; gap: 16px; min-height: 500px; }
     @media (max-width: 860px) { .docs-split-layout { grid-template-columns: 1fr; } }
 
-    .workspace-sidebar {
-      background: rgba(15, 23, 42, 0.86);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .sidebar-topic-btn {
-      width: 100%;
-      text-align: right;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .sidebar-topic-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.35));
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
+    .workspace-sidebar { background: rgba(15, 23, 42, 0.86); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .sidebar-topic-btn { width: 100%; text-align: right; padding: 9px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .sidebar-topic-btn.active { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.35)); border-color: #38bdf8; color: #ffffff; }
 
-    .projects-board-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .project-topics-strip {
-      background: rgba(15, 23, 42, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .project-topics-tiles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 8px;
-    }
-
+    .projects-board-wrapper { display: flex; flex-direction: column; gap: 16px; }
+    .project-topics-strip { background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .project-topics-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
     .project-topic-tile {
       background: rgba(255, 255, 255, 0.04);
       border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: 11px;
       padding: 9px 12px;
       color: #e2e8f0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -517,15 +503,17 @@
       transition: all 0.18s ease;
       text-align: right;
     }
-    .project-topic-tile:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.09);
-    }
-    .project-topic-tile.active {
+    .project-topic-tile:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.09); }
+    .project-topic-tile.active { color: #ffffff; font-weight: 900; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); transform: translateY(-2px); }
+
+    .pending-badge-pill {
+      background: #ef4444;
       color: #ffffff;
+      font-size: 0.72rem;
       font-weight: 900;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      transform: translateY(-2px);
+      padding: 1px 7px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
     }
 
     .workspace-main-panel {
@@ -539,45 +527,15 @@
       transition: background 0.25s ease, border-color 0.25s ease;
     }
 
-    .doc-composer-box {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .doc-large-textarea {
-      width: 100%;
-      min-height: 165px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #f8fafc;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      resize: vertical;
-      outline: none;
-    }
+    .doc-composer-box { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .doc-large-textarea { width: 100%; min-height: 165px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 12px 14px; color: #f8fafc; font-size: 0.95rem; line-height: 1.7; resize: vertical; outline: none; }
     .doc-large-textarea:focus { border-color: #38bdf8; }
 
     .topic-notes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
-    .topic-note-card {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-right: 4px solid #38bdf8;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .topic-note-card { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.12); border-right: 4px solid #38bdf8; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
     .topic-note-title { font-size: 0.96rem; font-weight: 800; color: #f8fafc; }
     .topic-note-body { font-size: 0.88rem; color: #cbd5e1; white-space: pre-wrap; line-height: 1.6; }
 
-    /* ===== סרגל ניווט תחתון ===== */
     .bottom-dock {
       position: fixed;
       bottom: 12px;
@@ -616,125 +574,104 @@
     }
     .dock-btn .dock-icon { font-size: 1.12rem; line-height: 1; }
     .dock-btn:hover { background: rgba(255, 255, 255, 0.08); color: #f8fafc; }
-    .dock-btn.active {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
-    }
+    .dock-btn.active { background: linear-gradient(135deg, #2563eb, #0284c7); color: #ffffff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45); }
 
-    /* רשת פרויקטים - 3 בשורה בנושא קורסים */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 16px; }
     .projects-grid.courses-three-col { grid-template-columns: repeat(3, 1fr); }
     @media (max-width: 1080px) { .projects-grid.courses-three-col { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 720px) { .projects-grid, .projects-grid.courses-three-col { grid-template-columns: 1fr; } }
 
-    .project-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid; }
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 6px solid;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease;
+    }
+    .project-card:hover { transform: translateY(-2px); }
+    .project-card.hidden-future { opacity: 0.65; border-style: dashed; }
     .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .project-card-title { font-size: 1.05rem; font-weight: 800; }
+    .project-card-title { font-size: 1.06rem; font-weight: 800; color: #f8fafc; }
     .project-progress-wrap { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 8px; overflow: hidden; }
-    .project-progress-fill { height: 100%; border-radius: 8px; }
-    .project-tasks-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
-    .project-task-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 7px; padding: 6px 9px; font-size: 0.84rem; }
+    .project-progress-fill { height: 100%; border-radius: 8px; transition: width 0.3s ease; }
+
+    .done-steps-banner {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #a7f3d0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .reward-chip-inline {
+      background: #facc15;
+      color: #713f12;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .project-tasks-list { display: flex; flex-direction: column; gap: 6px; max-height: 230px; overflow-y: auto; }
+    .project-task-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 7px; padding: 6px 9px; font-size: 0.84rem; gap: 6px; }
+    .project-task-item.hidden-future { opacity: 0.55; border-style: dashed; }
     .project-task-input { width: 100%; background: rgba(0, 0, 0, 0.35); border: 1px dashed #64748b; border-radius: 6px; padding: 7px 10px; color: #fff; font-size: 0.82rem; outline: none; }
 
-    /* לוח מעקב כושר ובריאות חודשי */
+    .btn-hide-toggle {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hide-toggle.active {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
     .fitness-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 680px) { .fitness-stats-row { grid-template-columns: 1fr; } }
     .fitness-stat-box { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 12px; text-align: center; }
     .fitness-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .fitness-day-cell {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 8px 4px;
-      min-height: 66px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .fitness-day-cell:hover { border-color: #34d399; }
+    .fitness-day-cell { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 8px 4px; min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; }
     .fitness-day-cell.planned { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #f59e0b; color: #fde68a; }
     .fitness-day-cell.done { background: rgba(16, 185, 129, 0.30); border: 2px solid #10b981; color: #a7f3d0; }
 
-    /* לוח בישול ואפייה */
     .cooking-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 820px) { .cooking-columns { grid-template-columns: 1fr; } }
     .cooking-col-box { background: rgba(0, 0, 0, 0.26); border: 1px solid rgba(249, 115, 22, 0.32); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .recipe-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-right: 4px solid #f97316; border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
     .recipe-img-preview { width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px; margin-top: 4px; cursor: pointer; }
 
-    /* לשונית יצירות נפתחת */
     .creations-drawer-box { background: rgba(236, 72, 153, 0.10); border: 1.5px solid rgba(236, 72, 153, 0.45); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .creations-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .creation-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(236, 72, 153, 0.35); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 
-    /* ===== 2. תצוגה שבועית + חלונית בלוקים מסודרת וסולידית בצד ===== */
-    .weekly-builder-layout {
-      display: grid;
-      grid-template-columns: 265px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
+    .weekly-builder-layout { display: grid; grid-template-columns: 265px 1fr; gap: 16px; align-items: start; }
     .weekly-builder-layout.palette-closed { grid-template-columns: 1fr; }
     .weekly-builder-layout.palette-closed .weekly-blocks-sidebar { display: none; }
     @media (max-width: 960px) { .weekly-builder-layout { grid-template-columns: 1fr; } }
 
-    .weekly-blocks-sidebar {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 685px;
-      overflow-y: auto;
-    }
+    .weekly-blocks-sidebar { background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 730px; overflow-y: auto; }
+    .sched-block-chip { padding: 8px 12px; border-radius: 10px; font-size: 0.83rem; font-weight: 700; color: #f1f5f9; background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid var(--chip-accent, #38bdf8); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.16s ease; user-select: none; }
+    .sched-block-chip:hover { background: rgba(51, 65, 85, 0.95); transform: translateX(-2px); }
 
-    /* עיצוב בלוקים נקי, אחיד, מסודר וקריא (ללא עומס צבעים צעקניים) */
-    .sched-block-chip {
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      background: rgba(30, 41, 59, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid var(--chip-accent, #38bdf8);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.16s ease;
-      user-select: none;
-    }
-    .sched-block-chip:hover {
-      background: rgba(51, 65, 85, 0.95);
-      border-color: rgba(148, 163, 184, 0.45);
-      transform: translateX(-2px);
-    }
-
-    .flying-block-clone {
-      position: fixed;
-      z-index: 300000;
-      padding: 8px 14px;
-      border-radius: 10px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.86rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
-      pointer-events: none;
-      transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes blockPopIn {
-      0% { transform: scale(0.75); opacity: 0.2; }
-      70% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    .flying-block-clone { position: fixed; z-index: 300000; padding: 8px 14px; border-radius: 10px; color: #fff; font-weight: 800; font-size: 0.86rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75); pointer-events: none; transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes blockPopIn { 0% { transform: scale(0.75); opacity: 0.2; } 70% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
     .timeline-event-block.just-added { animation: blockPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .weekly-timeline-wrapper { display: flex; flex-direction: column; border: 1px solid var(--card-border); border-radius: 16px; background: rgba(15, 23, 42, 0.85); overflow: hidden; }
@@ -742,43 +679,56 @@
     .weekly-time-gutter-header { width: 72px; flex-shrink: 0; border-left: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800; color: #e2e8f0; }
     .weekly-day-headers-grid, .weekly-days-columns-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; }
     .weekly-day-header-cell { padding: 10px 4px; text-align: center; border-left: 1px solid rgba(255, 255, 255, 0.06); }
-    .weekly-day-header-cell.today { background: rgba(56, 189, 248, 0.16); }
+    .weekly-day-header-cell.today { background: linear-gradient(180deg, rgba(56, 189, 248, 0.34), rgba(2, 132, 199, 0.16)); border-bottom: 3px solid #38bdf8; }
+    .weekly-day-header-cell.today .day-name { color: #7dd3fc; }
     .weekly-day-header-cell .day-name { font-size: 0.94rem; font-weight: 800; }
     .weekly-day-header-cell .day-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
-    .weekly-timeline-scroll { height: 610px; overflow-y: auto; position: relative; display: flex; scrollbar-gutter: stable; }
-    .weekly-time-gutter { width: 72px; flex-shrink: 0; border-left: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.3); position: relative; }
 
-    /* מספרי שעות בולטים וברורים יותר בצד */
-    .weekly-hour-marker {
-      height: 54px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      letter-spacing: 0.2px;
-    }
+    .weekly-timeline-scroll { height: 630px; overflow-y: auto; position: relative; display: flex; scrollbar-gutter: stable; }
+    .weekly-time-gutter { width: 72px; flex-shrink: 0; border-left: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.3); position: relative; }
+    .weekly-hour-marker { height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.84rem; font-weight: 800; color: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .weekly-hour-marker.now-hour-marker { background: rgba(251, 191, 36, 0.25) !important; color: #fde047 !important; }
+
     .weekly-day-column { position: relative; border-left: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; }
-    .weekly-day-column.drag-over { background: rgba(56, 189, 248, 0.14); }
-    .weekly-grid-line { height: 54px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .weekly-day-column.today { background: rgba(56, 189, 248, 0.07); box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.35); }
+    .weekly-day-column.drag-over { background: rgba(56, 189, 248, 0.16); }
+    .weekly-grid-line { height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
     .weekly-grid-line.period-morning, .weekly-hour-marker.period-morning { background: rgba(245, 158, 11, 0.08); }
     .weekly-grid-line.period-afternoon, .weekly-hour-marker.period-afternoon { background: rgba(56, 189, 248, 0.07); }
     .weekly-grid-line.period-evening, .weekly-hour-marker.period-evening { background: rgba(139, 92, 246, 0.11); }
-    .period-label { font-size: 0.66rem; font-weight: 800; }
+    .period-label { font-size: 0.64rem; font-weight: 800; }
     .period-morning .period-label { color: #fbbf24; }
     .period-afternoon .period-label { color: #38bdf8; }
     .period-evening .period-label { color: #c4b5fd; }
+
+    .now-time-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: #f43f5e;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
+    .now-time-line::before {
+      content: 'עכשיו';
+      position: absolute;
+      right: 3px;
+      top: -16px;
+      background: #f43f5e;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
 
     .timeline-event-block { position: absolute; border-radius: 7px; padding: 4px 6px; color: #fff; font-size: 0.78rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1.5px solid rgba(255, 255, 255, 0.35); z-index: 5; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
     .timeline-event-time { font-size: 0.66rem; font-weight: 800; opacity: 0.92; }
     .timeline-event-title { font-weight: 800; line-height: 1.2; word-break: break-word; }
     .timeline-event-detail { font-size: 0.68rem; opacity: 0.94; margin-top: 2px; line-height: 1.15; word-break: break-word; }
 
-    /* שאר הרכיבים */
     .goal-item.done, .quick-task-item.done, .sem-goal-box.done, .project-task-item.done {
       background: rgba(34, 197, 94, 0.18) !important;
       border: 1px solid rgba(34, 197, 94, 0.5) !important;
@@ -789,17 +739,44 @@
       color: #bbf7d0 !important;
     }
 
-    .daily-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .daily-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
     @media (max-width: 880px) { .daily-layout { grid-template-columns: 1fr; } }
-    .hourly-schedule { display: flex; flex-direction: column; gap: 6px; max-height: 640px; overflow-y: auto; padding-left: 6px; }
+    .hourly-schedule { display: flex; flex-direction: column; gap: 4px; max-height: 690px; overflow-y: auto; padding-left: 6px; }
     .hour-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--card-border); }
     .hour-row.morning { background: var(--time-morning); border-right: 4px solid var(--time-morning-border); }
     .hour-row.afternoon { background: var(--time-afternoon); border-right: 4px solid var(--time-afternoon-border); }
     .hour-row.evening { background: var(--time-evening); border-right: 4px solid var(--time-evening-border); }
     .hour-row.current-hour { border: 1.5px solid #38bdf8 !important; background: rgba(56, 189, 248, 0.22) !important; }
     .current-hour-tag { font-size: 0.68rem; background: #0284c7; color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
-    .hour-label { width: 85px; font-size: 0.84rem; font-weight: 800; color: #f1f5f9; display: flex; align-items: center; gap: 4px; }
+    .hour-label { width: 88px; font-size: 0.84rem; font-weight: 800; color: #f1f5f9; display: flex; align-items: center; gap: 4px; }
     .hour-input { flex: 1; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); border-radius: 6px; padding: 5px 9px; color: white; font-size: 0.88rem; }
+
+    .mid-hour-trigger-row { display: flex; align-items: center; gap: 8px; padding: 1px 10px; font-size: 0.72rem; color: #94a3b8; }
+    .btn-mid-hour {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px dashed rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mid-hour:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+
+    .mid-hour-slot-bar {
+      margin: 2px 14px 2px 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      border-right: 4px solid #ec4899;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
 
     .daily-tasks-window, .daily-reflection-box { display: flex; flex-direction: column; gap: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .goals-input-row { display: flex; gap: 8px; }
@@ -920,16 +897,6 @@
     .sem-goals-action-btn { background: none; border: none; color: #fff; font-size: 1.15rem; cursor: pointer; font-weight: bold; }
     .sem-single-top-reminder { background: rgba(234, 179, 8, 0.12); border-bottom: 1px dashed rgba(234, 179, 8, 0.35); color: #fef08a; font-size: 0.8rem; padding: 6px 16px; text-align: center; }
     #semGoalsListContainer { padding: 12px; max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    #semesterGoalsDrawer.expanded #semGoalsListContainer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .sem-cat-section { border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 10px; }
-    .sem-cat-title-row { display: flex; justify-content: space-between; align-items: center; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; border-right: 6px solid; }
-    .sem-cat-title { font-size: 1.05rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-    .btn-add-goal-universal { background: #0284c7 !important; color: #fff !important; border: none; border-radius: 6px; padding: 3px 9px; font-size: 0.76rem; font-weight: 800; }
-    .sem-goal-box { border-radius: 8px; padding: 8px 11px; margin-bottom: 7px; }
-    .sem-goal-main-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.83rem; }
-    .btn-dot-to-project { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.25); color: #c084fc; font-size: 0.65rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-    .btn-step-plus { border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.74rem; font-weight: bold; color: #fff; cursor: pointer; }
-    .steps-pill { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 12px; padding: 2px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
 
     #stepsLogModal, #customPopupBackdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 200000; padding: 16px; }
     .steps-modal-box, .custom-dialog-card { background: #1e293b; border: 2px solid #38bdf8; border-radius: 18px; width: 100%; max-width: 480px; padding: 22px; color: #fff; display: flex; flex-direction: column; gap: 12px; }
@@ -1043,7 +1010,7 @@
       <div class="home-hero-card">
         <div>
           <h2 id="homeGreetingTitle" style="font-size:1.35rem; color:#38bdf8; margin-bottom:4px;">ברוך הבא למרחב האישי שלך ✨</h2>
-          <p style="font-size:0.88rem; color:#cbd5e1;">מבט מרוכז על היום שלך, מערכת השעות, המשימות והרשומות האחרונות.</p>
+          <p style="font-size:0.88rem; color:#cbd5e1;">מבט מרוכז על היום שלך, מערכת השעות, המשימות ומזג האוויר.</p>
         </div>
         <div class="home-quick-actions">
           <button class="btn-primary" style="background:#3b82f6;" onclick="openAddEntryModal('plan')">+ תכנון אירוע 📅</button>
@@ -1064,31 +1031,43 @@
       <div class="home-grid">
         <div class="home-widget">
           <div class="home-widget-header">
-            <span class="home-widget-title" style="color:#38bdf8;">🎯 מטלות להיום</span>
-            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="switchView('daily')">פתח יום ↗</button>
+            <span class="home-widget-title" style="color:#38bdf8;">🎯 מטלות יומיות</span>
+            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="anchorDate=new Date(homeTasksDate); switchView('daily');">פתח יום ↗</button>
           </div>
+
+          <div class="home-day-pager">
+            <button style="padding:3px 8px; font-size:0.78rem;" onclick="shiftHomeTasksDay(-1)" title="יום קודם">‹</button>
+            <div class="home-day-label-box">
+              <div id="homeTasksDayTitle" style="font-size:0.84rem; font-weight:800; color:#f8fafc;">--</div>
+              <div id="homeTasksDateSub" style="font-size:0.72rem; color:#7dd3fc;">--</div>
+            </div>
+            <button style="padding:3px 7px; font-size:0.7rem;" onclick="resetHomeTasksDayToday()" title="חזור להיום">היום</button>
+            <button style="padding:3px 8px; font-size:0.78rem;" onclick="shiftHomeTasksDay(1)" title="יום הבא">›</button>
+          </div>
+
           <div style="display:flex; gap:6px;">
-            <input type="text" id="homeQuickGoalInput" class="hour-input" placeholder="הוסף מטלה להיום..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addHomeTodayGoal(); }">
-            <button class="btn-primary" onclick="addHomeTodayGoal()">+</button>
+            <input type="text" id="homeQuickGoalInput" class="hour-input" placeholder="הוסף מטלה ליום זה..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addHomeDayGoal(); }">
+            <button class="btn-primary" onclick="addHomeDayGoal()">+</button>
           </div>
           <div class="home-list" id="homeTodayGoalsList"></div>
         </div>
 
-        <!-- מערכת שעות מלאה של היום -->
         <div class="home-widget">
           <div class="home-widget-header">
-            <span class="home-widget-title" style="color:#fbbf24;">⏰ מערכת שעות להיום</span>
-            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="switchView('weekly')">לוח שבועי ↗</button>
+            <span class="home-widget-title" style="color:#fbbf24;">⏰ מערכת שעות להיום (05:00-23:00)</span>
+            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="switchView('daily')">עריכת יום ↗</button>
           </div>
           <div class="home-list" id="homeTodayScheduleList"></div>
         </div>
 
         <div class="home-widget">
           <div class="home-widget-header">
-            <span class="home-widget-title" style="color:#6ee7b7;">📖 אחרון ביומן</span>
-            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="switchView('journal')">לכל היומן ↗</button>
+            <span class="home-widget-title" style="color:#7dd3fc;">🌤️ מזג אוויר עדכני</span>
+            <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="promptChangeWeatherCity()">📍 עיר</button>
           </div>
-          <div class="home-list" id="homeRecentEntriesList"></div>
+          <div id="homeWeatherBox" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="color:#94a3b8; font-size:0.85rem; padding:14px 0; text-align:center;">טוען מזג אוויר...</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1155,8 +1134,8 @@
     <div id="viewDaily" class="view-container">
       <div class="daily-layout">
         <section class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3>⏰ לו"ז שעות מובנה</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h3>⏰ לו"ז שעות מובנה (05:00-23:00)</h3>
             <span id="dailyBadge" style="display:none; padding:3px 8px; border-radius:6px; font-size:0.8rem; font-weight:600;"></span>
           </div>
           <div class="hourly-schedule" id="hourlyScheduleList"></div>
@@ -1164,9 +1143,9 @@
 
         <section class="panel">
           <div class="daily-tasks-window">
-            <h3>🎯 חלון מטלות ויעדים להיום</h3>
+            <h3>🎯 חלון מטלות ויעדים ליום זה</h3>
             <div class="goals-input-row">
-              <textarea id="dailyGoalInput" class="fast-textarea" rows="1" placeholder="הוסף משימה / יעד להיום..."></textarea>
+              <textarea id="dailyGoalInput" class="fast-textarea" rows="1" placeholder="הוסף משימה / יעד ליום זה..."></textarea>
               <button class="btn-primary" onclick="addDailyGoal()">הוסף</button>
             </div>
             <ul class="goals-list" id="dailyGoalsList"></ul>
@@ -1196,9 +1175,13 @@
           </div>
 
           <div style="margin-top: 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h3>📝 רשומות מהיום</h3>
-              <button class="btn-tool" style="padding:3px 9px; font-size:0.76rem;" onclick="openAddEntryModal()">+ הוסף רשומה</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <h3>📝 רשומות, חוויות ותובנות ליום זה</h3>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#10b981; color:#6ee7b7;" onclick="openAddEntryModal('experience')">+ חוויה 🌿</button>
+                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#f59e0b; color:#fcd34d;" onclick="openAddEntryModal('insight')">+ תובנה 💡</button>
+                <button class="btn-primary" style="padding:3px 10px; font-size:0.75rem;" onclick="openAddEntryModal()">+ רשומה</button>
+              </div>
             </div>
             <div id="dailyEntriesList"></div>
           </div>
@@ -1206,12 +1189,12 @@
       </div>
     </div>
 
-    <!-- 2. תצוגה שבועית + חלונית בלוקים מסודרת וסולידית בצד -->
+    <!-- 2. תצוגה שבועית -->
     <div id="viewWeekly" class="view-container">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <div>
-            <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה</h3>
+            <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה (05:00-23:00)</h3>
             <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על בלוק מימין או גרור אותו ללוח • לחץ על בלוק בלוח כדי להוסיף/לערוך משפט קצר או שעות</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1294,7 +1277,7 @@
       <div class="panel"><div class="sem-calendar-single-column" id="semCalendarMonthsContainer"></div></div>
     </div>
 
-    <!-- 5. פרויקטים - בלוקים מסודרים למעלה + חלון תצוגה מעוצב -->
+    <!-- 5. פרויקטים ויעדים מאוחדים -->
     <div id="viewProjects" class="view-container">
       <div class="projects-board-wrapper">
         <div class="project-topics-strip">
@@ -1346,7 +1329,7 @@
     </div>
   </div>
 
-  <!-- סרגל כלים תחתון -->
+  <!-- סרגל ניווט תחתון: יומן הכי שמאלי ומסמכים לידו -->
   <nav class="bottom-dock" aria-label="ניווט ראשי">
     <button id="dockBtnNotes" class="dock-btn" onclick="switchView('notes')">
       <span class="dock-icon">📌</span>
@@ -1368,14 +1351,14 @@
       <span>פרויקטים</span>
     </button>
 
-    <button id="dockBtnJournal" class="dock-btn" onclick="switchView('journal')">
-      <span class="dock-icon">📖</span>
-      <span>יומן</span>
-    </button>
-
     <button id="dockBtnDocs" class="dock-btn" onclick="switchView('docs')">
       <span class="dock-icon">✍️</span>
       <span>מסמכים</span>
+    </button>
+
+    <button id="dockBtnJournal" class="dock-btn" onclick="switchView('journal')">
+      <span class="dock-icon">📖</span>
+      <span>יומן</span>
     </button>
   </nav>
 
@@ -1403,20 +1386,16 @@
         <button class="sem-goals-action-btn" onclick="toggleSemesterGoalsDrawer()" title="סגור חלון">✕</button>
       </div>
     </div>
-    <div class="sem-single-top-reminder">✨ <strong>תזכורת:</strong> אם הגעתי ל-5 צעדים ביעד מסוים – מצ'פר את עצמי! 🎁</div>
-    <div style="padding:8px 14px; background:#27272a; display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:0.8rem; color:#a1a1aa;">ניהול יעדים וצעדים</span>
-      <button onclick="promptAddNewCategory()" style="background:#f97316; color:#fff; border:none; border-radius:6px; padding:3px 9px; font-size:0.75rem; font-weight:bold; cursor:pointer;">+ נושא חדש</button>
-    </div>
+    <div class="sem-single-top-reminder">✨ כל היעדים והצעדים משולבים ומנוהלים ישירות בלשונית <strong>פרויקטים</strong>!</div>
     <div id="semGoalsListContainer"></div>
   </div>
 
-  <!-- מודל יומן צעדים -->
+  <!-- מודל יומן צעדים וצ'ופרים -->
   <div id="stepsLogModal" onclick="if(event.target===this) closeStepsModal()">
     <div class="steps-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
         <div>
-          <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">📋 היסטוריית צעדים שבוצעו</h3>
+          <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">📋 היסטוריית צעדים וצ'ופרים</h3>
           <div id="stepsModalGoalTitle" style="font-size:0.85rem; color:#cbd5e1; margin-top:3px;"></div>
         </div>
         <button onclick="closeStepsModal()" style="background:none; border:none; color:#94a3b8; font-size:1.4rem; cursor:pointer;">✕</button>
@@ -1679,9 +1658,9 @@
     ];
 
     const defaultSemesterGoals = [
-      { id: "cat_studies", title: "🎓 לימודים אקדמיים", color: "#3b82f6", items: [{ id: "s1", text: "הגשת כל תרגילי הבית בזמן", done: false, steps: [], subtasks: [] }] },
-      { id: "cat_torah", title: "📖 תורה ועבודת ה׳", color: "#10b981", items: [{ id: "t1", text: "לימוד יומי קבוע", done: false, steps: [], subtasks: [] }] },
-      { id: "cat_health", title: "🏃‍♂️ כושר ובריאות", color: "#f59e0b", items: [{ id: "h1", text: "שגרת אימונים ושינה מסודרת", done: false, steps: [], subtasks: [] }] }
+      { id: "cat_studies", title: "🎓 לימודים אקדמיים ומצוינות", color: "#3b82f6", items: [{ id: "s1", text: "הגשת כל תרגילי הבית בזמן", done: false, steps: [], subtasks: [] }] },
+      { id: "cat_torah", title: "📖 תורה, קודש ועבודת ה׳", color: "#10b981", items: [{ id: "t1", text: "לימוד יומי קבוע", done: false, steps: [], subtasks: [] }] },
+      { id: "cat_health", title: "🏃‍♂️ כושר", color: "#f59e0b", items: [{ id: "h1", text: "שגרת אימונים ורצף חודשי", done: false, steps: [], subtasks: [] }] }
     ];
 
     const defaultTopicDocs = [
@@ -1690,7 +1669,6 @@
       { id: "topic_emuna", title: "✨ אמונה", notes: [] }
     ];
 
-    /* נושאי פרויקטים - ללא "פרויקטים אישיים" ו"התנדבות וקהילה" */
     const defaultProjectTopics = [
       { id: "ptopic_courses", title: "🎓 לימודי קורסים", color: "#3b82f6", mode: "courses" },
       { id: "ptopic_fitness", title: "🏃‍♂️ כושר ובריאות", color: "#10b981", mode: "fitness" },
@@ -1700,8 +1678,12 @@
       { id: "ptopic_writing", title: "✍️ כתיבה והבעה", color: "#ec4899", mode: "standard" },
       { id: "ptopic_self", title: "🪞 דיבור ומפגש עם עצמי", color: "#8b5cf6", mode: "standard" },
       { id: "ptopic_couple", title: "💛 לימודי זוגיות", color: "#f43f5e", mode: "standard" },
+      { id: "ptopic_personal_dev", title: "🧭 פיתוח אישי", color: "#6366f1", mode: "standard" },
+      { id: "ptopic_study_catchup", title: "📚 השלמת לימודים", color: "#06b6d4", mode: "standard" },
+      { id: "ptopic_work_prep", title: "💼 חזרות לקראת עבודה", color: "#d97706", mode: "standard" },
+      { id: "ptopic_hobbies", title: "🎸 תחביבים", color: "#84cc16", mode: "standard" },
       { id: "ptopic_challenges", title: "🏔️ אתגרים ללמוד", color: "#eab308", mode: "standard" },
-      { id: "ptopic_music", title: "🎵 מוזיקה", color: "a855f7", mode: "standard" },
+      { id: "ptopic_music", title: "🎵 מוזיקה", color: "#a855f7", mode: "standard" },
       { id: "ptopic_creations", title: "🎨 יצירות", color: "#db2777", mode: "creations" }
     ];
 
@@ -1734,8 +1716,62 @@
       topicDocs: defaultTopicDocs,
       semesterGoals: defaultSemesterGoals,
       semesterExams: {},
-      parshiotCache: {}
+      parshiotCache: {},
+      weatherCity: { name: "מודיעין", lat: 31.8969, lon: 35.0142 }
     };
+
+    function mapGoalCategoryToProjectTopicId(catTitle) {
+      const t = catTitle || '';
+      if (t.includes('לימודים אקדמיים') || t.includes('קורס')) return 'ptopic_courses';
+      if (t.includes('תורה') || t.includes('קודש')) return 'ptopic_torah';
+      if (t.includes('כושר') || t.includes('בריאות')) return 'ptopic_fitness';
+      if (t.includes('זוגיות') || t.includes('משפחה')) return 'ptopic_couple';
+      if (t.includes('פיתוח אישי')) return 'ptopic_personal_dev';
+      if (t.includes('השלמת לימודים')) return 'ptopic_study_catchup';
+      if (t.includes('עבודה')) return 'ptopic_work_prep';
+      if (t.includes('תחביב')) return 'ptopic_hobbies';
+      return 'ptopic_personal_dev';
+    }
+
+    function mergeSemesterGoalsIntoProjects() {
+      const cats = db.semesterGoals || [];
+      cats.forEach(cat => {
+        const targetTopicId = mapGoalCategoryToProjectTopicId(cat.title);
+        const targetTopicObj = db.projectTopics.find(pt => pt.id === targetTopicId);
+        (cat.items || []).forEach(item => {
+          if (!item.id) item.id = 'g_' + Math.random().toString(36).slice(2, 8);
+          const alreadyExists = db.projects.some(p => (p.goalId && p.goalId === item.id) || p.title === item.text);
+          if (!alreadyExists) {
+            const mappedTasks = (item.subtasks || []).map((st, idx) => ({
+              id: st.id || (Date.now() + idx),
+              text: st.text,
+              done: !!st.done,
+              hiddenFuture: false
+            }));
+            db.projects.push({
+              id: 'proj_from_goal_' + item.id,
+              goalId: item.id,
+              topicId: targetTopicId,
+              title: item.text,
+              catTitle: cat.title,
+              color: (targetTopicObj && targetTopicObj.color) || cat.color || '#3b82f6',
+              done: !!item.done,
+              hiddenFuture: false,
+              steps: Array.isArray(item.steps) ? item.steps : [],
+              tasks: mappedTasks
+            });
+          } else {
+            const p = db.projects.find(x => (x.goalId && x.goalId === item.id) || x.title === item.text);
+            if (p) {
+              if (!Array.isArray(p.steps)) p.steps = [];
+              (item.steps || []).forEach(st => {
+                if (!p.steps.some(ps => ps.id === st.id || ps.text === st.text)) p.steps.push(st);
+              });
+            }
+          }
+        });
+      });
+    }
 
     function normalizeDb() {
       if (!db.entries) db.entries = {};
@@ -1754,7 +1790,6 @@
       if (!Array.isArray(db.projectTopics) || db.projectTopics.length === 0) {
         db.projectTopics = JSON.parse(JSON.stringify(defaultProjectTopics));
       } else {
-        /* הסרת פרויקטים אישיים והתנדבות וקהילה אם קיימים */
         db.projectTopics = db.projectTopics.filter(pt =>
           !pt.title.includes('פרויקטים אישיים') && !pt.title.includes('התנדבות וקהילה')
         );
@@ -1769,8 +1804,15 @@
         });
       }
 
+      mergeSemesterGoalsIntoProjects();
+
       db.projects.forEach(p => {
         if (!p.topicId) p.topicId = db.projectTopics[0].id;
+        if (!Array.isArray(p.steps)) p.steps = [];
+        if (!Array.isArray(p.tasks)) p.tasks = [];
+        if (typeof p.done !== 'boolean') p.done = false;
+        if (typeof p.hiddenFuture !== 'boolean') p.hiddenFuture = false;
+        p.tasks.forEach(t => { if (typeof t.hiddenFuture !== 'boolean') t.hiddenFuture = false; });
       });
 
       if (!db.fitnessTracker || typeof db.fitnessTracker !== 'object') db.fitnessTracker = {};
@@ -1778,27 +1820,25 @@
       if (!Array.isArray(db.creationsList) || db.creationsList.length === 0) {
         db.creationsList = JSON.parse(JSON.stringify(defaultCreationsList));
       }
-
       if (!Array.isArray(db.topicDocs) || db.topicDocs.length === 0) {
         db.topicDocs = JSON.parse(JSON.stringify(defaultTopicDocs));
       }
-      db.topicDocs.forEach(t => {
-        if (!Array.isArray(t.notes)) t.notes = [];
-      });
-
+      db.topicDocs.forEach(t => { if (!Array.isArray(t.notes)) t.notes = []; });
       if (!db.semesterGoals) db.semesterGoals = defaultSemesterGoals;
       if (!db.semesterExams) db.semesterExams = {};
       if (!db.parshiotCache) db.parshiotCache = {};
+      if (!db.weatherCity) db.weatherCity = { name: "מודיעין", lat: 31.8969, lon: 35.0142 };
     }
     normalizeDb();
 
     let activeView = 'home';
     let anchorDate = new Date();
+    let homeTasksDate = new Date();
     let selectedPreviewDate = new Date();
     let tempImageBase64 = null;
     let tempRecipeImageBase64 = null;
     let editingContext = null;
-    let currentStepsGoalContext = null;
+    let currentStepsProjectIdx = null;
     let customPopupCallback = null;
     let activeDocTopicIdx = 0;
     let activeProjectTopicIdx = 0;
@@ -1808,6 +1848,7 @@
     let lastAddedEventId = null;
     let cookingCategoryFilter = 'all';
     let creationsDrawerOpen = true;
+    let cachedWeatherData = null;
 
     const JOURNAL_CATS = {
       plan:       { label: '📅 תכנון אירועים', short: '📅 תכנון אירועים', order: 1 },
@@ -2034,8 +2075,8 @@
       document.getElementById('dockBtnBoard').classList.toggle('active', isBoard);
       document.getElementById('dockBtnHome').classList.toggle('active', view === 'home');
       document.getElementById('dockBtnProjects').classList.toggle('active', view === 'projects');
-      document.getElementById('dockBtnJournal').classList.toggle('active', view === 'journal');
       document.getElementById('dockBtnDocs').classList.toggle('active', view === 'docs');
+      document.getElementById('dockBtnJournal').classList.toggle('active', view === 'journal');
 
       const subbar = document.getElementById('contextSubbar');
       const subtabs = document.getElementById('calendarSubtabs');
@@ -2089,36 +2130,158 @@
       renderProjectsBoard();
     }
 
-    /* ===== 0. מסך הבית (מערכת שעות מלאה של היום גם כששעות ריקות) ===== */
+    /* ===== מזג אוויר בעמוד הבית ===== */
+    function weatherCodeToText(code) {
+      if (code === 0) return ["☀️", "בהיר ושמשי"];
+      if (code <= 2) return ["🌤️", "מעונן חלקית"];
+      if (code === 3) return ["☁️", "מעונן"];
+      if (code <= 48) return ["🌫️", "ערפילי"];
+      if (code <= 57) return ["🌦️", "טפטוף קל"];
+      if (code <= 67) return ["🌧️", "גשם"];
+      if (code <= 77) return ["❄️", "שלג"];
+      if (code <= 82) return ["🌦️", "ממטרים מקומיים"];
+      return ["⛈️", "סופות רעמים"];
+    }
+
+    async function fetchAndRenderWeather() {
+      const box = document.getElementById('homeWeatherBox');
+      if (!box) return;
+      const wCity = db.weatherCity || { name: "מודיעין", lat: 31.8969, lon: 35.0142 };
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${wCity.lat}&longitude=${wCity.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FJerusalem`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("weather");
+        const data = await res.json();
+        cachedWeatherData = data;
+        renderWeatherWidget(data, wCity.name);
+      } catch (e) {
+        if (cachedWeatherData) renderWeatherWidget(cachedWeatherData, wCity.name);
+        else box.innerHTML = `<div style="color:#94a3b8; font-size:0.84rem; padding:12px 0; text-align:center;">לא ניתן לטעון מזג אוויר כרגע.</div>`;
+      }
+    }
+
+    function renderWeatherWidget(data, cityName) {
+      const box = document.getElementById('homeWeatherBox');
+      if (!box || !data || !data.current) return;
+      const temp = Math.round(data.current.temperature_2m);
+      const feels = Math.round(data.current.apparent_temperature);
+      const wind = Math.round(data.current.wind_speed_10m);
+      const [icon, desc] = weatherCodeToText(data.current.weather_code);
+      const maxT = data.daily && data.daily.temperature_2m_max ? Math.round(data.daily.temperature_2m_max[0]) : '--';
+      const minT = data.daily && data.daily.temperature_2m_min ? Math.round(data.daily.temperature_2m_min[0]) : '--';
+
+      const nowHour = new Date().getHours();
+      let hourlyCards = '';
+      if (data.hourly && Array.isArray(data.hourly.time)) {
+        let shown = 0;
+        for (let i = 0; i < data.hourly.time.length && shown < 4; i++) {
+          const hVal = parseInt(data.hourly.time[i].slice(11, 13), 10);
+          if (data.hourly.time[i].startsWith(formatDateKey(new Date())) && hVal >= nowHour) {
+            const [hIcon] = weatherCodeToText(data.hourly.weather_code[i]);
+            hourlyCards += `<div class="weather-hour-chip">
+              <div style="font-weight:700; color:#cbd5e1;">${pad(hVal)}:00</div>
+              <div style="font-size:1.05rem; margin:2px 0;">${hIcon}</div>
+              <div style="font-weight:800; color:#f8fafc;">${Math.round(data.hourly.temperature_2m[i])}°</div>
+            </div>`;
+            shown++;
+          }
+        }
+      }
+
+      box.innerHTML = `
+        <div class="weather-hero-box">
+          <div>
+            <div style="font-size:0.86rem; font-weight:800; color:#7dd3fc;">📍 ${escapeHtml(cityName)}</div>
+            <div style="font-size:0.95rem; font-weight:700; color:#f8fafc; margin-top:3px;">${desc}</div>
+            <div style="font-size:0.76rem; color:#cbd5e1; margin-top:4px;">מרגיש כמו ${feels}° • רוח ${wind} קמ״ש</div>
+            <div style="font-size:0.76rem; color:#fde68a; margin-top:2px;">מקס׳ ${maxT}° / מינ׳ ${minT}°</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2rem; line-height:1;">${icon}</div>
+            <div class="weather-temp-big" style="margin-top:4px;">${temp}°</div>
+          </div>
+        </div>
+        ${hourlyCards ? `<div class="weather-hourly-strip">${hourlyCards}</div>` : ''}
+      `;
+    }
+
+    function promptChangeWeatherCity() {
+      showCustomPrompt("בחירת עיר למזג אוויר", "הזן שם עיר (למשל: מודיעין, ירושלים, תל אביב, נתניה):", db.weatherCity.name || "מודיעין", async (city) => {
+        if (!city || !city.trim()) return;
+        try {
+          const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.trim())}&count=1&language=he&format=json`);
+          const geoData = await geoRes.json();
+          if (geoData.results && geoData.results.length > 0) {
+            const loc = geoData.results[0];
+            db.weatherCity = { name: loc.name || city.trim(), lat: loc.latitude, lon: loc.longitude };
+            saveDB(); fetchAndRenderWeather();
+          } else showCustomAlert("לא נמצאה עיר", "נסה להזין שם עיר מוכר.", "🔍");
+        } catch (e) { showCustomAlert("שגיאה", "לא הצלחנו לאתר את העיר כרגע.", "⚠️"); }
+      });
+    }
+
+    /* ===== 0. מסך הבית ===== */
+    function shiftHomeTasksDay(delta) {
+      homeTasksDate = new Date(homeTasksDate.getFullYear(), homeTasksDate.getMonth(), homeTasksDate.getDate() + delta);
+      renderHomeTasksSection();
+    }
+    function resetHomeTasksDayToday() {
+      homeTasksDate = new Date();
+      renderHomeTasksSection();
+    }
+
+    function renderHomeTasksSection() {
+      const now = new Date();
+      const todayKey = formatDateKey(now);
+      const targetKey = formatDateKey(homeTasksDate);
+      const heb = getHebrewDateInfo(homeTasksDate);
+      let wd = new Intl.DateTimeFormat('he-IL', { weekday: 'long' }).format(homeTasksDate);
+      if (!wd.startsWith('יום ') && wd !== 'שבת') wd = 'יום ' + wd;
+
+      const dayTag = targetKey === todayKey ? 'היום' : (targetKey === formatDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)) ? 'מחר' : (targetKey === formatDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)) ? 'אתמול' : ''));
+      document.getElementById('homeTasksDayTitle').textContent = `${wd}${dayTag ? ' • ' + dayTag : ''}`;
+      document.getElementById('homeTasksDateSub').textContent = `${heb.hebrewDayAndMonth} • ${homeTasksDate.getDate()}/${homeTasksDate.getMonth() + 1}/${homeTasksDate.getFullYear()}`;
+
+      const goalsListEl = document.getElementById('homeTodayGoalsList');
+      const dayGoals = db.dailyGoals[targetKey] || [];
+      goalsListEl.innerHTML = dayGoals.length === 0
+        ? '<div style="color:#94a3b8; font-size:0.83rem; padding:12px 0; text-align:center;">אין מטלות ליום זה. הוסף למעלה!</div>'
+        : dayGoals.map((g, idx) => `<div class="home-item-row ${g.done ? 'done' : ''}" style="cursor:pointer;" onclick="toggleDailyGoal('${targetKey}', ${idx}); renderHomeTasksSection();">
+            <div style="display:flex; align-items:center; gap:8px;"><input type="checkbox" ${g.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleDailyGoal('${targetKey}', ${idx}); renderHomeTasksSection();">
+            <span style="${g.done ? 'text-decoration:line-through; color:#86efac;' : ''}">${escapeHtml(g.text)}</span></div>
+          </div>`).join('');
+    }
+
+    function addHomeDayGoal() {
+      const inp = document.getElementById('homeQuickGoalInput');
+      if (!inp.value.trim()) return;
+      const k = formatDateKey(homeTasksDate);
+      if (!db.dailyGoals[k]) db.dailyGoals[k] = [];
+      db.dailyGoals[k].push({ text: inp.value.trim(), done: false });
+      inp.value = ''; saveDB(); renderHomeTasksSection();
+    }
+
     function renderHomeView() {
       const now = new Date(), hr = now.getHours();
       document.getElementById('homeGreetingTitle').textContent = hr >= 5 && hr < 12 ? "בוקר טוב ומוצלח ☀️" : (hr >= 12 && hr < 18 ? "צהריים טובים 🌤️" : "ערב טוב ומבורך 🌙");
       document.getElementById('homeCredoDisplay').textContent = db.notesCredo || 'לחיות כל רגע ורגע';
 
-      const todayKey = formatDateKey(now);
-      const todayGoals = db.dailyGoals[todayKey] || [];
-      document.getElementById('homeTodayGoalsList').innerHTML = todayGoals.length === 0
-        ? '<div style="color:#94a3b8; font-size:0.83rem; padding:12px 0; text-align:center;">אין מטלות להיום. הוסף למעלה!</div>'
-        : todayGoals.map((g, idx) => `<div class="home-item-row ${g.done ? 'done' : ''}" style="cursor:pointer;" onclick="toggleDailyGoal('${todayKey}', ${idx}); renderHomeView();">
-            <div style="display:flex; align-items:center; gap:8px;"><input type="checkbox" ${g.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleDailyGoal('${todayKey}', ${idx}); renderHomeView();">
-            <span style="${g.done ? 'text-decoration:line-through; color:#86efac;' : ''}">${escapeHtml(g.text)}</span></div>
-          </div>`).join('');
+      renderHomeTasksSection();
 
-      /* מערכת שעות מלאה מ-07:00 עד 23:00 */
+      const todayKey = formatDateKey(now);
       const daySched = db.schedules[todayKey] || {};
       const timelineEvs = (db.weeklyTimelineEvents && db.weeklyTimelineEvents[todayKey]) || [];
-      const schedListEl = document.getElementById('homeTodayScheduleList');
       let slotsHtml = '';
 
-      for (let h = 7; h <= 23; h++) {
+      for (let h = 5; h <= 23; h++) {
         const hourLabel = `${pad(h)}:00`;
         const hourNotes = [];
-
-        if (daySched[hourLabel]) hourNotes.push(daySched[hourLabel]);
-        Object.keys(daySched).forEach(k => {
-          if (k !== hourLabel && k.startsWith(pad(h) + ':')) hourNotes.push(`${k}: ${daySched[k]}`);
+        Object.keys(daySched).sort().forEach(k => {
+          if (k.startsWith(pad(h) + ':')) {
+            hourNotes.push(k === hourLabel ? daySched[k] : `${k}: ${daySched[k]}`);
+          }
         });
-
         timelineEvs.forEach(ev => {
           const [sh] = (ev.startTime || "00:00").split(':').map(Number);
           const [eh] = (ev.endTime || "00:00").split(':').map(Number);
@@ -2128,47 +2291,23 @@
           }
         });
 
+        const periodCls = h < 12 ? 'morning-slot' : (h < 18 ? 'afternoon-slot' : 'evening-slot');
         const hasEv = hourNotes.length > 0;
         const isNow = (h === hr);
+
         slotsHtml += `
-          <div class="home-hour-slot ${hasEv ? 'has-event' : ''} ${isNow ? 'now-slot' : ''}" onclick="anchorDate=new Date(); switchView('daily');" style="cursor:pointer;">
+          <div class="home-hour-slot ${periodCls} ${hasEv ? 'has-event' : ''} ${isNow ? 'now-slot' : ''}" onclick="anchorDate=new Date(); switchView('daily');" style="cursor:pointer;">
             <span class="home-hour-time">${hourLabel}</span>
-            <span style="flex:1; color:${hasEv ? '#f8fafc' : '#64748b'}; font-weight:${hasEv ? '700' : '400'};">
-              ${hasEv ? escapeHtml(hourNotes.join(' | ')) : '—'}
+            <span style="flex:1; color:${hasEv ? '#f8fafc' : '#94a3b8'}; font-weight:${hasEv ? '700' : '400'};">
+              ${hasEv ? escapeHtml(hourNotes.join(' | ')) : 'פנוי'}
             </span>
-            ${isNow ? '<span style="font-size:0.68rem; background:#f59e0b; color:#1c1917; padding:1px 5px; border-radius:4px; font-weight:800;">עכשיו</span>' : ''}
+            ${isNow ? '<span style="font-size:0.68rem; background:#fbbf24; color:#1c1917; padding:1px 6px; border-radius:5px; font-weight:900;">עכשיו</span>' : ''}
           </div>
         `;
       }
-      schedListEl.innerHTML = slotsHtml;
+      document.getElementById('homeTodayScheduleList').innerHTML = slotsHtml;
 
-      const allDates = Object.keys(db.entries || {}).filter(dk => dk <= todayKey).sort().reverse();
-      const recentEntries = [];
-      allDates.forEach(dk => {
-        (db.entries[dk] || []).slice().reverse().forEach((e, revIdx) => {
-          if (recentEntries.length < 5) recentEntries.push({ dateKey: dk, idx: db.entries[dk].length - 1 - revIdx, entry: e });
-        });
-      });
-      document.getElementById('homeRecentEntriesList').innerHTML = recentEntries.length === 0
-        ? '<div style="color:#94a3b8; font-size:0.83rem; padding:12px 0; text-align:center;">עדיין אין רשומות ביומן.</div>'
-        : recentEntries.map(item => {
-            const catInfo = JOURNAL_CATS[item.entry.cat] || JOURNAL_CATS.experience;
-            const [y, m, d] = item.dateKey.split('-').map(Number);
-            const heb = getHebrewDateInfo(new Date(y, m - 1, d));
-            return `<div class="home-item-row" style="cursor:pointer; flex-direction:column; align-items:stretch;" onclick="openSingleEntryInJournal('${item.dateKey}', ${item.entry.id})">
-              <div style="display:flex; justify-content:space-between;"><span style="font-size:0.74rem; color:#38bdf8; font-weight:700;">${catInfo.label}</span><span style="font-size:0.72rem; color:#94a3b8;">${heb.hebrewDayAndMonth}</span></div>
-              <strong style="font-size:0.88rem; margin-top:2px;">${escapeHtml(item.entry.title)}</strong>
-            </div>`;
-          }).join('');
-    }
-
-    function addHomeTodayGoal() {
-      const inp = document.getElementById('homeQuickGoalInput');
-      if (!inp.value.trim()) return;
-      const k = formatDateKey(new Date());
-      if (!db.dailyGoals[k]) db.dailyGoals[k] = [];
-      db.dailyGoals[k].push({ text: inp.value.trim(), done: false });
-      inp.value = ''; saveDB(); renderHomeView();
+      fetchAndRenderWeather();
     }
 
     function openSingleEntryInJournal(dateKey, entryId) {
@@ -2181,9 +2320,7 @@
     }
 
     /* ===== 8. יומן ===== */
-    function setJournalComposerDateToday() {
-      document.getElementById('journalComposerDate').value = formatDateKey(new Date());
-    }
+    function setJournalComposerDateToday() { document.getElementById('journalComposerDate').value = formatDateKey(new Date()); }
 
     function saveQuickJournalComposer() {
       const dateInput = document.getElementById('journalComposerDate');
@@ -2196,25 +2333,14 @@
       const title = titleInput.value.trim();
       const text = textInput.value.trim();
 
-      if (!title && !text) {
-        return showCustomAlert("רשומה ריקה", "כתוב כותרת או תוכן (הגגים, זיכרון או חוויה) לפני השמירה.", "✏️");
-      }
+      if (!title && !text) return showCustomAlert("רשומה ריקה", "כתוב כותרת או תוכן לפני השמירה.", "✏️");
 
       if (!db.entries[dKey]) db.entries[dKey] = [];
       const newId = Date.now();
-      db.entries[dKey].push({
-        id: newId,
-        cat: cat,
-        title: title || (JOURNAL_CATS[cat] ? JOURNAL_CATS[cat].short : 'רשומה'),
-        text: text,
-        img: null
-      });
-
-      titleInput.value = '';
-      textInput.value = '';
+      db.entries[dKey].push({ id: newId, cat, title: title || (JOURNAL_CATS[cat] ? JOURNAL_CATS[cat].short : 'רשומה'), text, img: null });
+      titleInput.value = ''; textInput.value = '';
       expandedEntryIds.add(String(newId));
-      saveDB();
-      renderJournalView();
+      saveDB(); renderJournalView();
     }
 
     function setJournalFilter(cat) { journalFilter = cat; renderJournalView(); }
@@ -2244,15 +2370,10 @@
 
       const pillsContainer = document.getElementById('journalFilterPills');
       const filterOpts = [
-        ['all', 'הכל'],
-        ['plan', '📅 תכנון אירועים'],
-        ['experience', '🌿 חוויות וזכרונות'],
-        ['thought', '💭 מחשבות'],
-        ['insight', '💡 תובנות']
+        ['all', 'הכל'], ['plan', '📅 תכנון אירועים'], ['experience', '🌿 חוויות וזכרונות'],
+        ['thought', '💭 מחשבות'], ['insight', '💡 תובנות']
       ];
-      pillsContainer.innerHTML = filterOpts.map(([k, lbl]) =>
-        `<button class="${journalFilter === k ? 'active' : ''}" onclick="setJournalFilter('${k}')">${lbl}</button>`
-      ).join('');
+      pillsContainer.innerHTML = filterOpts.map(([k, lbl]) => `<button class="${journalFilter === k ? 'active' : ''}" onclick="setJournalFilter('${k}')">${lbl}</button>`).join('');
 
       const searchTerm = (document.getElementById('journalSearchInput').value || '').trim().toLowerCase();
       const container = document.getElementById('journalArchiveContainer');
@@ -2268,16 +2389,12 @@
           .filter(({ entry }) => {
             const safeCat = JOURNAL_CATS[entry.cat] ? entry.cat : 'experience';
             if (journalFilter !== 'all' && safeCat !== journalFilter) return false;
-            if (searchTerm) {
-              const hay = `${entry.title || ''} ${entry.text || ''}`.toLowerCase();
-              if (!hay.includes(searchTerm)) return false;
-            }
+            if (searchTerm && !(`${entry.title || ''} ${entry.text || ''}`.toLowerCase().includes(searchTerm))) return false;
             return true;
           })
           .sort((a, b) => ((JOURNAL_CATS[a.entry.cat] && JOURNAL_CATS[a.entry.cat].order) || 99) - ((JOURNAL_CATS[b.entry.cat] && JOURNAL_CATS[b.entry.cat].order) || 99));
 
         if (matched.length === 0) return;
-
         const [y, m, d] = dKey.split('-').map(Number);
         const curDate = new Date(y, m - 1, d);
         const heb = getHebrewDateInfo(curDate);
@@ -2290,67 +2407,44 @@
         daySheets.map(ds => `<option value="${ds.dKey}">${ds.heb.hebrewDayAndMonth} • ${ds.curDate.getDate()}/${ds.curDate.getMonth() + 1}</option>`).join('');
 
       if (daySheets.length === 0) {
-        container.innerHTML = `<div class="panel" style="text-align:center; padding:35px 15px; color:#94a3b8;">
-          <div style="font-size:2.2rem; margin-bottom:8px;">📖</div>
-          <h3 style="color:#cbd5e1; margin-bottom:6px;">אין רשומות להצגה מהיום והלאה בעבר</h3>
-          <p style="font-size:0.86rem;">השתמש בחלונית הכתיבה למעלה כדי לתעד חוויה, זיכרון, מחשבה או תובנה.</p>
-        </div>`;
+        container.innerHTML = `<div class="panel" style="text-align:center; padding:35px 15px; color:#94a3b8;"><h3>אין רשומות להצגה מהיום והלאה בעבר</h3></div>`;
         return;
       }
 
-      let html = '';
-      let prevMonthName = null;
-
+      let html = '', prevMonthName = null;
       daySheets.forEach(ds => {
         const monthLabel = `חודש ${ds.heb.monthName}`;
         if (monthLabel !== prevMonthName) {
           prevMonthName = monthLabel;
-          html += `<div class="journal-month-divider">
-            <span class="journal-month-divider-title">🗓️ ${escapeHtml(monthLabel)}</span>
-            <span style="font-size:0.8rem; color:#fde68a; font-weight:700;">מעבר חודש</span>
-          </div>`;
+          html += `<div class="journal-month-divider"><span class="journal-month-divider-title">🗓️ ${escapeHtml(monthLabel)}</span><span style="font-size:0.8rem; color:#fde68a; font-weight:700;">מעבר חודש</span></div>`;
         }
-
         const gregFull = `${ds.curDate.getDate()}/${ds.curDate.getMonth() + 1}/${ds.curDate.getFullYear()}`;
         const cardsHtml = ds.matched.map(({ entry, idx }) => {
-          const safeCat = JOURNAL_CATS[entry.cat] ? entry.cat : 'experience';
-          const catMeta = JOURNAL_CATS[safeCat];
+          const safeCat = JOURNAL_CATS[entry.cat] ? entry.cat : 'experience', catMeta = JOURNAL_CATS[safeCat];
           const isExp = journalAllExpanded || expandedEntryIds.has(String(entry.id));
           const snippet = (entry.text || '').replace(/\n/g, ' ').slice(0, 120);
-
           return `<div id="jCard_${entry.id}" class="j-doc-card cat-${safeCat} ${isExp ? 'expanded' : ''}">
             <div class="j-doc-header" onclick="toggleSingleJournalCard('${entry.id}')">
-              <div class="j-doc-title-row">
-                <span class="entry-badge">${catMeta.label}</span>
-                <span class="j-doc-title">${escapeHtml(entry.title)}</span>
-              </div>
+              <div class="j-doc-title-row"><span class="entry-badge">${catMeta.label}</span><span class="j-doc-title">${escapeHtml(entry.title)}</span></div>
               <div style="display:flex; gap:6px; align-items:center;" onclick="event.stopPropagation()">
                 <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem;" onclick="toggleSingleJournalCard('${entry.id}')">${isExp ? 'כווץ ▲' : 'הרחב ▼'}</button>
-                <button class="btn-tool" style="padding:3px 7px; font-size:0.74rem;" onclick="editEntry('${ds.dKey}', ${idx})" title="ערוך">✏️</button>
-                <button class="btn-tool" style="padding:3px 7px; font-size:0.74rem; color:#f87171;" onclick="deleteEntry('${ds.dKey}', ${idx})" title="מחק">✕</button>
+                <button class="btn-tool" style="padding:3px 7px; font-size:0.74rem;" onclick="editEntry('${ds.dKey}', ${idx})">✏️</button>
+                <button class="btn-tool" style="padding:3px 7px; font-size:0.74rem; color:#f87171;" onclick="deleteEntry('${ds.dKey}', ${idx})">✕</button>
               </div>
             </div>
             ${snippet ? `<div class="j-doc-snippet" onclick="toggleSingleJournalCard('${entry.id}')">${escapeHtml(snippet)}${(entry.text || '').length > 120 ? '...' : ''}</div>` : ''}
-            <div class="j-doc-full-body">
-              <div>${escapeHtml(entry.text || '')}</div>
-              ${entry.externalUrl ? `<a href="${escapeHtml(entry.externalUrl)}" target="_blank" class="doc-link-pill">🔗 פתח מסמך מלא ↗</a>` : ''}
-              ${entry.img ? `<div><img src="${entry.img}" class="entry-img-thumb" style="width:140px; height:105px;" onclick="openLightbox('${entry.img}')"></div>` : ''}
-            </div>
+            <div class="j-doc-full-body"><div>${escapeHtml(entry.text || '')}</div>${entry.externalUrl ? `<a href="${escapeHtml(entry.externalUrl)}" target="_blank" class="doc-link-pill">🔗 פתח מסמך מלא ↗</a>` : ''}${entry.img ? `<div><img src="${entry.img}" class="entry-img-thumb" style="width:140px; height:105px;" onclick="openLightbox('${entry.img}')"></div>` : ''}</div>
           </div>`;
         }).join('');
 
         html += `<section id="jDaySheet_${ds.dKey}" class="journal-day-sheet">
           <div class="journal-day-banner">
-            <div>
-              <span class="journal-day-heb-main">${ds.wd} • ${ds.heb.hebrewDayAndMonth}</span>
-              <span class="journal-day-greg-sub"> (${gregFull}${ds.heb.holiday ? ' • ' + ds.heb.holiday : ''}${ds.heb.shabbat ? ' • ' + ds.heb.shabbat : ''})</span>
-            </div>
+            <div><span class="journal-day-heb-main">${ds.wd} • ${ds.heb.hebrewDayAndMonth}</span><span class="journal-day-greg-sub"> (${gregFull}${ds.heb.holiday ? ' • ' + ds.heb.holiday : ''}${ds.heb.shabbat ? ' • ' + ds.heb.shabbat : ''})</span></div>
             <button class="btn-tool" style="padding:3px 9px; font-size:0.74rem;" onclick="prepareComposerForDay('${ds.dKey}')">+ פתק ליום זה</button>
           </div>
           ${cardsHtml}
         </section>`;
       });
-
       container.innerHTML = html;
     }
 
@@ -2367,26 +2461,14 @@
       if (activeDocTopicIdx >= db.topicDocs.length) activeDocTopicIdx = 0;
 
       const listEl = document.getElementById('docTopicsList');
-      listEl.innerHTML = db.topicDocs.map((t, idx) => `
-        <button class="sidebar-topic-btn ${idx === activeDocTopicIdx ? 'active' : ''}" onclick="activeDocTopicIdx=${idx}; renderDocsView();">
-          <span>${escapeHtml(t.title)}</span>
-          <span style="font-size:0.72rem; opacity:0.8;">${(t.notes || []).length}</span>
-        </button>
-      `).join('');
+      listEl.innerHTML = db.topicDocs.map((t, idx) => `<button class="sidebar-topic-btn ${idx === activeDocTopicIdx ? 'active' : ''}" onclick="activeDocTopicIdx=${idx}; renderDocsView();"><span>${escapeHtml(t.title)}</span><span style="font-size:0.72rem; opacity:0.8;">${(t.notes || []).length}</span></button>`).join('');
 
-      const topic = db.topicDocs[activeDocTopicIdx];
-      const panel = document.getElementById('docTopicEditorPanel');
-      const topicNotes = topic.notes || [];
-
+      const topic = db.topicDocs[activeDocTopicIdx], panel = document.getElementById('docTopicEditorPanel'), topicNotes = topic.notes || [];
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">
           <h2 style="font-size:1.25rem; color:#38bdf8;">${escapeHtml(topic.title)}</h2>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-tool" onclick="renameDocTopic(${activeDocTopicIdx})">✏️ שנה שם</button>
-            ${db.topicDocs.length > 1 ? `<button class="btn-tool" style="color:#f87171;" onclick="deleteDocTopic(${activeDocTopicIdx})">🗑️ מחק</button>` : ''}
-          </div>
+          <div style="display:flex; gap:6px;"><button class="btn-tool" onclick="renameDocTopic(${activeDocTopicIdx})">✏️ שנה שם</button>${db.topicDocs.length > 1 ? `<button class="btn-tool" style="color:#f87171;" onclick="deleteDocTopic(${activeDocTopicIdx})">🗑️ מחק</button>` : ''}</div>
         </div>
-
         <div class="doc-composer-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#7dd3fc; font-size:0.95rem;">✍️ חלון כתיבה בנושא ${escapeHtml(topic.title)}</strong>
@@ -2395,54 +2477,30 @@
           <input type="text" id="bigDocTitleInput" class="hour-input" style="font-weight:700; padding:8px 12px;" placeholder="כותרת לפתק / מסמך (אופציונלי)...">
           <textarea id="bigDocTextArea" class="doc-large-textarea" placeholder="כתוב כאן את התוכן בנושא ${escapeHtml(topic.title)}, ואז לחץ על '+ הוסף לרשימה'..."></textarea>
         </div>
-
         <div>
           <h3 style="font-size:1rem; color:#fbbf24; margin-bottom:10px;">📌 רשימת פתקים ומסמכים בנושא (${topicNotes.length})</h3>
           ${topicNotes.length === 0
-            ? `<div style="color:#94a3b8; font-size:0.85rem; padding:16px; background:rgba(0,0,0,0.22); border-radius:10px; text-align:center;">עדיין אין פריטים ברשימה של נושא זה. כתוב למעלה ולחץ על <strong>"+ הוסף לרשימה"</strong>.</div>`
-            : `<div class="topic-notes-list">${topicNotes.map((n, nIdx) => `
-                <div class="topic-note-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                    <span class="topic-note-title">${escapeHtml(n.title || 'מסמך / פתק')}</span>
-                    <div style="display:flex; gap:4px;">
-                      <button onclick="openEditTopicNoteModal(${activeDocTopicIdx}, ${nIdx})" style="background:rgba(255,255,255,0.08); border:none; color:#38bdf8; cursor:pointer; font-size:0.78rem; padding:2px 6px; border-radius:5px;" title="ערוך">✏️ ערוך</button>
-                      <button onclick="deleteTopicNote(${activeDocTopicIdx}, ${nIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.82rem; padding:2px 4px;" title="מחק">✕</button>
-                    </div>
-                  </div>
-                  <div class="topic-note-body">${escapeHtml(n.text || '')}</div>
-                  ${n.date ? `<div style="font-size:0.7rem; color:#94a3b8; margin-top:auto;">${escapeHtml(n.date)}</div>` : ''}
-                </div>
-              `).join('')}</div>`
+            ? `<div style="color:#94a3b8; font-size:0.85rem; padding:16px; background:rgba(0,0,0,0.22); border-radius:10px; text-align:center;">אין פריטים ברשימה של נושא זה.</div>`
+            : `<div class="topic-notes-list">${topicNotes.map((n, nIdx) => `<div class="topic-note-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><span class="topic-note-title">${escapeHtml(n.title || 'מסמך / פתק')}</span>
+                <div style="display:flex; gap:4px;"><button onclick="openEditTopicNoteModal(${activeDocTopicIdx},${nIdx})" style="background:rgba(255,255,255,0.08); border:none; color:#38bdf8; cursor:pointer; font-size:0.78rem; padding:2px 6px; border-radius:5px;">✏️ ערוך</button><button onclick="deleteTopicNote(${activeDocTopicIdx},${nIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.82rem;">✕</button></div></div>
+                <div class="topic-note-body">${escapeHtml(n.text || '')}</div>
+                ${n.date ? `<div style="font-size:0.7rem; color:#94a3b8; margin-top:auto;">${escapeHtml(n.date)}</div>` : ''}
+              </div>`).join('')}</div>`
           }
         </div>
       `;
     }
 
     function addNoteFromBigDocWindow(topicIdx) {
-      const titleInp = document.getElementById('bigDocTitleInput');
-      const textArea = document.getElementById('bigDocTextArea');
-      const title = titleInp.value.trim();
-      const text = textArea.value.trim();
-
-      if (!title && !text) {
-        return showCustomAlert("חלון הכתיבה ריק", "כתוב כותרת או תוכן בחלון הכתיבה לפני ההוספה לרשימה.", "✏️");
-      }
-
+      const titleInp = document.getElementById('bigDocTitleInput'), textArea = document.getElementById('bigDocTextArea');
+      const title = titleInp.value.trim(), text = textArea.value.trim();
+      if (!title && !text) return showCustomAlert("חלון הכתיבה ריק", "כתוב כותרת או תוכן לפני ההוספה.", "✏️");
       if (!Array.isArray(db.topicDocs[topicIdx].notes)) db.topicDocs[topicIdx].notes = [];
       const n = new Date();
-      db.topicDocs[topicIdx].notes.unshift({
-        id: Date.now(),
-        title: title || `פתק #${db.topicDocs[topicIdx].notes.length + 1}`,
-        text: text,
-        date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`
-      });
-
-      titleInp.value = '';
-      textArea.value = '';
-      saveDB();
-      renderDocsView();
+      db.topicDocs[topicIdx].notes.unshift({ id: Date.now(), title: title || `פתק #${db.topicDocs[topicIdx].notes.length + 1}`, text, date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}` });
+      titleInp.value = ''; textArea.value = ''; saveDB(); renderDocsView();
     }
-
     function openEditTopicNoteModal(topicIdx, noteIdx) {
       const note = db.topicDocs[topicIdx].notes[noteIdx];
       editingTopicNoteCtx = { topicIdx, noteIdx };
@@ -2450,47 +2508,31 @@
       document.getElementById('editTopicNoteText').value = note.text || '';
       document.getElementById('editTopicNoteModal').style.display = 'flex';
     }
-
-    function closeEditTopicNoteModal() {
-      document.getElementById('editTopicNoteModal').style.display = 'none';
-      editingTopicNoteCtx = null;
-    }
-
+    function closeEditTopicNoteModal() { document.getElementById('editTopicNoteModal').style.display = 'none'; editingTopicNoteCtx = null; }
     function saveEditedTopicNote() {
       if (!editingTopicNoteCtx) return;
       const { topicIdx, noteIdx } = editingTopicNoteCtx;
       db.topicDocs[topicIdx].notes[noteIdx].title = document.getElementById('editTopicNoteTitle').value.trim() || 'מסמך / פתק';
       db.topicDocs[topicIdx].notes[noteIdx].text = document.getElementById('editTopicNoteText').value.trim();
-      saveDB();
-      closeEditTopicNoteModal();
-      renderDocsView();
+      saveDB(); closeEditTopicNoteModal(); renderDocsView();
     }
-
     function deleteTopicNote(topicIdx, noteIdx) {
-      showCustomConfirm("מחיקת פריט", "האם למחוק פריט זה מהרשימה?", () => {
-        db.topicDocs[topicIdx].notes.splice(noteIdx, 1);
-        saveDB();
-        renderDocsView();
-      });
+      showCustomConfirm("מחיקת פריט", "האם למחוק פריט זה?", () => { db.topicDocs[topicIdx].notes.splice(noteIdx, 1); saveDB(); renderDocsView(); });
     }
-
     function promptAddDocTopic() {
-      showCustomPrompt("נושא חדש למסמכים", "הזן שם נושא חדש:", "", (name) => {
+      showCustomPrompt("נושא חדש למסמכים", "שם הנושא:", "", (name) => {
         if (!name || !name.trim()) return;
         db.topicDocs.push({ id: "topic_" + Date.now(), title: name.trim(), notes: [] });
-        activeDocTopicIdx = db.topicDocs.length - 1;
-        saveDB(); renderDocsView();
+        activeDocTopicIdx = db.topicDocs.length - 1; saveDB(); renderDocsView();
       });
     }
-
     function renameDocTopic(topicIdx) {
-      showCustomPrompt("שינוי שם נושא", "הזן שם חדש:", db.topicDocs[topicIdx].title, (newName) => {
+      showCustomPrompt("שינוי שם נושא", "שם חדש:", db.topicDocs[topicIdx].title, (newName) => {
         if (newName && newName.trim()) { db.topicDocs[topicIdx].title = newName.trim(); saveDB(); renderDocsView(); }
       });
     }
-
     function deleteDocTopic(topicIdx) {
-      showCustomConfirm("מחיקת נושא", `למחוק את הנושא "${escapeHtml(db.topicDocs[topicIdx].title)}"?`, () => {
+      showCustomConfirm("מחיקת נושא", `למחוק את "${escapeHtml(db.topicDocs[topicIdx].title)}"?`, () => {
         db.topicDocs.splice(topicIdx, 1); activeDocTopicIdx = 0; saveDB(); renderDocsView();
       });
     }
@@ -2530,7 +2572,7 @@
       scheduleContainer.innerHTML = '';
       const daySchedule = db.schedules[dateKey] || {};
 
-      for (let h = 6; h <= 23; h++) {
+      for (let h = 5; h <= 23; h++) {
         const timeStr = `${String(h).padStart(2, '0')}:00`;
         const periodClass = h >= 18 ? 'evening' : (h >= 12 ? 'afternoon' : 'morning');
         const periodIcon = h >= 18 ? '🌙' : (h >= 12 ? '🌤️' : '☀');
@@ -2541,15 +2583,44 @@
         row.innerHTML = `<div class="hour-label">${periodIcon} ${timeStr} ${isCurrentSlot ? '<span class="current-hour-tag">עכשיו</span>' : ''}</div>`;
         const inputEl = document.createElement('input');
         inputEl.type = 'text'; inputEl.className = 'hour-input'; inputEl.value = daySchedule[timeStr] || '';
-        inputEl.placeholder = 'משימה לשעה זו...';
+        inputEl.placeholder = 'משימה לשעה עגולה זו...';
         inputEl.addEventListener('change', () => saveScheduleHour(dateKey, timeStr, inputEl.value));
         row.appendChild(inputEl);
         scheduleContainer.appendChild(row);
+
+        const midKeys = Object.keys(daySchedule).filter(k => k.startsWith(pad(h) + ':') && k !== timeStr).sort();
+        midKeys.forEach(mk => {
+          const midBar = document.createElement('div');
+          midBar.className = 'mid-hour-slot-bar';
+          midBar.innerHTML = `
+            <div><strong style="color:#f9a8d4;">⏱️ ${escapeHtml(mk)}</strong> • <span>${escapeHtml(daySchedule[mk])}</span></div>
+            <button onclick="saveScheduleHour('${dateKey}','${mk}',''); renderDailyView();" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-size:0.75rem;">✕</button>
+          `;
+          scheduleContainer.appendChild(midBar);
+        });
+
+        const trigRow = document.createElement('div');
+        trigRow.className = 'mid-hour-trigger-row';
+        trigRow.innerHTML = `<button type="button" class="btn-mid-hour" onclick="promptAddMidHourTask('${dateKey}', ${h})">+ משימה באמצע שעה (${pad(h)}:xx)</button>`;
+        scheduleContainer.appendChild(trigRow);
       }
 
       renderDailyGoals(dateKey);
       loadDailyReflection(dateKey);
       renderDailyEntries(dateKey);
+    }
+
+    function promptAddMidHourTask(dateKey, hour) {
+      showCustomPrompt("משימה באמצע שעה", `באיזו דקה בתוך השעה ${pad(hour)}:00? (הזן 00-59, למשל 30):`, "30", (minStr) => {
+        if (minStr === null) return;
+        const mNum = Math.max(1, Math.min(59, parseInt(minStr, 10) || 30));
+        const exactTime = `${pad(hour)}:${pad(mNum)}`;
+        showCustomPrompt("תוכן המשימה", `משימה לשעה ${exactTime}:`, "", (taskTxt) => {
+          if (!taskTxt || !taskTxt.trim()) return;
+          saveScheduleHour(dateKey, exactTime, taskTxt.trim());
+          renderDailyView();
+        });
+      });
     }
 
     function saveScheduleHour(dateKey, hour, val) {
@@ -2620,7 +2691,7 @@
         .sort((a, b) => ((JOURNAL_CATS[a.e.cat] && JOURNAL_CATS[a.e.cat].order) || 99) - ((JOURNAL_CATS[b.e.cat] && JOURNAL_CATS[b.e.cat].order) || 99));
 
       if (entries.length === 0) {
-        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; margin-top:6px;">אין רשומות ליום זה עדיין.</div>';
+        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; margin-top:6px;">אין רשומות ליום זה עדיין. לחץ למעלה על הוספת רשומה, חוויה או תובנה.</div>';
         return;
       }
       container.innerHTML = entries.map(({ e, idx }) => {
@@ -2654,7 +2725,7 @@
     function openLightbox(src) { document.getElementById('lightboxImgTarget').src = src; document.getElementById('imageLightboxModal').style.display = 'flex'; }
     function closeLightbox() { document.getElementById('imageLightboxModal').style.display = 'none'; }
 
-    /* ===== 2. תצוגה שבועית + בלוקים נקיים + עריכה והוספת משפט קצר לאחר השיבוץ ===== */
+    /* ===== 2. תצוגה שבועית ===== */
     function timeToDec(t) { var p = (t || '00:00').split(':').map(Number); return p[0] + (p[1] || 0) / 60; }
     function computeLanes(evs) {
       var items = evs.map(function (ev, i) { var s = timeToDec(ev.startTime); return { i: i, s: s, e: Math.max(s + 0.5, timeToDec(ev.endTime)) }; }).sort(function (a, b) { return a.s - b.s; });
@@ -2669,105 +2740,72 @@
       flush(); return res;
     }
 
-    function toggleWeeklyBlocksPalette() {
-      document.getElementById('weeklyBuilderLayout').classList.toggle('palette-closed');
-    }
+    function toggleWeeklyBlocksPalette() { document.getElementById('weeklyBuilderLayout').classList.toggle('palette-closed'); }
 
     function renderWeeklyBlocksPalette() {
       const listEl = document.getElementById('weeklyBlocksListContainer');
       if (!listEl) return;
       const blocks = db.weeklyScheduleBlocks || defaultWeeklyScheduleBlocks;
-
       listEl.innerHTML = blocks.map((blk, idx) => `
-        <div class="sched-block-chip" draggable="true"
-             id="paletteBlock_${blk.id}"
-             style="--chip-accent: ${blk.color || '#38bdf8'};"
-             ondragstart="handleBlockDragStart(event, ${idx})"
-             onclick="openScheduleBlockModalForBlock(${idx}, null, '09:00', this)">
-          <span>${escapeHtml(blk.title)}</span>
-          <span style="font-size:0.78rem; color:#94a3b8;">＋</span>
+        <div class="sched-block-chip" draggable="true" id="paletteBlock_${blk.id}" style="--chip-accent: ${blk.color || '#38bdf8'};"
+             ondragstart="handleBlockDragStart(event, ${idx})" onclick="openScheduleBlockModalForBlock(${idx}, null, '09:00', this)">
+          <span>${escapeHtml(blk.title)}</span><span style="font-size:0.78rem; color:#94a3b8;">＋</span>
         </div>
       `).join('');
     }
 
-    function handleBlockDragStart(e, blkIdx) {
-      e.dataTransfer.setData('text/plain', String(blkIdx));
-      e.dataTransfer.effectAllowed = 'copy';
-    }
+    function handleBlockDragStart(e, blkIdx) { e.dataTransfer.setData('text/plain', String(blkIdx)); e.dataTransfer.effectAllowed = 'copy'; }
 
     function promptAddCustomScheduleBlock() {
       showCustomPrompt("הוספת בלוק לתבנית", "הזן שם נושא לבלוק:", "", (title) => {
         if (!title || !title.trim()) return;
         const colors = ["#38bdf8", "#10b981", "#f59e0b", "#a855f7", "#ec4899", "#14b8a6"];
-        db.weeklyScheduleBlocks.push({
-          id: "blk_" + Date.now(),
-          title: title.trim(),
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-        saveDB();
-        renderWeeklyBlocksPalette();
+        db.weeklyScheduleBlocks.push({ id: "blk_" + Date.now(), title: title.trim(), color: colors[Math.floor(Math.random() * colors.length)] });
+        saveDB(); renderWeeklyBlocksPalette();
       });
     }
 
     function animateBlockFlight(sourceEl, targetColEl, blk) {
       if (!sourceEl || !targetColEl) return;
-      const sRect = sourceEl.getBoundingClientRect();
-      const tRect = targetColEl.getBoundingClientRect();
-
+      const sRect = sourceEl.getBoundingClientRect(), tRect = targetColEl.getBoundingClientRect();
       const clone = document.createElement('div');
       clone.className = 'flying-block-clone';
       clone.textContent = blk.title;
       clone.style.background = blk.color || '#2563eb';
-      clone.style.left = sRect.left + 'px';
-      clone.style.top = sRect.top + 'px';
-      clone.style.width = sRect.width + 'px';
+      clone.style.left = sRect.left + 'px'; clone.style.top = sRect.top + 'px'; clone.style.width = sRect.width + 'px';
       document.body.appendChild(clone);
-
       requestAnimationFrame(() => {
-        clone.style.left = (tRect.left + 8) + 'px';
-        clone.style.top = (tRect.top + 80) + 'px';
-        clone.style.width = Math.max(90, tRect.width - 16) + 'px';
-        clone.style.opacity = '0.25';
-        clone.style.transform = 'scale(0.88)';
+        clone.style.left = (tRect.left + 8) + 'px'; clone.style.top = (tRect.top + 80) + 'px';
+        clone.style.width = Math.max(90, tRect.width - 16) + 'px'; clone.style.opacity = '0.25'; clone.style.transform = 'scale(0.88)';
       });
-
       setTimeout(() => clone.remove(), 540);
     }
 
     function openScheduleBlockModalForBlock(blkIdx, targetDateKey = null, defaultStart = "09:00", sourceEl = null) {
       const blk = (db.weeklyScheduleBlocks || defaultWeeklyScheduleBlocks)[blkIdx];
       if (!blk) return;
-
       editingTimelineEventCtx = null;
-      const startOfWeek = new Date(anchorDate);
-      startOfWeek.setDate(anchorDate.getDate() - anchorDate.getDay());
+      const startOfWeek = new Date(anchorDate); startOfWeek.setDate(anchorDate.getDate() - anchorDate.getDay());
       const dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 
       const daySelect = document.getElementById('schedBlockDaySelect');
-      daySelect.style.display = 'block';
-      document.getElementById('schedBlockDayLabel').style.display = 'block';
+      daySelect.style.display = 'block'; document.getElementById('schedBlockDayLabel').style.display = 'block';
       document.getElementById('schedBlockDeleteBtn').style.display = 'none';
-
       daySelect.innerHTML = '';
       for (let i = 0; i < 7; i++) {
-        const d = new Date(startOfWeek);
-        d.setDate(startOfWeek.getDate() + i);
+        const d = new Date(startOfWeek); d.setDate(startOfWeek.getDate() + i);
         const dk = formatDateKey(d);
         const opt = document.createElement('option');
-        opt.value = dk;
-        opt.textContent = `יום ${dayNames[i]} (${d.getDate()}/${d.getMonth() + 1})`;
+        opt.value = dk; opt.textContent = `יום ${dayNames[i]} (${d.getDate()}/${d.getMonth() + 1})`;
         if (targetDateKey === dk || (!targetDateKey && i === 0)) opt.selected = true;
         daySelect.appendChild(opt);
       }
 
       const [sh, sm] = defaultStart.split(':').map(Number);
-      const endH = Math.min(23, sh + 1);
-      const defaultEnd = `${String(endH).padStart(2, '0')}:${String(sm || 0).padStart(2, '0')}`;
-
       pendingScheduleBlock = { blk, sourceEl };
       document.getElementById('schedBlockModalTitle').textContent = `🧱 שיבוץ: ${blk.title}`;
       document.getElementById('schedBlockStartTime').value = defaultStart;
-      document.getElementById('schedBlockEndTime').value = defaultEnd;
+      document.getElementById('schedBlockEndTime').value = `${pad(Math.min(23, sh + 1))}:${pad(sm || 0)}`;
       document.getElementById('schedBlockDetailInput').value = '';
       document.getElementById('scheduleBlockModal').style.display = 'flex';
       setTimeout(() => document.getElementById('schedBlockDetailInput').focus(), 40);
@@ -2776,13 +2814,10 @@
     function openEditTimelineEventModal(dKey, evIdx) {
       const ev = db.weeklyTimelineEvents[dKey][evIdx];
       if (!ev) return;
-      pendingScheduleBlock = null;
-      editingTimelineEventCtx = { dKey, evIdx };
-
+      pendingScheduleBlock = null; editingTimelineEventCtx = { dKey, evIdx };
       document.getElementById('schedBlockDaySelect').style.display = 'none';
       document.getElementById('schedBlockDayLabel').style.display = 'none';
       document.getElementById('schedBlockDeleteBtn').style.display = 'inline-block';
-
       document.getElementById('schedBlockModalTitle').textContent = `✏️ עריכת בלוק: ${ev.title}`;
       document.getElementById('schedBlockStartTime').value = ev.startTime || "09:00";
       document.getElementById('schedBlockEndTime').value = ev.endTime || "10:00";
@@ -2793,8 +2828,7 @@
 
     function closeScheduleBlockModal() {
       document.getElementById('scheduleBlockModal').style.display = 'none';
-      pendingScheduleBlock = null;
-      editingTimelineEventCtx = null;
+      pendingScheduleBlock = null; editingTimelineEventCtx = null;
     }
 
     function confirmScheduleBlockPlacement() {
@@ -2805,50 +2839,32 @@
       if (editingTimelineEventCtx) {
         const { dKey, evIdx } = editingTimelineEventCtx;
         const ev = db.weeklyTimelineEvents[dKey][evIdx];
-        ev.startTime = startTime;
-        ev.endTime = endTime;
-        ev.detail = detail;
+        ev.startTime = startTime; ev.endTime = endTime; ev.detail = detail;
         lastAddedEventId = ev.id;
-        saveDB();
-        closeScheduleBlockModal();
-        renderWeeklyTimelineView();
+        saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
         return;
       }
 
       if (!pendingScheduleBlock) return;
       const { blk, sourceEl } = pendingScheduleBlock;
       const dKey = document.getElementById('schedBlockDaySelect').value;
-
-      if (!db.weeklyTimelineEvents) db.weeklyTimelineEvents = {};
       if (!db.weeklyTimelineEvents[dKey]) db.weeklyTimelineEvents[dKey] = [];
-
       const newId = Date.now();
       lastAddedEventId = newId;
-      db.weeklyTimelineEvents[dKey].push({
-        id: newId,
-        title: blk.title,
-        detail: detail,
-        startTime: startTime,
-        endTime: endTime,
-        color: blk.color
-      });
+      db.weeklyTimelineEvents[dKey].push({ id: newId, title: blk.title, detail, startTime, endTime, color: blk.color });
 
       const targetCol = document.querySelector(`.weekly-day-column[data-date="${dKey}"]`);
       const srcEl = sourceEl || document.getElementById(`paletteBlock_${blk.id}`);
       animateBlockFlight(srcEl, targetCol, blk);
 
-      saveDB();
-      closeScheduleBlockModal();
-      renderWeeklyTimelineView();
+      saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
     }
 
     function deleteCurrentEditingTimelineEvent() {
       if (!editingTimelineEventCtx) return;
       const { dKey, evIdx } = editingTimelineEventCtx;
       db.weeklyTimelineEvents[dKey].splice(evIdx, 1);
-      saveDB();
-      closeScheduleBlockModal();
-      renderWeeklyTimelineView();
+      saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
     }
 
     function renderWeeklyTimelineView() {
@@ -2861,18 +2877,23 @@
       const headerGrid = document.getElementById('weeklyDayHeadersGrid'), timeGutter = document.getElementById('weeklyTimeGutter'), daysColumnsGrid = document.getElementById('weeklyDaysColumnsGrid');
       headerGrid.innerHTML = ''; timeGutter.innerHTML = ''; daysColumnsGrid.innerHTML = '';
 
-      const todayStr = formatDateKey(new Date()), hourHeight = 54, startHour = 7, endHour = 23, totalHours = endHour - startHour + 1;
+      const now = new Date();
+      const todayStr = formatDateKey(now), hourHeight = 50, startHour = 5, endHour = 23, totalHours = endHour - startHour + 1;
+      const nowDec = now.getHours() + now.getMinutes() / 60;
+      const nowLineTopPx = (nowDec - startHour) * hourHeight;
+
       for (let h = startHour; h <= endHour; h++) {
         const period = h >= 18 ? 'evening' : (h >= 12 ? 'afternoon' : 'morning');
-        const periodLabel = h === 7 ? '☀ בוקר' : (h === 12 ? '🌤️ צהריים' : (h === 18 ? '🌙 ערב' : ''));
-        timeGutter.innerHTML += `<div class="weekly-hour-marker period-${period}"><span>${String(h).padStart(2, '0')}:00</span>${periodLabel ? `<span class="period-label">${periodLabel}</span>` : ''}</div>`;
+        const periodLabel = h === 5 ? '🌅 בוקר' : (h === 12 ? '🌤️ צהריים' : (h === 18 ? '🌙 ערב' : ''));
+        const isNowHour = (h === now.getHours());
+        timeGutter.innerHTML += `<div class="weekly-hour-marker period-${period} ${isNowHour ? 'now-hour-marker' : ''}"><span>${String(h).padStart(2, '0')}:00</span>${periodLabel ? `<span class="period-label">${periodLabel}</span>` : ''}</div>`;
       }
 
       for (let i = 0; i < 7; i++) {
         const day = new Date(startOfWeek); day.setDate(startOfWeek.getDate() + i);
         const dKey = formatDateKey(day), heb = getHebrewDateInfo(day), isToday = (dKey === todayStr);
         let badge = heb.holiday || (i === 6 ? heb.shabbat : '');
-        headerGrid.innerHTML += `<div class="weekly-day-header-cell ${isToday ? 'today' : ''}"><div class="day-name">${['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][i]}</div><div class="day-sub">${day.getDate()}/${day.getMonth() + 1} • ${heb.hebrewDay}</div>${badge ? `<div style="font-size:0.72rem; color:#facc15; font-weight:800; margin-top:2px;">${badge}</div>` : ''}</div>`;
+        headerGrid.innerHTML += `<div class="weekly-day-header-cell ${isToday ? 'today' : ''}"><div class="day-name">${['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][i]} ${isToday ? '• היום' : ''}</div><div class="day-sub">${day.getDate()}/${day.getMonth() + 1} • ${heb.hebrewDay}</div>${badge ? `<div style="font-size:0.72rem; color:#facc15; font-weight:800; margin-top:2px;">${badge}</div>` : ''}</div>`;
 
         const col = document.createElement('div');
         col.className = `weekly-day-column ${isToday ? 'today' : ''}`;
@@ -2883,17 +2904,19 @@
           col.innerHTML += `<div class="weekly-grid-line period-${period}"></div>`;
         }
 
+        if (isToday && nowDec >= startHour && nowDec <= endHour + 1) {
+          col.innerHTML += `<div class="now-time-line" style="top:${nowLineTopPx}px;"></div>`;
+        }
+
         col.ondragover = (e) => { e.preventDefault(); col.classList.add('drag-over'); };
         col.ondragleave = () => col.classList.remove('drag-over');
         col.ondrop = (e) => {
-          e.preventDefault();
-          col.classList.remove('drag-over');
+          e.preventDefault(); col.classList.remove('drag-over');
           const blkIdxStr = e.dataTransfer.getData('text/plain');
           if (blkIdxStr === '') return;
-          const blkIdx = parseInt(blkIdxStr, 10);
           const rect = col.getBoundingClientRect();
           const hourFloor = Math.max(startHour, Math.min(endHour, Math.floor(startHour + ((e.clientY - rect.top) / hourHeight))));
-          openScheduleBlockModalForBlock(blkIdx, dKey, `${String(hourFloor).padStart(2, '0')}:00`, null);
+          openScheduleBlockModalForBlock(parseInt(blkIdxStr, 10), dKey, `${String(hourFloor).padStart(2, '0')}:00`, null);
         };
 
         col.onclick = (e) => {
@@ -2917,15 +2940,8 @@
           block.style.left = `calc(${li.lane * 100 / li.total}% + 2px)`;
           block.style.width = `calc(${100 / li.total}% - 4px)`;
           block.style.height = `${Math.max(34, (eDec - sDec) * hourHeight)}px`;
-          block.innerHTML = `
-            <div class="timeline-event-time">${ev.startTime} - ${ev.endTime}</div>
-            <div class="timeline-event-title">${escapeHtml(ev.title)}</div>
-            ${ev.detail ? `<div class="timeline-event-detail">${escapeHtml(ev.detail)}</div>` : ''}
-          `;
-          block.onclick = (e) => {
-            e.stopPropagation();
-            openEditTimelineEventModal(dKey, evIdx);
-          };
+          block.innerHTML = `<div class="timeline-event-time">${ev.startTime} - ${ev.endTime}</div><div class="timeline-event-title">${escapeHtml(ev.title)}</div>${ev.detail ? `<div class="timeline-event-detail">${escapeHtml(ev.detail)}</div>` : ''}`;
+          block.onclick = (e) => { e.stopPropagation(); openEditTimelineEventModal(dKey, evIdx); };
           col.appendChild(block);
         });
         daysColumnsGrid.appendChild(col);
@@ -3090,7 +3106,22 @@
       });
     }
 
-    /* ===== 5. פרויקטים - לוח נושאים עליון מסודר ונקי + תיקון הוספת יעד לכושר ===== */
+    /* ===== 5. פרויקטים ויעדים מאוחדים ===== */
+    function countOpenUnfinishedInProject(proj) {
+      if (proj.hiddenFuture) return 0;
+      const openTasks = (proj.tasks || []).filter(t => !t.done && !t.hiddenFuture);
+      if (openTasks.length > 0) return openTasks.length;
+      return !proj.done ? 1 : 0;
+    }
+
+    function countCompletedAndStepsInProject(proj) {
+      const doneTasksCount = (proj.tasks || []).filter(t => t.done).length;
+      const stepsCount = (proj.steps || []).length;
+      const totalAchieved = doneTasksCount + stepsCount + (proj.done ? 1 : 0);
+      const rewardsEarned = Math.floor(totalAchieved / 5);
+      return { doneTasksCount, stepsCount, totalAchieved, rewardsEarned };
+    }
+
     function renderProjectsBoard() {
       if (!Array.isArray(db.projectTopics) || db.projectTopics.length === 0) db.projectTopics = JSON.parse(JSON.stringify(defaultProjectTopics));
       if (activeProjectTopicIdx >= db.projectTopics.length) activeProjectTopicIdx = 0;
@@ -3102,30 +3133,81 @@
       tilesGrid.innerHTML = db.projectTopics.map((pt, idx) => {
         const c = pt.color || '#8b5cf6';
         const isAct = idx === activeProjectTopicIdx;
-        const count = (db.projects || []).filter(p => p.topicId === pt.id).length;
+        const topicProjs = (db.projects || []).filter(p => p.topicId === pt.id);
+        const openCount = topicProjs.reduce((sum, p) => sum + countOpenUnfinishedInProject(p), 0);
+
         return `<button class="project-topic-tile ${isAct ? 'active' : ''}"
           style="border-color:${isAct ? c : hexToRgba(c, 0.35)}; background:${isAct ? `linear-gradient(135deg, ${hexToRgba(c, 0.42)}, ${hexToRgba(c, 0.18)})` : 'rgba(255,255,255,0.04)'};"
           onclick="activeProjectTopicIdx=${idx}; renderProjectsBoard();">
           <span>${escapeHtml(pt.title)}</span>
-          ${count > 0 ? `<span style="font-size:0.72rem; background:${hexToRgba(c, 0.32)}; padding:1px 7px; border-radius:8px; color:#fff;">${count}</span>` : ''}
+          ${openCount > 0 ? `<span class="pending-badge-pill">${openCount}</span>` : ''}
         </button>`;
       }).join('');
 
       const mainPanel = document.getElementById('projectTopicMainWorkspace');
-      mainPanel.style.background = `linear-gradient(160deg, ${hexToRgba(topicColor, 0.14)}, rgba(15, 23, 42, 0.92))`;
+      mainPanel.style.background = `linear-gradient(160deg, ${hexToRgba(topicColor, 0.15)}, rgba(15, 23, 42, 0.92))`;
       mainPanel.style.borderColor = hexToRgba(topicColor, 0.55);
 
       const mode = curTopic.mode || (curTopic.id === 'ptopic_fitness' ? 'fitness' : curTopic.id === 'ptopic_cooking' ? 'cooking' : curTopic.id === 'ptopic_creations' ? 'creations' : curTopic.id === 'ptopic_courses' ? 'courses' : 'standard');
 
-      if (mode === 'fitness') {
-        renderFitnessWorkspace(mainPanel, curTopic, topicColor);
-      } else if (mode === 'cooking') {
-        renderCookingWorkspace(mainPanel, curTopic, topicColor);
-      } else if (mode === 'creations') {
-        renderCreationsWorkspace(mainPanel, curTopic, topicColor);
-      } else {
-        renderStandardProjectsWorkspace(mainPanel, curTopic, topicColor, mode === 'courses');
-      }
+      if (mode === 'fitness') renderFitnessWorkspace(mainPanel, curTopic, topicColor);
+      else if (mode === 'cooking') renderCookingWorkspace(mainPanel, curTopic, topicColor);
+      else if (mode === 'creations') renderCreationsWorkspace(mainPanel, curTopic, topicColor);
+      else renderStandardProjectsWorkspace(mainPanel, curTopic, topicColor, mode === 'courses');
+    }
+
+    function renderProjectCardHtml(proj, realIdx, fallbackColor) {
+      const cardColor = proj.color || fallbackColor;
+      const tasks = proj.tasks || [];
+      const activeTasks = tasks.filter(t => !t.hiddenFuture);
+      const completedTasks = activeTasks.filter(t => t.done).length;
+      const pct = activeTasks.length > 0 ? Math.round((completedTasks / activeTasks.length) * 100) : (proj.done ? 100 : 0);
+      const { totalAchieved, rewardsEarned } = countCompletedAndStepsInProject(proj);
+
+      return `<div class="project-card ${proj.hiddenFuture ? 'hidden-future' : ''}"
+        style="border-top-color:${cardColor}; background: linear-gradient(180deg, ${hexToRgba(cardColor, 0.18)}, rgba(24, 32, 44, 0.9));">
+        <div class="project-card-header">
+          <div style="display:flex; align-items:flex-start; gap:7px; flex:1;">
+            <input type="checkbox" ${proj.done ? 'checked' : ''} onchange="toggleProjectDone(${realIdx})" style="margin-top:4px; cursor:pointer; width:16px; height:16px;">
+            <div>
+              <div class="project-card-title" style="${proj.done ? 'text-decoration:line-through; color:#86efac;' : ''}">${escapeHtml(proj.title)}</div>
+              ${proj.catTitle ? `<span style="font-size:0.7rem; color:${cardColor}; font-weight:700;">${escapeHtml(proj.catTitle)}</span>` : ''}
+            </div>
+          </div>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button class="btn-hide-toggle ${proj.hiddenFuture ? 'active' : ''}" onclick="toggleProjectHiddenFuture(${realIdx})" title="הסתר / הצג מטרה עתידית (לא ייספר כעת)">
+              ${proj.hiddenFuture ? '👁️ עתידי' : '🙈 הסתר'}
+            </button>
+            <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+          </div>
+        </div>
+
+        <div class="done-steps-banner">
+          <span>🏆 הושגו/צעדים: <strong>${totalAchieved}</strong></span>
+          <div style="display:flex; gap:5px; align-items:center;">
+            ${rewardsEarned > 0 ? `<span class="reward-chip-inline">🎁 צ'ופר (${rewardsEarned})</span>` : ''}
+            <button class="btn-tool" style="padding:2px 7px; font-size:0.72rem;" onclick="promptAddStepToProject(${realIdx})">+ צעד</button>
+            ${(proj.steps || []).length > 0 ? `<button class="btn-tool" style="padding:2px 7px; font-size:0.72rem; color:#4ade80;" onclick="openStepsModal(${realIdx})">📋 (${proj.steps.length})</button>` : ''}
+          </div>
+        </div>
+
+        <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${cardColor};"></div></div>
+
+        <div class="project-tasks-list">
+          ${tasks.map((t, tIdx) => `<div class="project-task-item ${t.done ? 'done' : ''} ${t.hiddenFuture ? 'hidden-future' : ''}">
+            <label style="display:flex; align-items:center; gap:7px; flex:1; cursor:pointer;">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})">
+              <span>${escapeHtml(t.text)}</span>
+            </label>
+            <button class="btn-hide-toggle ${t.hiddenFuture ? 'active' : ''}" onclick="toggleSubtaskHiddenFuture(${realIdx},${tIdx})" title="סמן כמטלה עתידית מוסתרת">
+              ${t.hiddenFuture ? '👁️' : '🙈'}
+            </button>
+            <button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+          </div>`).join('')}
+        </div>
+
+        <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה / צעד (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
+      </div>`;
     }
 
     function renderFitnessWorkspace(panel, topic, color) {
@@ -3150,12 +3232,7 @@
         const dk = `${year}-${pad(month + 1)}-${pad(d)}`;
         const st = db.fitnessTracker[dk] || '';
         const statusIcon = st === 'done' ? '✔ בוצע' : (st === 'planned' ? '🎯 אימון' : '—');
-        cellsHtml += `
-          <div class="fitness-day-cell ${st}" onclick="cycleFitnessDay('${dk}')">
-            <strong style="font-size:0.95rem;">${d}</strong>
-            <span style="font-size:0.72rem; font-weight:700;">${statusIcon}</span>
-          </div>
-        `;
+        cellsHtml += `<div class="fitness-day-cell ${st}" onclick="cycleFitnessDay('${dk}')"><strong style="font-size:0.95rem;">${d}</strong><span style="font-size:0.72rem; font-weight:700;">${statusIcon}</span></div>`;
       }
 
       const fitnessGoals = (db.projects || []).map((proj, realIdx) => ({ proj, realIdx })).filter(({ proj }) => proj.topicId === topic.id);
@@ -3166,48 +3243,20 @@
             <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)} • ${monthName}</h2>
             <div style="font-size:0.84rem; color:#cbd5e1;">לחץ על יום בטבלה: לחיצה 1 = סימון יום אימון (🎯) • לחיצה 2 = סומן שבוצע (✔) • לחיצה 3 = איפוס</div>
           </div>
-          <button class="btn-primary" style="background:${color};" onclick="openCreateDirectProjectDialog()">+ יעד כושר / תוכנית</button>
+          <button class="btn-primary" style="background:${color};" onclick="openCreateDirectProjectDialog()">+ הוסף יעד כושר</button>
         </div>
 
         <div class="fitness-stats-row">
-          <div class="fitness-stat-box">
-            <div style="font-size:1.45rem; font-weight:900; color:#34d399;">${doneCount}</div>
-            <div style="font-size:0.78rem; color:#cbd5e1;">אימונים שבוצעו החודש</div>
-          </div>
-          <div class="fitness-stat-box">
-            <div style="font-size:1.45rem; font-weight:900; color:#fbbf24;">${plannedCount}</div>
-            <div style="font-size:0.78rem; color:#cbd5e1;">אימונים מתוכננים בהמשך</div>
-          </div>
-          <div class="fitness-stat-box">
-            <div style="font-size:1.45rem; font-weight:900; color:#38bdf8;">🔥 ${currentStreak}</div>
-            <div style="font-size:0.78rem; color:#cbd5e1;">רצף אימונים פעיל</div>
-          </div>
+          <div class="fitness-stat-box"><div style="font-size:1.45rem; font-weight:900; color:#34d399;">${doneCount}</div><div style="font-size:0.78rem; color:#cbd5e1;">אימונים שבוצעו החודש</div></div>
+          <div class="fitness-stat-box"><div style="font-size:1.45rem; font-weight:900; color:#fbbf24;">${plannedCount}</div><div style="font-size:0.78rem; color:#cbd5e1;">אימונים מתוכננים בהמשך</div></div>
+          <div class="fitness-stat-box"><div style="font-size:1.45rem; font-weight:900; color:#38bdf8;">🔥 ${currentStreak}</div><div style="font-size:0.78rem; color:#cbd5e1;">רצף אימונים פעיל</div></div>
         </div>
 
-        <div class="month-names-grid" style="margin-bottom:4px;">
-          <div>א׳</div><div>ב׳</div><div>ג׳</div><div>ד׳</div><div>ה׳</div><div>ו׳</div><div>שבת</div>
-        </div>
+        <div class="month-names-grid" style="margin-bottom:4px;"><div>א׳</div><div>ב׳</div><div>ג׳</div><div>ד׳</div><div>ה׳</div><div>ו׳</div><div>שבת</div></div>
         <div class="fitness-cal-grid">${cellsHtml}</div>
 
-        ${fitnessGoals.length > 0 ? `
-          <div style="margin-top:8px;">
-            <h3 style="font-size:1.05rem; color:#6ee7b7; margin-bottom:10px;">🎯 יעדים ותוכניות כושר (${fitnessGoals.length})</h3>
-            <div class="projects-grid">
-              ${fitnessGoals.map(({ proj, realIdx }) => {
-                const tasks = proj.tasks || [], completed = tasks.filter(t => t.done).length, pct = tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
-                return `<div class="project-card" style="border-top-color:${color};">
-                  <div class="project-card-header">
-                    <div class="project-card-title">${escapeHtml(proj.title)}</div>
-                    <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
-                  </div>
-                  <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${color};"></div></div>
-                  <div class="project-tasks-list">${tasks.map((t, tIdx) => `<div class="project-task-item ${t.done ? 'done' : ''}"><label style="display:flex; align-items:center; gap:8px; flex:1; cursor:pointer;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})"><span>${escapeHtml(t.text)}</span></label><button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button></div>`).join('')}</div>
-                  <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה ליעד כושר (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
-                </div>`;
-              }).join('')}
-            </div>
-          </div>
-        ` : ''}
+        ${fitnessGoals.length > 0 ? `<div style="margin-top:8px;"><h3 style="font-size:1.05rem; color:#6ee7b7; margin-bottom:10px;">🎯 יעדי כושר (${fitnessGoals.length})</h3>
+          <div class="projects-grid">${fitnessGoals.map(({ proj, realIdx }) => renderProjectCardHtml(proj, realIdx, color)).join('')}</div></div>` : ''}
       `;
     }
 
@@ -3216,15 +3265,13 @@
       if (!cur) db.fitnessTracker[dk] = 'planned';
       else if (cur === 'planned') db.fitnessTracker[dk] = 'done';
       else delete db.fitnessTracker[dk];
-      saveDB();
-      renderProjectsBoard();
+      saveDB(); renderProjectsBoard();
     }
 
     function renderCookingWorkspace(panel, topic, color) {
       const catLabels = { all: 'הכל', baked: '🥐 מאפים', cooked: '🍲 אוכל מבושל', dessert: '🍰 קינוחים' };
       const allRecipes = db.cookingRecipes || [];
       const filtered = allRecipes.map((r, idx) => ({ r, idx })).filter(({ r }) => cookingCategoryFilter === 'all' || r.category === cookingCategoryFilter);
-
       const toTry = filtered.filter(({ r }) => r.status !== 'tried');
       const tried = filtered.filter(({ r }) => r.status === 'tried');
 
@@ -3246,39 +3293,22 @@
 
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2>
-            <div style="font-size:0.84rem; color:#cbd5e1;">ניהול מתכונים לפי סוג, העלאת תמונות מנות וחוות דעת אישית</div>
-          </div>
-          <button class="btn-primary" style="background:${color};" onclick="openRecipeModal()">+ הוסף מתכון חדש</button>
+          <div><h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1;">מתכונים לנסות ומתכונים שניסיתי, עם סינון, תמונות וחוות דעת</div></div>
+          <button class="btn-primary" style="background:${color};" onclick="openRecipeModal()">+ הוסף מתכון</button>
         </div>
-
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          ${Object.keys(catLabels).map(k => `<button class="${cookingCategoryFilter === k ? 'active' : ''}" style="${cookingCategoryFilter === k ? `background:${color}; border-color:${color};` : ''}" onclick="cookingCategoryFilter='${k}'; renderProjectsBoard();">${catLabels[k]}</button>`).join('')}
-        </div>
-
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">${Object.keys(catLabels).map(k => `<button class="${cookingCategoryFilter === k ? 'active' : ''}" style="${cookingCategoryFilter === k ? `background:${color}; border-color:${color};` : ''}" onclick="cookingCategoryFilter='${k}'; renderProjectsBoard();">${catLabels[k]}</button>`).join('')}</div>
         <div class="cooking-columns">
-          <div class="cooking-col-box">
-            <h3 style="color:#fdba74; font-size:1.05rem;">📋 מתכונים שאני רוצה לנסות (${toTry.length})</h3>
-            ${toTry.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">אין מתכונים ברשימה זו.</div>' : toTry.map(renderRecipeCard).join('')}
-          </div>
-
-          <div class="cooking-col-box" style="border-color:rgba(34,197,94,0.4);">
-            <h3 style="color:#86efac; font-size:1.05rem;">⭐ מתכונים שניסיתי (${tried.length})</h3>
-            ${tried.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">עדיין לא סומנו מתכונים שנוסו.</div>' : tried.map(renderRecipeCard).join('')}
-          </div>
+          <div class="cooking-col-box"><h3 style="color:#fdba74; font-size:1.05rem;">📋 מתכונים שאני רוצה לנסות (${toTry.length})</h3>${toTry.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">אין מתכונים ברשימה זו.</div>' : toTry.map(renderRecipeCard).join('')}</div>
+          <div class="cooking-col-box" style="border-color:rgba(34,197,94,0.4);"><h3 style="color:#86efac; font-size:1.05rem;">⭐ מתכונים שניסיתי (${tried.length})</h3>${tried.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">עדיין לא סומנו מתכונים שנוסו.</div>' : tried.map(renderRecipeCard).join('')}</div>
         </div>
       `;
     }
 
     function openRecipeModal() {
       tempRecipeImageBase64 = null;
-      document.getElementById('recipeTitleInput').value = '';
-      document.getElementById('recipeNotesInput').value = '';
-      document.getElementById('recipeReviewInput').value = '';
-      document.getElementById('recipePhotoInput').value = '';
-      document.getElementById('recipeImgPreviewWrap').style.display = 'none';
-      document.getElementById('recipeModal').style.display = 'flex';
+      document.getElementById('recipeTitleInput').value = ''; document.getElementById('recipeNotesInput').value = '';
+      document.getElementById('recipeReviewInput').value = ''; document.getElementById('recipePhotoInput').value = '';
+      document.getElementById('recipeImgPreviewWrap').style.display = 'none'; document.getElementById('recipeModal').style.display = 'flex';
     }
     function closeRecipeModal() { document.getElementById('recipeModal').style.display = 'none'; }
     function previewRecipeImage(e) {
@@ -3301,89 +3331,45 @@
     function saveNewRecipe() {
       const title = document.getElementById('recipeTitleInput').value.trim();
       if (!title) return showCustomAlert("חסר שם", "הזן שם למתכון.", "🍳");
-      db.cookingRecipes.unshift({
-        id: Date.now(),
-        title,
-        category: document.getElementById('recipeCategorySelect').value,
-        status: document.getElementById('recipeStatusSelect').value,
-        notes: document.getElementById('recipeNotesInput').value.trim(),
-        review: document.getElementById('recipeReviewInput').value.trim(),
-        img: tempRecipeImageBase64
-      });
+      db.cookingRecipes.unshift({ id: Date.now(), title, category: document.getElementById('recipeCategorySelect').value, status: document.getElementById('recipeStatusSelect').value, notes: document.getElementById('recipeNotesInput').value.trim(), review: document.getElementById('recipeReviewInput').value.trim(), img: tempRecipeImageBase64 });
       saveDB(); closeRecipeModal(); renderProjectsBoard();
     }
-    function toggleRecipeStatus(idx) {
-      db.cookingRecipes[idx].status = db.cookingRecipes[idx].status === 'tried' ? 'to_try' : 'tried';
-      saveDB(); renderProjectsBoard();
-    }
-    function deleteRecipe(idx) {
-      showCustomConfirm("מחיקת מתכון", "למחוק מתכון זה?", () => { db.cookingRecipes.splice(idx, 1); saveDB(); renderProjectsBoard(); });
-    }
+    function toggleRecipeStatus(idx) { db.cookingRecipes[idx].status = db.cookingRecipes[idx].status === 'tried' ? 'to_try' : 'tried'; saveDB(); renderProjectsBoard(); }
+    function deleteRecipe(idx) { showCustomConfirm("מחיקת מתכון", "למחוק מתכון זה?", () => { db.cookingRecipes.splice(idx, 1); saveDB(); renderProjectsBoard(); }); }
 
     function renderCreationsWorkspace(panel, topic, color) {
       const list = db.creationsList || defaultCreationsList;
-
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2>
-            <div style="font-size:0.84rem; color:#cbd5e1;">אוסף רשימות, חידות, שאלות ויצירות שאתה מפתח</div>
-          </div>
+          <div><h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1;">אוסף רשימות, חידות, שאלות ויצירות בעבודה</div></div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-primary" style="background:${color};" onclick="creationsDrawerOpen=!creationsDrawerOpen; renderProjectsBoard();">
-              ${creationsDrawerOpen ? '📂 סגור רשימת יצירות ▲' : '📂 פתח רשימת יצירות ▼'} (${list.length})
-            </button>
-            <button class="btn-tool" onclick="promptAddCreationCategory()">+ יצירה / אוסף חדש</button>
+            <button class="btn-primary" style="background:${color};" onclick="creationsDrawerOpen=!creationsDrawerOpen; renderProjectsBoard();">${creationsDrawerOpen ? '📂 סגור רשימת יצירות ▲' : '📂 פתח רשימת יצירות ▼'} (${list.length})</button>
+            <button class="btn-tool" onclick="promptAddCreationCategory()">+ יצירה / רשימה חדשה</button>
           </div>
         </div>
-
-        ${creationsDrawerOpen ? `
-          <div class="creations-drawer-box">
-            <strong style="color:#f472b6; font-size:0.95rem;">✨ רשימות ויצירות בעבודה:</strong>
-            <div class="creations-items-grid">
-              ${list.map((cr, cIdx) => `
-                <div class="creation-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="color:#f9a8d4; font-size:0.96rem;">${escapeHtml(cr.title)}</strong>
-                    <button onclick="deleteCreationCategory(${cIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.8rem;">✕</button>
-                  </div>
-                  <div style="display:flex; flex-direction:column; gap:5px;">
-                    ${(cr.items || []).map((it, iIdx) => `
-                      <div style="background:rgba(255,255,255,0.05); padding:6px 8px; border-radius:6px; font-size:0.84rem; display:flex; justify-content:space-between; gap:6px;">
-                        <span>• ${escapeHtml(it)}</span>
-                        <button onclick="deleteCreationItem(${cIdx}, ${iIdx})" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:0.75rem;">✕</button>
-                      </div>
-                    `).join('')}
-                  </div>
-                  <input type="text" id="crInp_${cIdx}" class="project-task-input" placeholder="+ הוסף פריט / שאלה / חידה (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCreationItem(${cIdx}); }">
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
+        ${creationsDrawerOpen ? `<div class="creations-drawer-box"><strong style="color:#f472b6; font-size:0.95rem;">✨ רשימות ויצירות בעבודה:</strong>
+          <div class="creations-items-grid">${list.map((cr, cIdx) => `<div class="creation-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#f9a8d4; font-size:0.96rem;">${escapeHtml(cr.title)}</strong><button onclick="deleteCreationCategory(${cIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.8rem;">✕</button></div>
+            <div style="display:flex; flex-direction:column; gap:5px;">${(cr.items || []).map((it, iIdx) => `<div style="background:rgba(255,255,255,0.05); padding:6px 8px; border-radius:6px; font-size:0.84rem; display:flex; justify-content:space-between; gap:6px;"><span>• ${escapeHtml(it)}</span><button onclick="deleteCreationItem(${cIdx},${iIdx})" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:0.75rem;">✕</button></div>`).join('')}</div>
+            <input type="text" id="crInp_${cIdx}" class="project-task-input" placeholder="+ הוסף פריט (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCreationItem(${cIdx}); }">
+          </div>`).join('')}</div></div>` : ''}
       `;
     }
 
     function promptAddCreationCategory() {
-      showCustomPrompt("יצירה / אוסף חדש", "שם היצירה או הרשימה החדשה:", "", (title) => {
+      showCustomPrompt("יצירה / רשימה חדשה", "שם הרשימה או היצירה:", "", (title) => {
         if (!title || !title.trim()) return;
         db.creationsList.push({ id: "cr_" + Date.now(), title: title.trim(), items: [] });
-        creationsDrawerOpen = true;
-        saveDB(); renderProjectsBoard();
+        creationsDrawerOpen = true; saveDB(); renderProjectsBoard();
       });
     }
     function addCreationItem(cIdx) {
       const inp = document.getElementById(`crInp_${cIdx}`);
       if (!inp.value.trim()) return;
-      db.creationsList[cIdx].items.push(inp.value.trim());
-      inp.value = ''; saveDB(); renderProjectsBoard();
+      db.creationsList[cIdx].items.push(inp.value.trim()); inp.value = ''; saveDB(); renderProjectsBoard();
     }
-    function deleteCreationItem(cIdx, iIdx) {
-      db.creationsList[cIdx].items.splice(iIdx, 1); saveDB(); renderProjectsBoard();
-    }
-    function deleteCreationCategory(cIdx) {
-      showCustomConfirm("מחיקת רשימה", "למחוק רשימת יצירה זו?", () => { db.creationsList.splice(cIdx, 1); saveDB(); renderProjectsBoard(); });
-    }
+    function deleteCreationItem(cIdx, iIdx) { db.creationsList[cIdx].items.splice(iIdx, 1); saveDB(); renderProjectsBoard(); }
+    function deleteCreationCategory(cIdx) { showCustomConfirm("מחיקת רשימה", "למחוק רשימה זו?", () => { db.creationsList.splice(cIdx, 1); saveDB(); renderProjectsBoard(); }); }
 
     function renderStandardProjectsWorkspace(panel, curTopic, topicColor, isCoursesTopic) {
       const filteredProjects = (db.projects || [])
@@ -3391,188 +3377,132 @@
         .filter(({ proj }) => proj.topicId === curTopic.id);
 
       const cardsHtml = filteredProjects.length === 0
-        ? `<div style="grid-column:1/-1; text-align:center; padding:35px; color:#94a3b8;">
-            <h3>אין פרויקטים בנושא "${escapeHtml(curTopic.title)}"</h3>
-            <p style="font-size:0.86rem; margin-top:4px;">לחץ על <strong>"+ הוסף פריט / פרויקט"</strong> להתחיל לעבוד על תחום זה.</p>
-          </div>`
-        : filteredProjects.map(({ proj, realIdx }) => {
-            const cardColor = proj.color || topicColor;
-            const tasks = proj.tasks || [], completed = tasks.filter(t => t.done).length, pct = tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
-            return `<div class="project-card" style="border-top-color:${cardColor}; background: linear-gradient(180deg, ${hexToRgba(cardColor, 0.14)}, rgba(24, 32, 44, 0.88));">
-              <div class="project-card-header">
-                <div><span style="font-size:0.75rem; color:${cardColor}; font-weight:800;">${escapeHtml(curTopic.title)}</span><div class="project-card-title">${escapeHtml(proj.title)}</div></div>
-                <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#cbd5e1;">
-                <span>התקדמות: <strong>${pct}%</strong> (${completed}/${tasks.length})</span>
-              </div>
-              <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${cardColor};"></div></div>
-              <div class="project-tasks-list">${tasks.map((t, tIdx) => `<div class="project-task-item ${t.done ? 'done' : ''}"><label style="display:flex; align-items:center; gap:8px; flex:1; cursor:pointer;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})"><span>${escapeHtml(t.text)}</span></label><button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button></div>`).join('')}</div>
-              <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה / צעד (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
-            </div>`;
-          }).join('');
+        ? `<div style="grid-column:1/-1; text-align:center; padding:35px; color:#94a3b8;"><h3>אין יעדים או פרויקטים בנושא "${escapeHtml(curTopic.title)}"</h3><p style="font-size:0.86rem; margin-top:4px;">לחץ על <strong>"+ הוסף יעד / פרויקט"</strong> להתחיל.</p></div>`
+        : filteredProjects.map(({ proj, realIdx }) => renderProjectCardHtml(proj, realIdx, topicColor)).join('');
 
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2 style="font-size:1.3rem; color:${topicColor}; margin:0;">${escapeHtml(curTopic.title)}</h2>
-            <div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">ניהול פרויקטים, משימות והתקדמות בתחום</div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary" style="background:${topicColor};" onclick="openCreateDirectProjectDialog()">+ הוסף פרויקט / קורס</button>
-            <button class="btn-tool" onclick="openSelectGoalForProjectDialog()">🎯 הוסף מיעד</button>
-          </div>
+          <div><h2 style="font-size:1.3rem; color:${topicColor}; margin:0;">${escapeHtml(curTopic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">יעדים, מטלות, צעדים וצ'ופרים בתחום זה</div></div>
+          <button class="btn-primary" style="background:${topicColor};" onclick="openCreateDirectProjectDialog()">+ הוסף יעד / פרויקט</button>
         </div>
         <div class="projects-grid ${isCoursesTopic ? 'courses-three-col' : ''}">${cardsHtml}</div>
       `;
     }
 
     function promptAddProjectTopic() {
-      showCustomPrompt("נושא חדש לפרויקטים", "הזן שם נושא:", "", (name) => {
+      showCustomPrompt("נושא חדש", "הזן שם נושא חדש:", "", (name) => {
         if (!name || !name.trim()) return;
         const chosenColor = availableCategoryColors[Math.floor(Math.random() * availableCategoryColors.length)].code;
         db.projectTopics.push({ id: "ptopic_" + Date.now(), title: name.trim(), color: chosenColor, mode: "standard" });
-        activeProjectTopicIdx = db.projectTopics.length - 1;
-        saveDB(); renderProjectsBoard();
+        activeProjectTopicIdx = db.projectTopics.length - 1; saveDB(); renderProjectsBoard();
       });
     }
 
     function openCreateDirectProjectDialog() {
       const curTopic = db.projectTopics[activeProjectTopicIdx];
-      showCustomPrompt("פרויקט / יעד חדש", `שם הפרויקט או היעד תחת "${escapeHtml(curTopic.title)}":`, "", (title) => {
+      showCustomPrompt("יעד / פרויקט חדש", `שם היעד או הפרויקט תחת "${escapeHtml(curTopic.title)}":`, "", (title) => {
         if (!title || !title.trim()) return;
         db.projects.unshift({
-          id: "proj_" + Date.now(),
-          topicId: curTopic.id,
-          title: title.trim(),
-          catTitle: curTopic.title,
-          color: curTopic.color || '#8b5cf6',
-          tasks: []
+          id: "proj_" + Date.now(), topicId: curTopic.id, title: title.trim(),
+          catTitle: curTopic.title, color: curTopic.color || '#8b5cf6',
+          done: false, hiddenFuture: false, steps: [], tasks: []
         });
         saveDB(); renderProjectsBoard();
       });
     }
 
-    function findProjectByGoal(item) { return (db.projects || []).find(p => (p.goalId && p.goalId === item.id) || (!p.goalId && p.title === item.text)); }
-    function projBadge(item, ci, ii) {
-      var p = findProjectByGoal(item);
-      if (!p) return `<button class="btn-dot-to-project" onclick="addGoalAsProject(${ci},${ii})">●</button>`;
-      var tk = p.tasks || [], d = tk.filter(t => t.done).length;
-      return `<span class="steps-pill" style="background:rgba(139,92,246,.25);color:#c4b5fd" onclick="switchView('projects')">🚀 ${d}/${tk.length}</span>`;
+    function toggleProjectDone(pIdx) {
+      db.projects[pIdx].done = !db.projects[pIdx].done;
+      saveDB(); renderProjectsBoard();
     }
 
-    function openSelectGoalForProjectDialog() {
-      const categories = db.semesterGoals || defaultSemesterGoals;
-      let allGoals = [];
-      categories.forEach((cat, cIdx) => (cat.items || []).forEach((it, iIdx) => allGoals.push({ catIdx: cIdx, itemIdx: iIdx, text: it.text, color: cat.color })));
-      if (allGoals.length === 0) return showCustomAlert("אין יעדים", "הוסף קודם יעד בחלון היעדים.", "ℹ️");
-      document.getElementById('customPopupIcon').textContent = "🎯";
-      document.getElementById('customPopupTitle').textContent = "בחר יעד להפיכה לפרויקט";
-      document.getElementById('customPopupBody').innerHTML = `<div style="display:flex; flex-direction:column; gap:6px;">` + allGoals.map(g => `<div onclick="closeCustomPopup(null); addGoalAsProject(${g.catIdx},${g.itemIdx});" style="background:rgba(255,255,255,0.06); border-radius:8px; padding:8px 12px; cursor:pointer;"><strong>${escapeHtml(g.text)}</strong></div>`).join('') + `</div>`;
-      document.getElementById('customPopupInputContainer').style.display = 'none';
-      document.getElementById('customPopupActions').innerHTML = `<button class="btn-primary" onclick="closeCustomPopup(null)">סגור</button>`;
-      document.getElementById('customPopupBackdrop').style.display = 'flex';
+    function toggleProjectHiddenFuture(pIdx) {
+      db.projects[pIdx].hiddenFuture = !db.projects[pIdx].hiddenFuture;
+      saveDB(); renderProjectsBoard();
     }
 
-    function addGoalAsProject(ci, ii) {
-      var cat = db.semesterGoals[ci], item = cat.items[ii];
-      if (!item.id) item.id = 'g_' + Date.now();
-      const curTopic = db.projectTopics[activeProjectTopicIdx] || db.projectTopics[0];
-      if (!findProjectByGoal(item)) {
-        db.projects.unshift({ id: 'proj_' + Date.now(), goalId: item.id, topicId: curTopic.id, title: item.text, catTitle: cat.title, color: curTopic.color || cat.color, tasks: [] });
-        saveDB(); renderSemesterGoals();
-      }
-      switchView('projects');
+    function toggleSubtaskHiddenFuture(pIdx, tIdx) {
+      db.projects[pIdx].tasks[tIdx].hiddenFuture = !db.projects[pIdx].tasks[tIdx].hiddenFuture;
+      saveDB(); renderProjectsBoard();
     }
 
     function addProjectTask(pIdx) {
       const inp = document.getElementById(`projTaskInput_${pIdx}`);
       if (!inp.value.trim()) return;
-      db.projects[pIdx].tasks.push({ text: inp.value.trim(), done: false, id: Date.now() });
+      db.projects[pIdx].tasks.push({ text: inp.value.trim(), done: false, hiddenFuture: false, id: Date.now() });
       inp.value = ''; saveDB(); renderProjectsBoard();
     }
-    function toggleProjectTask(pi, ti) { db.projects[pi].tasks[ti].done = !db.projects[pi].tasks[ti].done; saveDB(); renderProjectsBoard(); }
+
+    function toggleProjectTask(pi, ti) {
+      const p = db.projects[pi], t = p.tasks[ti];
+      t.done = !t.done;
+      if (!Array.isArray(p.steps)) p.steps = [];
+      if (t.done) {
+        const n = new Date(); t.stepId = Date.now();
+        p.steps.push({ text: '✔ ' + t.text, date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, id: t.stepId });
+      } else if (t.stepId) {
+        p.steps = p.steps.filter(s => s.id !== t.stepId); delete t.stepId;
+      }
+      saveDB(); renderProjectsBoard();
+      if (t.done) {
+        const { totalAchieved } = countCompletedAndStepsInProject(p);
+        if (totalAchieved > 0 && totalAchieved % 5 === 0) showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
+      }
+    }
+
     function deleteProjectTask(pIdx, tIdx) { db.projects[pIdx].tasks.splice(tIdx, 1); saveDB(); renderProjectsBoard(); }
-    function deleteProject(pIdx) { showCustomConfirm("מחיקת פרויקט", "למחוק פרויקט זה?", () => { db.projects.splice(pIdx, 1); saveDB(); renderProjectsBoard(); }); }
+    function deleteProject(pIdx) { showCustomConfirm("מחיקת יעד / פרויקט", "למחוק פריט זה?", () => { db.projects.splice(pIdx, 1); saveDB(); renderProjectsBoard(); }); }
 
-    function toggleSemesterGoalsDrawer() {
-      const d = document.getElementById('semesterGoalsDrawer');
-      d.style.display = d.style.display === 'block' ? 'none' : 'block';
-      if (d.style.display === 'block') renderSemesterGoals();
-    }
-    function toggleGoalsDrawerExpand() { document.getElementById('semesterGoalsDrawer').classList.toggle('expanded'); }
-
-    function renderSemesterGoals() {
-      const container = document.getElementById('semGoalsListContainer');
-      container.innerHTML = '';
-      let totalRewards = 0;
-      (db.semesterGoals || defaultSemesterGoals).forEach((cat, catIdx) => {
-        const catBox = document.createElement('div');
-        catBox.className = 'sem-cat-section';
-        catBox.innerHTML = `<div class="sem-cat-title-row" style="background:${hexToRgba(cat.color, 0.25)}; border-right-color:${cat.color};"><div class="sem-cat-title"><strong>${escapeHtml(cat.title)}</strong></div><button class="btn-add-goal-universal" onclick="promptAddGoalToCat(${catIdx})">+ יעד</button></div><div id="semCatItems_${catIdx}" style="display:flex; flex-direction:column; gap:6px;"></div>`;
-        container.appendChild(catBox);
-        const itemsBox = catBox.querySelector(`#semCatItems_${catIdx}`);
-        (cat.items || []).forEach((item, itemIdx) => {
-          const stepsCount = (item.steps && item.steps.length) || 0;
-          totalRewards += Math.floor(stepsCount / 5);
-          itemsBox.innerHTML += `<div class="sem-goal-box ${item.done ? 'done' : ''}" style="background:${hexToRgba(cat.color, 0.12)}; border:1px solid ${hexToRgba(cat.color, 0.3)};">
-            <div class="sem-goal-main-row"><div style="display:flex; align-items:center; gap:6px;"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="db.semesterGoals[${catIdx}].items[${itemIdx}].done=!db.semesterGoals[${catIdx}].items[${itemIdx}].done; saveDB(); renderSemesterGoals();"><span class="title-txt">${escapeHtml(item.text)}</span></div>
-            <div style="display:flex; gap:4px; align-items:center;">${projBadge(item, catIdx, itemIdx)}<button class="btn-step-plus" style="background:${cat.color};" onclick="promptAddStepToGoal(${catIdx},${itemIdx})">+ צעד</button>${stepsCount > 0 ? `<span class="steps-pill" onclick="openStepsModal(${catIdx},${itemIdx})">🏆 ${stepsCount}</span>` : ''}</div></div>
-          </div>`;
-        });
-      });
-      document.getElementById('semRewardsCount').textContent = totalRewards;
-    }
-
-    function promptAddNewCategory() {
-      showCustomPrompt("נושא חדש", "שם הנושא:", "", (t) => {
-        if (!t || !t.trim()) return;
-        db.semesterGoals.push({ id: "cat_" + Date.now(), title: t.trim(), color: "#38bdf8", items: [] });
-        saveDB(); renderSemesterGoals();
-      });
-    }
-    function promptAddGoalToCat(catIdx) {
-      showCustomPrompt("הוספת יעד", "שם היעד:", "", (t) => {
-        if (!t || !t.trim()) return;
-        db.semesterGoals[catIdx].items.push({ id: "g_" + Date.now(), text: t.trim(), done: false, steps: [], subtasks: [] });
-        saveDB(); renderSemesterGoals();
-      });
-    }
-    function promptAddStepToGoal(catIdx, itemIdx) {
-      showCustomPrompt("הוספת צעד", "מה השלמת?", "", (st) => {
+    function promptAddStepToProject(pIdx) {
+      const p = db.projects[pIdx];
+      showCustomPrompt("הוספת צעד", `מה השלמת עבור "${escapeHtml(p.title)}"?`, "", (st) => {
         if (!st || !st.trim()) return;
-        const item = db.semesterGoals[catIdx].items[itemIdx];
-        if (!item.steps) item.steps = [];
+        if (!Array.isArray(p.steps)) p.steps = [];
         const n = new Date();
-        item.steps.push({ text: st.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, id: Date.now() });
-        saveDB(); renderSemesterGoals();
-        if (item.steps.length % 5 === 0) showCustomAlert("צ'ופר! 🎁", `הגעת ל-${item.steps.length} צעדים ביעד "${escapeHtml(item.text)}"!`, "🎉");
+        p.steps.push({ text: st.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, id: Date.now() });
+        saveDB(); renderProjectsBoard();
+        const { totalAchieved } = countCompletedAndStepsInProject(p);
+        if (totalAchieved > 0 && totalAchieved % 5 === 0) showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
       });
     }
-    function openStepsModal(catIdx, itemIdx) {
-      currentStepsGoalContext = { catIdx, itemIdx };
-      document.getElementById('stepsModalGoalTitle').textContent = db.semesterGoals[catIdx].items[itemIdx].text;
+
+    function openStepsModal(pIdx) {
+      currentStepsProjectIdx = pIdx;
+      document.getElementById('stepsModalGoalTitle').textContent = db.projects[pIdx].title;
       renderStepsInModal();
       document.getElementById('stepsLogModal').style.display = 'flex';
     }
-    function closeStepsModal() { document.getElementById('stepsLogModal').style.display = 'none'; }
+    function closeStepsModal() { document.getElementById('stepsLogModal').style.display = 'none'; currentStepsProjectIdx = null; }
     function renderStepsInModal() {
-      const { catIdx, itemIdx } = currentStepsGoalContext;
-      const steps = db.semesterGoals[catIdx].items[itemIdx].steps || [];
-      document.getElementById('stepsModalList').innerHTML = steps.map((s, i) => `<div class="step-log-item"><div><strong>#${i + 1}</strong> ${escapeHtml(s.text)} <small style="color:#94a3b8;">(${s.date || ''})</small></div><button onclick="deleteStepFromGoal(${i})" style="background:none; border:none; color:#ef4444;">✕</button></div>`).join('');
+      const steps = db.projects[currentStepsProjectIdx].steps || [];
+      document.getElementById('stepsModalList').innerHTML = steps.length === 0
+        ? '<div style="color:#94a3b8; text-align:center; padding:12px;">אין צעדים רשומים עדיין.</div>'
+        : steps.map((s, i) => `<div class="step-log-item"><div><strong>#${i + 1}</strong> ${escapeHtml(s.text)} <small style="color:#94a3b8;">(${s.date || ''})</small></div><button onclick="deleteStepFromProject(${i})" style="background:none; border:none; color:#ef4444;">✕</button></div>`).join('');
     }
     function addStepFromModal() {
       const inp = document.getElementById('stepsModalNewInput');
       if (!inp.value.trim()) return;
-      const { catIdx, itemIdx } = currentStepsGoalContext;
+      const p = db.projects[currentStepsProjectIdx];
       const n = new Date();
-      db.semesterGoals[catIdx].items[itemIdx].steps.push({ text: inp.value.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, id: Date.now() });
-      inp.value = ''; saveDB(); renderStepsInModal(); renderSemesterGoals();
+      p.steps.push({ text: inp.value.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, id: Date.now() });
+      inp.value = ''; saveDB(); renderStepsInModal(); renderProjectsBoard();
     }
-    function deleteStepFromGoal(i) {
-      const { catIdx, itemIdx } = currentStepsGoalContext;
-      db.semesterGoals[catIdx].items[itemIdx].steps.splice(i, 1);
-      saveDB(); renderStepsInModal(); renderSemesterGoals();
+    function deleteStepFromProject(i) {
+      db.projects[currentStepsProjectIdx].steps.splice(i, 1);
+      saveDB(); renderStepsInModal(); renderProjectsBoard();
+    }
+
+    function toggleSemesterGoalsDrawer() {
+      const d = document.getElementById('semesterGoalsDrawer');
+      d.style.display = d.style.display === 'block' ? 'none' : 'block';
+    }
+    function toggleGoalsDrawerExpand() { document.getElementById('semesterGoalsDrawer').classList.toggle('expanded'); }
+    function renderSemesterGoals() {
+      const badge = document.getElementById('semRewardsCount');
+      if (!badge) return;
+      let totalRewards = 0;
+      (db.projects || []).forEach(p => { totalRewards += countCompletedAndStepsInProject(p).rewardsEarned; });
+      badge.textContent = totalRewards;
     }
 
     /* ===== 6. שנתית ===== */
