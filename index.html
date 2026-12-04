@@ -193,19 +193,29 @@
     }
     .user-badge img { width: 18px; height: 18px; border-radius: 50%; }
 
+    /* באנר ציטוטים ממורכז */
     .time-quote-banner {
-      background: linear-gradient(90deg, rgba(234, 179, 8, 0.13), rgba(56, 189, 248, 0.13));
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 11px;
-      padding: 8px 14px;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(56, 189, 248, 0.14), rgba(234, 179, 8, 0.14));
+      border: 1px solid rgba(234, 179, 8, 0.34);
+      border-radius: 12px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
+      gap: 12px;
+      font-size: 0.88rem;
       color: #fef08a;
+      text-align: center;
     }
-    .time-quote-text { line-height: 1.4; flex: 1; font-weight: 500; }
+    .time-quote-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .time-quote-text { line-height: 1.45; font-weight: 600; text-align: center; }
 
     .context-subbar {
       display: flex;
@@ -224,7 +234,7 @@
     .calendar-subtabs button { padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
 
     .date-navigator { display: flex; gap: 8px; align-items: center; margin: 0 auto; }
-    .current-focus-title { font-size: 1.08rem; font-weight: 800; text-align: center; }
+    .current-focus-title { font-size: 1.45rem; font-weight: 900; text-align: center; color: #f8fafc; letter-spacing: 0.2px; }
     .today-strip { font-size: 0.74rem; color: #fbbf24; font-weight: 700; cursor: pointer; text-align: center; }
 
     .view-container { display: none; width: 100%; }
@@ -344,16 +354,20 @@
       font-size: 0.76rem;
     }
 
+    /* באנר אידיאל ממורכז */
     .home-credo-banner {
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(16, 185, 129, 0.12));
       border: 1px dashed rgba(234, 179, 8, 0.45);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 13px 18px;
       margin-bottom: 16px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      position: relative;
     }
 
     /* ===== 8. יומן ===== */
@@ -485,7 +499,55 @@
     .sidebar-topic-btn { width: 100%; text-align: right; padding: 9px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
     .sidebar-topic-btn.active { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.35)); border-color: #38bdf8; color: #ffffff; }
 
-    .projects-board-wrapper { display: flex; flex-direction: column; gap: 16px; }
+    .projects-board-wrapper { display: flex; flex-direction: column; gap: 14px; }
+
+    /* מד מוטיבציה כללי חיצוני לכל הפרויקטים */
+    .global-motivation-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.16), rgba(168, 85, 247, 0.14));
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .motivation-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .motivation-chips-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .motivation-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .motivation-meter-wrap {
+      width: 100%;
+      height: 9px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .motivation-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b);
+      border-radius: 10px;
+      transition: width 0.35s ease;
+    }
+
     .project-topics-strip { background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
     .project-topics-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
     .project-topic-tile {
@@ -525,6 +587,19 @@
       flex-direction: column;
       gap: 16px;
       transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .topic-summary-strip {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
     }
 
     .doc-composer-box { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -596,7 +671,19 @@
     .project-card:hover { transform: translateY(-2px); }
     .project-card.hidden-future { opacity: 0.65; border-style: dashed; }
     .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .project-card-title { font-size: 1.06rem; font-weight: 800; color: #f8fafc; }
+
+    /* כותרת כרטיסייה ססגונית, יפה וברורה */
+    .project-card-title-badge {
+      display: inline-block;
+      font-size: 1.04rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 9px;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
     .project-progress-wrap { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 8px; overflow: hidden; }
     .project-progress-fill { height: 100%; border-radius: 8px; transition: width 0.3s ease; }
 
@@ -633,7 +720,7 @@
       color: #cbd5e1;
       border-radius: 6px;
       padding: 2px 7px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -729,6 +816,7 @@
     .timeline-event-title { font-weight: 800; line-height: 1.2; word-break: break-word; }
     .timeline-event-detail { font-size: 0.68rem; opacity: 0.94; margin-top: 2px; line-height: 1.15; word-break: break-word; }
 
+    /* ===== 1. תצוגה יומית נקייה + שילוב יחסי בתוך משבצת השעה ===== */
     .goal-item.done, .quick-task-item.done, .sem-goal-box.done, .project-task-item.done {
       background: rgba(34, 197, 94, 0.18) !important;
       border: 1px solid rgba(34, 197, 94, 0.5) !important;
@@ -741,41 +829,69 @@
 
     .daily-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
     @media (max-width: 880px) { .daily-layout { grid-template-columns: 1fr; } }
-    .hourly-schedule { display: flex; flex-direction: column; gap: 4px; max-height: 690px; overflow-y: auto; padding-left: 6px; }
-    .hour-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--card-border); }
+    .hourly-schedule { display: flex; flex-direction: column; gap: 6px; max-height: 690px; overflow-y: auto; padding-left: 6px; }
+
+    .hour-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--card-border);
+      position: relative;
+    }
     .hour-row.morning { background: var(--time-morning); border-right: 4px solid var(--time-morning-border); }
     .hour-row.afternoon { background: var(--time-afternoon); border-right: 4px solid var(--time-afternoon-border); }
     .hour-row.evening { background: var(--time-evening); border-right: 4px solid var(--time-evening-border); }
     .hour-row.current-hour { border: 1.5px solid #38bdf8 !important; background: rgba(56, 189, 248, 0.22) !important; }
+
+    .hour-main-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
     .current-hour-tag { font-size: 0.68rem; background: #0284c7; color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
-    .hour-label { width: 88px; font-size: 0.84rem; font-weight: 800; color: #f1f5f9; display: flex; align-items: center; gap: 4px; }
+    .hour-label { width: 84px; font-size: 0.84rem; font-weight: 800; color: #f1f5f9; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .hour-input { flex: 1; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); border-radius: 6px; padding: 5px 9px; color: white; font-size: 0.88rem; }
 
-    .mid-hour-trigger-row { display: flex; align-items: center; gap: 8px; padding: 1px 10px; font-size: 0.72rem; color: #94a3b8; }
-    .btn-mid-hour {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px dashed rgba(56, 189, 248, 0.38);
-      color: #7dd3fc;
+    .btn-mid-icon {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
       border-radius: 6px;
-      padding: 1px 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
+      padding: 3px 6px;
+      font-size: 0.72rem;
+      line-height: 1;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .btn-mid-hour:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+    .btn-mid-icon:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
-    .mid-hour-slot-bar {
-      margin: 2px 14px 2px 4px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: linear-gradient(90deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.16));
-      border: 1px solid rgba(244, 114, 182, 0.5);
-      border-right: 4px solid #ec4899;
+    /* משימות באמצע שעה משולבות בתוך המשבצת במיקום יחסי לשעה */
+    .hour-inline-slots-track {
+      position: relative;
+      width: 100%;
+      min-height: 26px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.18);
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      padding: 3px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .inline-mid-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 3px solid rgba(255, 255, 255, 0.55);
+      font-size: 0.78rem;
+      color: #f8fafc;
     }
 
     .daily-tasks-window, .daily-reflection-box { display: flex; flex-direction: column; gap: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
@@ -973,13 +1089,13 @@
       </div>
     </header>
 
-    <!-- באנר משפטים -->
+    <!-- באנר ציטוטים ממורכז -->
     <div class="time-quote-banner">
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div class="time-quote-center">
         <span style="font-size:1.1rem;">📜</span>
-        <span class="time-quote-text" id="timeQuoteDisplay">טוען מאמר חיזוק...</span>
+        <span class="time-quote-text" id="timeQuoteDisplay">טוען ציטוט...</span>
       </div>
-      <button onclick="rotateTimeQuote()" title="החלף משפט" style="background:rgba(255,255,255,0.12); border:none; color:#fef08a; padding:4px 9px; font-size:0.75rem; border-radius:6px; cursor:pointer; font-weight:bold;">
+      <button onclick="rotateTimeQuote()" title="ציטוט הבא" style="background:rgba(255,255,255,0.12); border:none; color:#fef08a; padding:4px 9px; font-size:0.75rem; border-radius:6px; cursor:pointer; font-weight:bold;">
         הבא ↻
       </button>
     </div>
@@ -997,7 +1113,7 @@
       <div class="date-navigator" id="dateNavigatorBox">
         <button onclick="navigateDate(-1)">‹ הקודם</button>
         <button onclick="goToToday()">היום</button>
-        <div style="display:flex; flex-direction:column; align-items:center; min-width:190px;">
+        <div style="display:flex; flex-direction:column; align-items:center; min-width:220px;">
           <div class="current-focus-title" id="currentFocusTitle">--</div>
           <div id="todayStrip" class="today-strip"></div>
         </div>
@@ -1020,12 +1136,10 @@
         </div>
       </div>
 
+      <!-- באנר אידיאל ממורכז -->
       <div class="home-credo-banner" onclick="switchView('notes')" style="cursor:pointer;">
-        <div>
-          <span style="font-size:0.75rem; color:#94a3b8; display:block;">🌟 האידיאל שמוביל אותי:</span>
-          <strong id="homeCredoDisplay" style="font-size:1.1rem; color:#fef08a;">לחיות כל רגע ורגע</strong>
-        </div>
-        <span style="font-size:0.8rem; color:#38bdf8; font-weight:700;">לפתקים ↗</span>
+        <span style="font-size:0.78rem; color:#cbd5e1;">🌟 האידיאל שלי</span>
+        <strong id="homeCredoDisplay" style="font-size:1.18rem; color:#fef08a; text-align:center;">לחיות כל רגע ורגע</strong>
       </div>
 
       <div class="home-grid">
@@ -1052,9 +1166,10 @@
           <div class="home-list" id="homeTodayGoalsList"></div>
         </div>
 
+        <!-- כותרת נקייה ללא (05-23) -->
         <div class="home-widget">
           <div class="home-widget-header">
-            <span class="home-widget-title" style="color:#fbbf24;">⏰ מערכת שעות להיום (05:00-23:00)</span>
+            <span class="home-widget-title" style="color:#fbbf24;">⏰ מערכת שעות להיום</span>
             <button class="btn-tool" style="padding:3px 8px; font-size:0.75rem;" onclick="switchView('daily')">עריכת יום ↗</button>
           </div>
           <div class="home-list" id="homeTodayScheduleList"></div>
@@ -1135,7 +1250,7 @@
       <div class="daily-layout">
         <section class="panel">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-            <h3>⏰ לו"ז שעות מובנה (05:00-23:00)</h3>
+            <h3>⏰ לו"ז שעות מובנה</h3>
             <span id="dailyBadge" style="display:none; padding:3px 8px; border-radius:6px; font-size:0.8rem; font-weight:600;"></span>
           </div>
           <div class="hourly-schedule" id="hourlyScheduleList"></div>
@@ -1194,7 +1309,7 @@
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <div>
-            <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה (05:00-23:00)</h3>
+            <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה</h3>
             <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על בלוק מימין או גרור אותו ללוח • לחץ על בלוק בלוח כדי להוסיף/לערוך משפט קצר או שעות</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1277,9 +1392,11 @@
       <div class="panel"><div class="sem-calendar-single-column" id="semCalendarMonthsContainer"></div></div>
     </div>
 
-    <!-- 5. פרויקטים ויעדים מאוחדים -->
+    <!-- 5. פרויקטים ויעדים מאוחדים + סרגל מוטיבציה כללי -->
     <div id="viewProjects" class="view-container">
       <div class="projects-board-wrapper">
+        <div class="global-motivation-bar" id="globalMotivationBar"></div>
+
         <div class="project-topics-strip">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#e2e8f0; font-size:1rem;">🗂️ בחר נושא / תחום</strong>
@@ -1861,12 +1978,28 @@
     let journalAllExpanded = false;
     let expandedEntryIds = new Set();
 
+    /* אוסף עשיר ומגוון של ציטוטים */
     const timeQuotes = [
-      "״רַבִּי טַרְפוֹן אוֹמֵר: הַיּוֹם קָצָר וְהַמְּלָאכָה מְרֻבָּה, וְהַפּוֹעֲלִים עֲצֵלִים, וְהַשָּׂכָר הַרְבֵּה, וּבַעַל הַבַּיִת דּוֹחֵק.״ (מסכת אבות ב, טו)",
+      "״רַבִּי טַרְפוֹן אוֹמֵר: הַיּוֹם קָצָר וְהַמְּלָאכָה מְרֻבָּה, וְהַפּוֹעֲלִים עֲצֵלִים, וְהַשָּׂכָר הַרְבֵּה, וּבַעַל הַבַּיִת דּוֹחֵק.״ (אבות ב, טו)",
       "״הֶעָבָר אַיִן, וְהֶעָתִיד עֲדַיִן, וְהַהֹוֶה כְּהֶרֶף עַיִן – דְּאָגָה מִנַּיִן? קוּם וּפְעַל עִם אֵ-ל!״ (פלא יועץ)",
-      "״אַל תֹּאמַר לִכְשֶׁאֶפָּנֶה אֶשְׁנֶה, שֶׁמָּא לֹא תִפָּנֶה.״ (מסכת אבות ב, ד)",
-      "״הַזְּמַן הוּא הַחַיִּים עַצְמָם; הַמְּאַבֵּד אֶת זְמַנּוֹ – מְאַבֵּד אֶת חַיָּיו וְעַצְמוּתוֹ.״ (החפץ חיים זצ״ל)",
-      "״אִם אֵין אֲנִי לִי, מִי לִי? וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי? וְאִם לֹא עַכְשָׁיו, אֵימָתַי?״ (אבות א, יד)"
+      "״אִם אֵין אֲנִי לִי, מִי לִי? וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי? וְאִם לֹא עַכְשָׁיו, אֵימָתַי?״ (אבות א, יד)",
+      "״יְגִיעַ כַּפֶּיךָ כִּי תֹאכֵל – אַשְׁרֶיךָ וְטוֹב לָךְ.״ (תהלים קכח, ב)",
+      "״לֹא עָלֶיךָ הַמְּלָאכָה לִגְמוֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה.״ (אבות ב, טז)",
+      "״בַּעֲבוֹדָה תַּמָּה תִּבָּנֶה בַּיִת, וּבִתְבוּנָה תִּתְכּוֹנָן.״ (משלי כד, ג)",
+      "״מִי שֶׁיֵּשׁ לוֹ פַּת בְּסַלּוֹ, אֵינוֹ דּוֹמֶה לְמִי שֶׁאֵין לוֹ פַּת בְּסַלּוֹ.״ (יומא יח, ב)",
+      "״אֵיזֶהוּ עָשִׁיר? הַשָּׂמֵחַ בְּחֶלְקוֹ.״ (אבות ד, א)",
+      "״יָפָה שָׁעָה אַחַת בִּתְשׁוּבָה וּמַעֲשִׂים טוֹבִים בָּעוֹלָם הַזֶּה מִכָּל חַיֵּי הָעוֹלָם הַבָּא.״ (אבות ד, יז)",
+      "״כָּל הַמַּתְחִיל בְּמִצְוָה אוֹמְרִים לוֹ גְּמֹר.״ (סוטה יג, ב)",
+      "״עֲשֵׂה תוֹרָתְךָ קֶבַע.״ (אבות א, טו)",
+      "״בִּמְקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ.״ (אבות ב, ה)",
+      "״הַמַּרְבֶּה לַחֲשׁוֹב עַל הַתּוֹצָאָה מְעַכֵּב אֶת הַצַּעַד הַבָּא; צַעַד קָטָן וּמְדֻיָּק פּוֹתֵחַ דֶּלֶת.״",
+      "״הַתְמָדָה פְּשוּטָה מְנַצַּחַת כֹּחַ מִתְפָּרֵץ – טִפָּה אַחַר טִפָּה מְמַלֵּאת אֶת הַכְּלִי.״",
+      "״שִׂמְחָה פּוֹרֶצֶת גְּדָרִים – לֵב שָׂמֵחַ רוֹאֶה בְּהִיר וּפוֹעֵל בְּכֹחַ.״",
+      "״סֵדֶר בַּמַּחֲשָׁבָה וּבַזְּמַן הוּא מַפְתֵּחַ לְחֵרוּת וְלִשְׁלוֹת נֶפֶשׁ.״",
+      "״לִלְמֹד לְהַקְשִׁיב לַקּוֹל הַפְּנִימִי שֶׁלִּי – זוֹ פְּגִישָׁה אֲמִתִּית עִם הַחַיִּים.״",
+      "״כָּל יוֹם הוּא דַּף חָדָשׁ בְּסֵפֶר הַחַיִּים – כְּתֹב אוֹתוֹ בְּאַהֲבָה וּבְאַחְרָיוּת.״",
+      "״גַּם צַעַד שֶׁנִּרְאֶה קָטָן בַּחוּץ, בִּפְנִים הוּא שִׁנּוּי כִּוּוּן מַמָּשִׁי.״",
+      "״הַמִּקּוּד בַּדָּבָר הָאֶחָד שֶׁלִּפְנֵי עֵינַי עַכְשָׁיו – חוֹסֵךְ פִּזּוּר וּמֵבִיא הַשְׁלָמָה.״"
     ];
     let currentQuoteIndex = 0;
 
@@ -2310,15 +2443,6 @@
       fetchAndRenderWeather();
     }
 
-    function openSingleEntryInJournal(dateKey, entryId) {
-      expandedEntryIds.add(String(entryId));
-      switchView('journal');
-      setTimeout(() => {
-        const el = document.getElementById(`jCard_${entryId}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 80);
-    }
-
     /* ===== 8. יומן ===== */
     function setJournalComposerDateToday() { document.getElementById('journalComposerDate').value = formatDateKey(new Date()); }
 
@@ -2555,7 +2679,7 @@
       el.onclick = goToToday;
     }
 
-    /* ===== 1. תצוגה יומית ===== */
+    /* ===== 1. תצוגה יומית נקייה + שילוב יחסי בתוך המשבצת ===== */
     function renderDailyView() {
       const dateKey = formatDateKey(anchorDate);
       const isToday = (dateKey === formatDateKey(new Date()));
@@ -2580,29 +2704,49 @@
 
         const row = document.createElement('div');
         row.className = `hour-row ${periodClass} ${isCurrentSlot ? 'current-hour' : ''}`;
-        row.innerHTML = `<div class="hour-label">${periodIcon} ${timeStr} ${isCurrentSlot ? '<span class="current-hour-tag">עכשיו</span>' : ''}</div>`;
+
+        const mainLine = document.createElement('div');
+        mainLine.className = 'hour-main-line';
+        mainLine.innerHTML = `<div class="hour-label">${periodIcon} ${timeStr} ${isCurrentSlot ? '<span class="current-hour-tag">עכשיו</span>' : ''}</div>`;
+
         const inputEl = document.createElement('input');
         inputEl.type = 'text'; inputEl.className = 'hour-input'; inputEl.value = daySchedule[timeStr] || '';
-        inputEl.placeholder = 'משימה לשעה עגולה זו...';
+        inputEl.placeholder = 'משימה לשעה...';
         inputEl.addEventListener('change', () => saveScheduleHour(dateKey, timeStr, inputEl.value));
-        row.appendChild(inputEl);
-        scheduleContainer.appendChild(row);
+        mainLine.appendChild(inputEl);
 
+        const midBtn = document.createElement('button');
+        midBtn.type = 'button';
+        midBtn.className = 'btn-mid-icon';
+        midBtn.title = 'הוסף משימה באמצע השעה';
+        midBtn.textContent = '⏱️';
+        midBtn.onclick = () => promptAddMidHourTask(dateKey, h);
+        mainLine.appendChild(midBtn);
+
+        row.appendChild(mainLine);
+
+        /* משימות באמצע שעה משולבות בתוך המשבצת במיקום יחסי לשעה */
         const midKeys = Object.keys(daySchedule).filter(k => k.startsWith(pad(h) + ':') && k !== timeStr).sort();
-        midKeys.forEach(mk => {
-          const midBar = document.createElement('div');
-          midBar.className = 'mid-hour-slot-bar';
-          midBar.innerHTML = `
-            <div><strong style="color:#f9a8d4;">⏱️ ${escapeHtml(mk)}</strong> • <span>${escapeHtml(daySchedule[mk])}</span></div>
-            <button onclick="saveScheduleHour('${dateKey}','${mk}',''); renderDailyView();" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-size:0.75rem;">✕</button>
-          `;
-          scheduleContainer.appendChild(midBar);
-        });
+        if (midKeys.length > 0) {
+          const track = document.createElement('div');
+          track.className = 'hour-inline-slots-track';
+          midKeys.forEach(mk => {
+            const parts = mk.split(':');
+            const minVal = parseInt(parts[1] || '0', 10);
+            const relPct = Math.min(85, Math.max(5, Math.round((minVal / 60) * 100)));
+            const pill = document.createElement('div');
+            pill.className = 'inline-mid-pill';
+            pill.style.marginRight = `${Math.round(relPct * 0.25)}px`;
+            pill.innerHTML = `
+              <span><strong>${escapeHtml(mk)}</strong> • ${escapeHtml(daySchedule[mk])}</span>
+              <button onclick="saveScheduleHour('${dateKey}','${mk}',''); renderDailyView();" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-size:0.74rem; padding:0 2px;">✕</button>
+            `;
+            track.appendChild(pill);
+          });
+          row.appendChild(track);
+        }
 
-        const trigRow = document.createElement('div');
-        trigRow.className = 'mid-hour-trigger-row';
-        trigRow.innerHTML = `<button type="button" class="btn-mid-hour" onclick="promptAddMidHourTask('${dateKey}', ${h})">+ משימה באמצע שעה (${pad(h)}:xx)</button>`;
-        scheduleContainer.appendChild(trigRow);
+        scheduleContainer.appendChild(row);
       }
 
       renderDailyGoals(dateKey);
@@ -2611,7 +2755,7 @@
     }
 
     function promptAddMidHourTask(dateKey, hour) {
-      showCustomPrompt("משימה באמצע שעה", `באיזו דקה בתוך השעה ${pad(hour)}:00? (הזן 00-59, למשל 30):`, "30", (minStr) => {
+      showCustomPrompt("משימה באמצע השעה", `באיזו דקה בתוך השעה ${pad(hour)}:00? (01-59):`, "30", (minStr) => {
         if (minStr === null) return;
         const mNum = Math.max(1, Math.min(59, parseInt(minStr, 10) || 30));
         const exactTime = `${pad(hour)}:${pad(mNum)}`;
@@ -2963,7 +3107,7 @@
     }
     function openAddWeeklyEventDialog() { promptAddTimelineEvent(formatDateKey(anchorDate)); }
 
-    /* ===== 3. תצוגה חודשית ===== */
+    /* ===== 3. תצוגה חודשית עם שם חודש גדול וברור ===== */
     function renderMonthlyView() {
       let startOfHebrewMonth = new Date(anchorDate);
       while (getHebrewDateInfo(startOfHebrewMonth).dayNum > 1) startOfHebrewMonth.setDate(startOfHebrewMonth.getDate() - 1);
@@ -2973,7 +3117,7 @@
       while (getHebrewDateInfo(cur).monthName === activeHebMonthName) { hebrewMonthDays.push(new Date(cur)); cur.setDate(cur.getDate() + 1); }
 
       const firstGreg = hebrewMonthDays[0], lastGreg = hebrewMonthDays[hebrewMonthDays.length - 1];
-      document.getElementById('currentFocusTitle').innerText = `חודש ${activeHebMonthName} ${hebMonthInfo.yearStr} (${firstGreg.getDate()}/${firstGreg.getMonth() + 1} - ${lastGreg.getDate()}/${lastGreg.getMonth() + 1})`;
+      document.getElementById('currentFocusTitle').innerHTML = `<span style="color:#7dd3fc;">חודש ${escapeHtml(activeHebMonthName)}</span> <span style="font-size:1.05rem; color:#cbd5e1;">(${firstGreg.getDate()}/${firstGreg.getMonth() + 1} - ${lastGreg.getDate()}/${lastGreg.getMonth() + 1})</span>`;
 
       const grid = document.getElementById('monthlyGrid');
       grid.innerHTML = '';
@@ -3106,7 +3250,7 @@
       });
     }
 
-    /* ===== 5. פרויקטים ויעדים מאוחדים ===== */
+    /* ===== 5. פרויקטים: ספירה 1-ל-1, סמל עין מוסתר, ומוטיבציה רב-שכבתית ===== */
     function countOpenUnfinishedInProject(proj) {
       if (proj.hiddenFuture) return 0;
       const openTasks = (proj.tasks || []).filter(t => !t.done && !t.hiddenFuture);
@@ -3114,17 +3258,56 @@
       return !proj.done ? 1 : 0;
     }
 
+    /* ספירה מדויקת 1-ל-1: כל צעד רשום וכל משימה שסומנה כבוצעת נספרים כ-1 */
     function countCompletedAndStepsInProject(proj) {
       const doneTasksCount = (proj.tasks || []).filter(t => t.done).length;
       const stepsCount = (proj.steps || []).length;
       const totalAchieved = doneTasksCount + stepsCount + (proj.done ? 1 : 0);
       const rewardsEarned = Math.floor(totalAchieved / 5);
-      return { doneTasksCount, stepsCount, totalAchieved, rewardsEarned };
+      const stepInCycle = totalAchieved % 5;
+      return { doneTasksCount, stepsCount, totalAchieved, rewardsEarned, stepInCycle };
+    }
+
+    function getMotivationMessage(totalSteps) {
+      if (totalSteps === 0) return "כל צעד קטן מתחיל ברגע אחד של החלטה — בוא נרשום את הצעד הראשון!";
+      if (totalSteps < 5) return "התחלה מצוינת! עוד כמה צעדים ותגיע לצ'ופר הראשון!";
+      if (totalSteps < 15) return "קצב מעולה! ההתמדה שלך בונה מומנטום אמיתי.";
+      if (totalSteps < 30) return "התקדמות מרשימה! כל צעד מצטבר לכוח משמעותי.";
+      return "אלוף ההתמדה! המסע שלך מלא בצעדים מדויקים והישגים.";
+    }
+
+    function renderGlobalMotivationBar() {
+      const bar = document.getElementById('globalMotivationBar');
+      if (!bar) return;
+      const allProjs = db.projects || [];
+      const grandTotalSteps = allProjs.reduce((sum, p) => sum + countCompletedAndStepsInProject(p).totalAchieved, 0);
+      const grandRewards = Math.floor(grandTotalSteps / 5);
+      const cycleProgress = grandTotalSteps % 5;
+      const toNextReward = cycleProgress === 0 && grandTotalSteps > 0 ? 5 : (5 - cycleProgress);
+      const meterPct = grandTotalSteps === 0 ? 0 : (cycleProgress === 0 ? 100 : Math.round((cycleProgress / 5) * 100));
+
+      bar.innerHTML = `
+        <div class="motivation-top-row">
+          <div>
+            <div style="font-size:1.04rem; font-weight:900; color:#6ee7b7;">🔥 סך הצעדים בכל הפרויקטים: <span style="font-size:1.35rem; color:#fde047;">${grandTotalSteps}</span></div>
+            <div style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;">${escapeHtml(getMotivationMessage(grandTotalSteps))}</div>
+          </div>
+          <div class="motivation-chips-group">
+            <span class="motivation-pill">🎁 צ'ופרים שהושגו: <strong>${grandRewards}</strong></span>
+            <span class="motivation-pill">🎯 לצ'ופר הבא: <strong>${toNextReward}</strong> צעדים</span>
+          </div>
+        </div>
+        <div class="motivation-meter-wrap">
+          <div class="motivation-meter-fill" style="width:${meterPct}%;"></div>
+        </div>
+      `;
     }
 
     function renderProjectsBoard() {
       if (!Array.isArray(db.projectTopics) || db.projectTopics.length === 0) db.projectTopics = JSON.parse(JSON.stringify(defaultProjectTopics));
       if (activeProjectTopicIdx >= db.projectTopics.length) activeProjectTopicIdx = 0;
+
+      renderGlobalMotivationBar();
 
       const curTopic = db.projectTopics[activeProjectTopicIdx];
       const topicColor = curTopic.color || '#8b5cf6';
@@ -3156,6 +3339,18 @@
       else renderStandardProjectsWorkspace(mainPanel, curTopic, topicColor, mode === 'courses');
     }
 
+    function renderTopicStatsHeader(topic, topicColor) {
+      const topicProjs = (db.projects || []).filter(p => p.topicId === topic.id);
+      const topicSteps = topicProjs.reduce((sum, p) => sum + countCompletedAndStepsInProject(p).totalAchieved, 0);
+      const topicRewards = Math.floor(topicSteps / 5);
+      return `
+        <div class="topic-summary-strip">
+          <span>📌 צעדים בנושא <strong>${escapeHtml(topic.title)}</strong>: <strong style="color:#fde047; font-size:0.95rem;">${topicSteps}</strong></span>
+          <span>🎁 צ'ופרים בנושא: <strong style="color:#6ee7b7;">${topicRewards}</strong></span>
+        </div>
+      `;
+    }
+
     function renderProjectCardHtml(proj, realIdx, fallbackColor) {
       const cardColor = proj.color || fallbackColor;
       const tasks = proj.tasks || [];
@@ -3165,25 +3360,27 @@
       const { totalAchieved, rewardsEarned } = countCompletedAndStepsInProject(proj);
 
       return `<div class="project-card ${proj.hiddenFuture ? 'hidden-future' : ''}"
-        style="border-top-color:${cardColor}; background: linear-gradient(180deg, ${hexToRgba(cardColor, 0.18)}, rgba(24, 32, 44, 0.9));">
+        style="border-top-color:${cardColor}; background: linear-gradient(180deg, ${hexToRgba(cardColor, 0.2)}, rgba(24, 32, 44, 0.92));">
         <div class="project-card-header">
-          <div style="display:flex; align-items:flex-start; gap:7px; flex:1;">
-            <input type="checkbox" ${proj.done ? 'checked' : ''} onchange="toggleProjectDone(${realIdx})" style="margin-top:4px; cursor:pointer; width:16px; height:16px;">
+          <div style="display:flex; align-items:flex-start; gap:8px; flex:1;">
+            <input type="checkbox" ${proj.done ? 'checked' : ''} onchange="toggleProjectDone(${realIdx})" style="margin-top:5px; cursor:pointer; width:16px; height:16px;">
             <div>
-              <div class="project-card-title" style="${proj.done ? 'text-decoration:line-through; color:#86efac;' : ''}">${escapeHtml(proj.title)}</div>
-              ${proj.catTitle ? `<span style="font-size:0.7rem; color:${cardColor}; font-weight:700;">${escapeHtml(proj.catTitle)}</span>` : ''}
+              <div class="project-card-title-badge" style="background: linear-gradient(135deg, ${hexToRgba(cardColor, 0.78)}, ${hexToRgba(cardColor, 0.42)});">
+                ${escapeHtml(proj.title)}
+              </div>
+              ${proj.catTitle ? `<div style="font-size:0.72rem; color:#e2e8f0; font-weight:700; margin-top:4px;">${escapeHtml(proj.catTitle)}</div>` : ''}
             </div>
           </div>
           <div style="display:flex; gap:4px; align-items:center;">
-            <button class="btn-hide-toggle ${proj.hiddenFuture ? 'active' : ''}" onclick="toggleProjectHiddenFuture(${realIdx})" title="הסתר / הצג מטרה עתידית (לא ייספר כעת)">
-              ${proj.hiddenFuture ? '👁️ עתידי' : '🙈 הסתר'}
+            <button class="btn-hide-toggle ${proj.hiddenFuture ? 'active' : ''}" onclick="toggleProjectHiddenFuture(${realIdx})" title="הסתר / הצג משימה עתידית">
+              ${proj.hiddenFuture ? '👁️‍🗨️ מוסתר' : '🚫 הסתר'}
             </button>
             <button onclick="deleteProject(${realIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
           </div>
         </div>
 
         <div class="done-steps-banner">
-          <span>🏆 הושגו/צעדים: <strong>${totalAchieved}</strong></span>
+          <span>🏆 צעדים במשימה זו: <strong>${totalAchieved}</strong></span>
           <div style="display:flex; gap:5px; align-items:center;">
             ${rewardsEarned > 0 ? `<span class="reward-chip-inline">🎁 צ'ופר (${rewardsEarned})</span>` : ''}
             <button class="btn-tool" style="padding:2px 7px; font-size:0.72rem;" onclick="promptAddStepToProject(${realIdx})">+ צעד</button>
@@ -3199,14 +3396,14 @@
               <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleProjectTask(${realIdx},${tIdx})">
               <span>${escapeHtml(t.text)}</span>
             </label>
-            <button class="btn-hide-toggle ${t.hiddenFuture ? 'active' : ''}" onclick="toggleSubtaskHiddenFuture(${realIdx},${tIdx})" title="סמן כמטלה עתידית מוסתרת">
-              ${t.hiddenFuture ? '👁️' : '🙈'}
+            <button class="btn-hide-toggle ${t.hiddenFuture ? 'active' : ''}" onclick="toggleSubtaskHiddenFuture(${realIdx},${tIdx})" title="הסתר משימה עתידית">
+              ${t.hiddenFuture ? '👁️‍🗨️' : '🚫'}
             </button>
             <button onclick="deleteProjectTask(${realIdx},${tIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
           </div>`).join('')}
         </div>
 
-        <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף מטלה / צעד (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
+        <input type="text" id="projTaskInput_${realIdx}" class="project-task-input" placeholder="+ הוסף תת-משימה (Enter)..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addProjectTask(${realIdx}); }">
       </div>`;
     }
 
@@ -3241,10 +3438,12 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)} • ${monthName}</h2>
-            <div style="font-size:0.84rem; color:#cbd5e1;">לחץ על יום בטבלה: לחיצה 1 = סימון יום אימון (🎯) • לחיצה 2 = סומן שבוצע (✔) • לחיצה 3 = איפוס</div>
+            <div style="font-size:0.84rem; color:#cbd5e1;">לחץ על יום בטבלה: לחיצה 1 = אימון (🎯) • לחיצה 2 = בוצע (✔) • לחיצה 3 = איפוס</div>
           </div>
           <button class="btn-primary" style="background:${color};" onclick="openCreateDirectProjectDialog()">+ הוסף יעד כושר</button>
         </div>
+
+        ${renderTopicStatsHeader(topic, color)}
 
         <div class="fitness-stats-row">
           <div class="fitness-stat-box"><div style="font-size:1.45rem; font-weight:900; color:#34d399;">${doneCount}</div><div style="font-size:0.78rem; color:#cbd5e1;">אימונים שבוצעו החודש</div></div>
@@ -3296,6 +3495,7 @@
           <div><h2 style="font-size:1.35rem; color:${color};">${escapeHtml(topic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1;">מתכונים לנסות ומתכונים שניסיתי, עם סינון, תמונות וחוות דעת</div></div>
           <button class="btn-primary" style="background:${color};" onclick="openRecipeModal()">+ הוסף מתכון</button>
         </div>
+        ${renderTopicStatsHeader(topic, color)}
         <div style="display:flex; gap:6px; flex-wrap:wrap;">${Object.keys(catLabels).map(k => `<button class="${cookingCategoryFilter === k ? 'active' : ''}" style="${cookingCategoryFilter === k ? `background:${color}; border-color:${color};` : ''}" onclick="cookingCategoryFilter='${k}'; renderProjectsBoard();">${catLabels[k]}</button>`).join('')}</div>
         <div class="cooking-columns">
           <div class="cooking-col-box"><h3 style="color:#fdba74; font-size:1.05rem;">📋 מתכונים שאני רוצה לנסות (${toTry.length})</h3>${toTry.length === 0 ? '<div style="color:#94a3b8; font-size:0.84rem;">אין מתכונים ברשימה זו.</div>' : toTry.map(renderRecipeCard).join('')}</div>
@@ -3347,6 +3547,7 @@
             <button class="btn-tool" onclick="promptAddCreationCategory()">+ יצירה / רשימה חדשה</button>
           </div>
         </div>
+        ${renderTopicStatsHeader(topic, color)}
         ${creationsDrawerOpen ? `<div class="creations-drawer-box"><strong style="color:#f472b6; font-size:0.95rem;">✨ רשימות ויצירות בעבודה:</strong>
           <div class="creations-items-grid">${list.map((cr, cIdx) => `<div class="creation-card">
             <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#f9a8d4; font-size:0.96rem;">${escapeHtml(cr.title)}</strong><button onclick="deleteCreationCategory(${cIdx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.8rem;">✕</button></div>
@@ -3382,9 +3583,10 @@
 
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div><h2 style="font-size:1.3rem; color:${topicColor}; margin:0;">${escapeHtml(curTopic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">יעדים, מטלות, צעדים וצ'ופרים בתחום זה</div></div>
+          <div><h2 style="font-size:1.3rem; color:${topicColor}; margin:0;">${escapeHtml(curTopic.title)}</h2><div style="font-size:0.84rem; color:#cbd5e1; margin-top:2px;">יעדים, משימות, צעדים וצ'ופרים בתחום זה</div></div>
           <button class="btn-primary" style="background:${topicColor};" onclick="openCreateDirectProjectDialog()">+ הוסף יעד / פרויקט</button>
         </div>
+        ${renderTopicStatsHeader(curTopic, topicColor)}
         <div class="projects-grid ${isCoursesTopic ? 'courses-three-col' : ''}">${cardsHtml}</div>
       `;
     }
@@ -3413,7 +3615,7 @@
 
     function toggleProjectDone(pIdx) {
       db.projects[pIdx].done = !db.projects[pIdx].done;
-      saveDB(); renderProjectsBoard();
+      saveDB(); renderProjectsBoard(); renderSemesterGoals();
     }
 
     function toggleProjectHiddenFuture(pIdx) {
@@ -3433,36 +3635,35 @@
       inp.value = ''; saveDB(); renderProjectsBoard();
     }
 
+    /* ספירה 1-ל-1: סימון תת-משימה מוסיף 1 בלבד (ללא הכפלה לרשימת steps) */
     function toggleProjectTask(pi, ti) {
       const p = db.projects[pi], t = p.tasks[ti];
       t.done = !t.done;
-      if (!Array.isArray(p.steps)) p.steps = [];
-      if (t.done) {
-        const n = new Date(); t.stepId = Date.now();
-        p.steps.push({ text: '✔ ' + t.text, date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, id: t.stepId });
-      } else if (t.stepId) {
-        p.steps = p.steps.filter(s => s.id !== t.stepId); delete t.stepId;
-      }
-      saveDB(); renderProjectsBoard();
+      saveDB(); renderProjectsBoard(); renderSemesterGoals();
       if (t.done) {
         const { totalAchieved } = countCompletedAndStepsInProject(p);
-        if (totalAchieved > 0 && totalAchieved % 5 === 0) showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
+        if (totalAchieved > 0 && totalAchieved % 5 === 0) {
+          showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
+        }
       }
     }
 
-    function deleteProjectTask(pIdx, tIdx) { db.projects[pIdx].tasks.splice(tIdx, 1); saveDB(); renderProjectsBoard(); }
-    function deleteProject(pIdx) { showCustomConfirm("מחיקת יעד / פרויקט", "למחוק פריט זה?", () => { db.projects.splice(pIdx, 1); saveDB(); renderProjectsBoard(); }); }
+    function deleteProjectTask(pIdx, tIdx) { db.projects[pIdx].tasks.splice(tIdx, 1); saveDB(); renderProjectsBoard(); renderSemesterGoals(); }
+    function deleteProject(pIdx) { showCustomConfirm("מחיקת יעד / פרויקט", "למחוק פריט זה?", () => { db.projects.splice(pIdx, 1); saveDB(); renderProjectsBoard(); renderSemesterGoals(); }); }
 
+    /* הוספת צעד מוסיפה 1 בלבד לרשימת steps */
     function promptAddStepToProject(pIdx) {
       const p = db.projects[pIdx];
-      showCustomPrompt("הוספת צעד", `מה השלמת עבור "${escapeHtml(p.title)}"?`, "", (st) => {
+      showCustomPrompt("הוספת צעד (+1)", `מה הצעד שהשלמת עבור "${escapeHtml(p.title)}"?`, "", (st) => {
         if (!st || !st.trim()) return;
         if (!Array.isArray(p.steps)) p.steps = [];
         const n = new Date();
         p.steps.push({ text: st.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, id: Date.now() });
-        saveDB(); renderProjectsBoard();
+        saveDB(); renderProjectsBoard(); renderSemesterGoals();
         const { totalAchieved } = countCompletedAndStepsInProject(p);
-        if (totalAchieved > 0 && totalAchieved % 5 === 0) showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
+        if (totalAchieved > 0 && totalAchieved % 5 === 0) {
+          showCustomAlert("צ'ופר הושג! 🎁", `הגעת ל-${totalAchieved} צעדים/הישגים ביעד "${escapeHtml(p.title)}"!`, "🎉");
+        }
       });
     }
 
@@ -3485,11 +3686,11 @@
       const p = db.projects[currentStepsProjectIdx];
       const n = new Date();
       p.steps.push({ text: inp.value.trim(), date: `${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`, id: Date.now() });
-      inp.value = ''; saveDB(); renderStepsInModal(); renderProjectsBoard();
+      inp.value = ''; saveDB(); renderStepsInModal(); renderProjectsBoard(); renderSemesterGoals();
     }
     function deleteStepFromProject(i) {
       db.projects[currentStepsProjectIdx].steps.splice(i, 1);
-      saveDB(); renderStepsInModal(); renderProjectsBoard();
+      saveDB(); renderStepsInModal(); renderProjectsBoard(); renderSemesterGoals();
     }
 
     function toggleSemesterGoalsDrawer() {
