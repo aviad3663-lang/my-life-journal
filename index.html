@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0f19">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1076,6 +1076,125 @@
       .weekly-timeline-wrapper { overflow-x: auto; }
       .weekly-timeline-header-row, .weekly-timeline-scroll { min-width: 700px; }
     }
+
+    /* ===== סידור מחדש: אותם צבעים ואותם רכיבים, מקומות ותבניות אחרים ===== */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+    /* בית */
+    .home-hero-card { padding: 12px 18px; margin-bottom: 12px; }
+    .home-inspire { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .home-inspire .time-quote-banner, .home-inspire .home-credo-banner { margin: 0; border-radius: 14px; padding: 10px 14px; }
+    .home-inspire .home-credo-banner > div:first-child:empty { display: none; }
+    .home-grid { grid-template-columns: 1.15fr 1.15fr 0.9fr; gap: 12px; }
+    .home-grid .home-list { max-height: 370px; }
+    #homeTodayScheduleList .home-hour-slot { flex-shrink: 0; padding: 7px 12px; }
+    #homeTodayGoalsList .home-item-row { font-size: 0.92rem; padding: 9px 10px; }
+    .home-pad-title { font-size: 0.85rem; font-weight: 800; color: #facc15; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; margin-bottom: 7px; }
+    .home-pad-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+    .home-pad-row { justify-content: flex-start; cursor: pointer; border-right: 3px solid #eab308; }
+
+    /* סרגל לוחות: הלשוניות והתאריך בשורה אחת */
+    .context-subbar { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 8px 14px; }
+    .context-subbar .date-navigator { width: auto; flex: 1; justify-content: flex-end; gap: 8px; }
+    .context-subbar .current-focus-title { font-size: 1.22rem; }
+    .date-navigator > div { min-width: 0 !important; }
+
+    /* יומי */
+    .daily-layout { grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+    .daily-layout .daily-reflection-box { margin: 14px 0 0; }
+    .goal-item { font-size: 0.95rem; padding: 9px 10px; }
+    .goals-list { max-height: 320px; }
+    .hour-label { width: auto; min-width: 84px; white-space: nowrap; }
+    .hourly-schedule > .hour-row { flex-shrink: 0; }
+    button.day-event-pill { width: 100%; text-align: right; border-width: 0 3px 0 0; border-style: solid; font-size: 0.84rem; padding: 5px 9px; }
+
+    /* שבועי: הבלוקים בשורות מעל הלוח, והלוח מקבל את כל הרוחב */
+    .weekly-builder-layout { grid-template-columns: 1fr; gap: 12px; }
+    .weekly-blocks-sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; max-height: none; padding: 10px 12px; }
+    .weekly-blocks-sidebar > div:first-child { border: none !important; padding: 0 !important; gap: 8px; }
+    .weekly-blocks-sidebar #weeklyBlocksListContainer { display: contents !important; }
+    .sched-block-chip { padding: 5px 10px; gap: 8px; white-space: nowrap; font-size: 0.8rem; }
+    .sched-block-chip:hover { transform: translateY(-2px); }
+    .weekly-timeline-scroll { height: 600px; }
+
+    /* חודשי: פרטי היום בטור ליד הלוח */
+    .month-layout { display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .month-layout .month-day-preview-bar { margin: 0; position: sticky; top: 12px; padding: 12px; }
+    .month-layout .preview-bar-grid { grid-template-columns: 1fr; gap: 10px; }
+    .month-layout .preview-section-card:last-child { order: -1; }
+    .month-layout .preview-items-list { max-height: 200px; }
+    .month-layout .preview-item-row { cursor: pointer; }
+    .preview-add { display: flex; gap: 6px; }
+    .preview-add input { min-width: 0; padding: 5px 8px; font-size: 0.82rem; }
+
+    /* פרויקטים: התחומים בטור צד, כמו במסמכים */
+    .projects-board-wrapper { display: grid; grid-template-columns: 245px minmax(0, 1fr); align-items: start; }
+    .projects-board-wrapper .global-motivation-bar { grid-column: 1 / -1; padding: 10px 16px; gap: 8px; }
+    .project-topics-tiles-grid { display: flex; flex-direction: column; gap: 6px; }
+    .project-topic-tile { flex-shrink: 0; padding: 7px 11px; }
+    .project-topic-tile:hover, .project-topic-tile.active { transform: translateX(-3px); }
+
+    .journal-composer-textarea { min-height: 96px; }
+    #fullWeeklyOption { display: none !important; }
+
+    /* חלון היעדים */
+    .drawer-goal { background: #27272a; border: 1px solid #3f3f46; border-right: 4px solid #f97316; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; color: #fafafa; flex-shrink: 0; }
+    .drawer-goal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .drawer-goal-top label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .drawer-goal.done label span { text-decoration: line-through; color: #86efac; }
+    .drawer-goal small { color: #a1a1aa; font-size: 0.74rem; }
+
+    #syncChoice { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 260000; padding: 16px; }
+    .sync-choice-row { margin-top: 8px; background: rgba(15,23,42,0.7); border-radius: 8px; padding: 8px 10px; }
+
+    /* הכפתורים הצפים יורדים לפינות, בקו של הסרגל התחתון, ולא מכסים תוכן */
+    @media (min-width: 760px) {
+      #btnQuickNotesToggle, #btnSemesterGoalsToggle { bottom: 20px; }
+      #quickNotesDrawer, #semesterGoalsDrawer { bottom: 70px; }
+    }
+
+    @media (max-width: 960px) {
+      .home-inspire, .home-grid, .daily-layout, .month-layout, .projects-board-wrapper { grid-template-columns: minmax(0, 1fr); }
+      .month-layout .month-day-preview-bar { position: static; order: 2; }
+      .project-topics-tiles-grid { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .project-topic-tile { white-space: nowrap; gap: 8px; }
+      .project-topic-tile:hover, .project-topic-tile.active { transform: none; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding-bottom: 136px; }
+      header { justify-content: space-between; }
+      .header-dates { order: -1; flex-basis: 100%; }
+      .context-subbar { flex-direction: column; }
+      .context-subbar .date-navigator { width: 100%; justify-content: center; }
+      .context-subbar .current-focus-title { font-size: 1.05rem; }
+      .weekly-blocks-sidebar { flex-wrap: nowrap; overflow-x: auto; }
+      .weekly-blocks-sidebar > div:first-child { flex-shrink: 0; }
+      .sched-block-chip { flex-shrink: 0; }
+      .bottom-dock { gap: 2px; padding: 5px 6px; }
+      #btnQuickNotesToggle, #btnSemesterGoalsToggle { bottom: 76px; padding: 5px 11px; font-size: 0.76rem; }
+    }
+
+    .month-names-grid, .month-days-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .month-day-cell, .month-main, .month-layout .month-day-preview-bar, .month-layout .preview-section-card { min-width: 0; }
+    .month-layout .preview-bar-grid { grid-template-columns: minmax(0, 1fr); }
+    .month-layout .preview-add input { flex: 1; width: 0; }
+    .timeline-event-time { direction: ltr; unicode-bidi: isolate; }
+    @media (max-width: 680px) { .month-names-grid { font-size: 0.72rem; } .month-days-grid { gap: 3px; } .heb-num-main { font-size: 0.95rem; } .greg-num-sub { font-size: 0.62rem; } }
+    @media (max-width: 680px) {
+      .calendar-subtabs { flex-wrap: nowrap; gap: 4px; }
+      .calendar-subtabs button { padding: 6px 8px; font-size: 0.78rem; white-space: nowrap; }
+      .context-subbar { padding: 8px; }
+      .date-navigator { gap: 5px !important; }
+      .date-navigator button { white-space: nowrap; padding: 6px 8px; font-size: 0.76rem; }
+      .month-day-cell { min-height: 54px; }
+      .cell-top { flex-direction: column; align-items: center; }
+      .month-day-cell.today::after { left: 50%; transform: translateX(-50%); }
+      .weekly-blocks-sidebar { flex-direction: column; align-items: stretch; overflow: visible; }
+      .weekly-blocks-sidebar #weeklyBlocksListContainer { display: flex !important; flex-direction: row !important; overflow-x: auto; padding-bottom: 4px; }
+    }
+    .weekly-builder-layout, .weekly-builder-layout.palette-closed { grid-template-columns: minmax(0, 1fr); }
+    .weekly-blocks-sidebar, .weekly-blocks-sidebar #weeklyBlocksListContainer, .weekly-timeline-wrapper { min-width: 0; }
   </style>
 </head>
 <body>
@@ -1126,17 +1245,6 @@
       </div>
     </header>
 
-    <!-- באנר ציטוטים ממורכז -->
-    <div class="time-quote-banner">
-      <div class="time-quote-center">
-        <span style="font-size:1.1rem;">📜</span>
-        <span class="time-quote-text" id="timeQuoteDisplay">טוען ציטוט...</span>
-      </div>
-      <button onclick="rotateTimeQuote()" title="ציטוט הבא" style="background:rgba(255,255,255,0.12); border:none; color:#fef08a; padding:4px 9px; font-size:0.75rem; border-radius:6px; cursor:pointer; font-weight:bold;">
-        הבא ↻
-      </button>
-    </div>
-
     <!-- סרגל עליון למעבר בין הלוחות וניווט תאריכים ממורכז וגדול -->
     <div class="context-subbar" id="contextSubbar">
       <div class="calendar-subtabs" id="calendarSubtabs">
@@ -1185,6 +1293,18 @@
         </div>
       </div>
 
+      <div class="home-inspire">
+    <!-- באנר ציטוטים ממורכז -->
+    <div class="time-quote-banner">
+      <div class="time-quote-center">
+        <span style="font-size:1.1rem;">📜</span>
+        <span class="time-quote-text" id="timeQuoteDisplay">טוען ציטוט...</span>
+      </div>
+      <button onclick="rotateTimeQuote()" title="ציטוט הבא" style="background:rgba(255,255,255,0.12); border:none; color:#fef08a; padding:4px 9px; font-size:0.75rem; border-radius:6px; cursor:pointer; font-weight:bold;">
+        הבא ↻
+      </button>
+    </div>
+
       <!-- באנר אידיאל ממורכז עם קרוסלה על ציר Y -->
       <div class="home-credo-banner">
         <div style="width:36px;"></div>
@@ -1195,6 +1315,8 @@
         <button class="btn-tool" style="padding:5px 10px; font-size:0.82rem; border-color:rgba(250,204,21,0.45); color:#fde047;" onclick="flipCredoCarousel()" title="החלף משפט אידיאל">
           ↻
         </button>
+      </div>
+
       </div>
 
       <div class="home-grid">
@@ -1219,6 +1341,7 @@
             <button class="btn-primary" onclick="addHomeDayGoal()">+</button>
           </div>
           <div class="home-list" id="homeTodayGoalsList"></div>
+          <div id="homeQuickTasksBox"></div>
         </div>
 
         <div class="home-widget">
@@ -1303,14 +1426,6 @@
     <div id="viewDaily" class="view-container">
       <div class="daily-layout">
         <section class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-            <h3>⏰ לו"ז שעות מובנה</h3>
-            <span id="dailyBadge" style="display:none; padding:3px 8px; border-radius:6px; font-size:0.8rem; font-weight:600;"></span>
-          </div>
-          <div class="hourly-schedule" id="hourlyScheduleList"></div>
-        </section>
-
-        <section class="panel">
           <div class="daily-tasks-window">
             <h3>🎯 חלון מטלות ויעדים ליום זה</h3>
             <div class="goals-input-row">
@@ -1320,6 +1435,17 @@
             <ul class="goals-list" id="dailyGoalsList"></ul>
           </div>
 
+          <div style="margin-top: 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <h3>📝 רשומות, חוויות ותובנות ליום זה</h3>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#10b981; color:#6ee7b7;" onclick="openAddEntryModal('experience')">+ חוויה 🌿</button>
+                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#f59e0b; color:#fcd34d;" onclick="openAddEntryModal('insight')">+ תובנה 💡</button>
+                <button class="btn-primary" style="padding:3px 10px; font-size:0.75rem;" onclick="openAddEntryModal()">+ רשומה</button>
+              </div>
+            </div>
+            <div id="dailyEntriesList"></div>
+          </div>
           <div class="daily-reflection-box">
             <div class="reflection-rating-row">
               <h4 style="font-size:0.95rem; color:#38bdf8;">🌟 סיכום והערכת היום</h4>
@@ -1343,17 +1469,14 @@
             <input type="text" id="refImprove" class="reflection-input" placeholder="איך אשתפר מחר?" onchange="saveDailyReflection()">
           </div>
 
-          <div style="margin-top: 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-              <h3>📝 רשומות, חוויות ותובנות ליום זה</h3>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#10b981; color:#6ee7b7;" onclick="openAddEntryModal('experience')">+ חוויה 🌿</button>
-                <button class="btn-tool" style="padding:3px 8px; font-size:0.74rem; border-color:#f59e0b; color:#fcd34d;" onclick="openAddEntryModal('insight')">+ תובנה 💡</button>
-                <button class="btn-primary" style="padding:3px 10px; font-size:0.75rem;" onclick="openAddEntryModal()">+ רשומה</button>
-              </div>
-            </div>
-            <div id="dailyEntriesList"></div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h3>⏰ לו"ז שעות מובנה</h3>
+            <span id="dailyBadge" style="display:none; padding:3px 8px; border-radius:6px; font-size:0.8rem; font-weight:600;"></span>
           </div>
+          <div class="hourly-schedule" id="hourlyScheduleList"></div>
         </section>
       </div>
     </div>
@@ -1364,7 +1487,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <div>
             <h3 style="margin:0; color:#38bdf8; font-size:1.15rem;">🗓️ לוח זמנים שבועי מובנה</h3>
-            <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על בלוק מימין או גרור אותו ללוח • לחץ על בלוק בלוח כדי להוסיף/לערוך משפט קצר או שעות</div>
+            <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">לחץ על בלוק או גרור אותו ללוח • לחץ על בלוק בלוח כדי להוסיף/לערוך משפט קצר או שעות</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-tool" onclick="toggleWeeklyBlocksPalette()">🧱 הצג/הסתר תבנית בלוקים</button>
@@ -1398,6 +1521,7 @@
     <!-- 3. תצוגה חודשית -->
     <div id="viewMonthly" class="view-container">
       <div class="panel">
+        <div class="month-layout">
         <div id="monthDayPreviewBar" class="month-day-preview-bar" style="display:none;">
           <div class="preview-bar-header">
             <div style="display:flex; align-items:center; gap:8px;">
@@ -1410,18 +1534,23 @@
             <div class="preview-section-card">
               <div class="preview-section-header"><span style="color:#fbbf24;">🌟 יעדי השבוע</span><span id="prevBarWeeklyCount" style="color:#94a3b8; font-size:0.75rem;"></span></div>
               <div id="prevBarWeeklyGoals" class="preview-items-list"></div>
+              <div class="preview-add"><input id="prevWeekInput" class="hour-input" placeholder="יעד לשבוע..." onkeydown="if(event.key==='Enter') addPreviewItem('week')"><button class="btn-primary" onclick="addPreviewItem('week')" title="הוסף יעד לשבוע">+</button></div>
             </div>
             <div class="preview-section-card">
               <div class="preview-section-header"><span style="color:#38bdf8;">🎯 מטלות היום</span><span id="prevBarDailyCount" style="color:#94a3b8; font-size:0.75rem;"></span></div>
               <div id="prevBarDailyTasks" class="preview-items-list"></div>
+              <div class="preview-add"><input id="prevDayInput" class="hour-input" placeholder="מטלה ליום..." onkeydown="if(event.key==='Enter') addPreviewItem('day')"><button class="btn-primary" onclick="addPreviewItem('day')" title="הוסף מטלה ליום">+</button></div>
             </div>
           </div>
         </div>
 
+        <div class="month-main">
         <div class="month-names-grid">
           <div>ראשון</div><div>שני</div><div>שלישי</div><div>רביעי</div><div>חמישי</div><div>שישי</div><div>שבת</div>
         </div>
         <div class="month-days-grid" id="monthlyGrid"></div>
+        </div>
+        </div>
       </div>
     </div>
 
@@ -1772,6 +1901,18 @@
     </div>
   </div>
 
+  <!-- בחירה בין המידע שבמכשיר למידע שבענן -->
+  <div id="syncChoice" role="dialog" aria-modal="true" aria-labelledby="syncChoiceTitle">
+    <div class="custom-dialog-card">
+      <div class="custom-dialog-header"><span style="font-size:1.35rem;">☁️</span><h4 class="custom-dialog-title" id="syncChoiceTitle">יש שתי גרסאות של היומן</h4></div>
+      <div class="custom-dialog-body">מה שבמכשיר הזה שונה ממה ששמור בענן. איזו גרסה להשאיר? השנייה נשמרת כגיבוי.<div id="syncChoiceInfo"></div></div>
+      <div class="custom-dialog-actions">
+        <button id="syncUseLocal" onclick="chooseData(false)">📱 המכשיר הזה</button>
+        <button id="syncUseCloud" class="btn-primary" onclick="chooseData(true)">☁️ הענן</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox לתמונות -->
   <div class="lightbox-modal" id="imageLightboxModal" onclick="closeLightbox()">
     <img id="lightboxImgTarget" class="lightbox-img" src="" alt="Enlarged view">
@@ -1974,22 +2115,17 @@
         });
       }
 
-      mergeSemesterGoalsIntoProjects();
-
-      const needsResetFlag = !db._stepsResetV3;
+      if (!db._goalsMerged) { mergeSemesterGoalsIntoProjects(); db._goalsMerged = true; }
+      if (!Array.isArray(db.stickyNotes)) db.stickyNotes = [];
       db.projects.forEach(p => {
         if (!p.topicId) p.topicId = db.projectTopics[0].id;
         if (!Array.isArray(p.tasks)) p.tasks = [];
         if (typeof p.done !== 'boolean') p.done = false;
         delete p.hiddenFuture;
-        if (needsResetFlag) {
-          p.steps = [];
-        } else if (!Array.isArray(p.steps)) {
-          p.steps = [];
-        }
+        if (!Array.isArray(p.steps)) p.steps = [];
         p.tasks.forEach(t => { if (typeof t.hiddenFuture !== 'boolean') t.hiddenFuture = false; });
       });
-      if (needsResetFlag) db._stepsResetV3 = true;
+      db._stepsResetV3 = true;
 
       if (!db.fitnessTracker || typeof db.fitnessTracker !== 'object') db.fitnessTracker = {};
       if (!Array.isArray(db.cookingRecipes)) db.cookingRecipes = [];
@@ -2178,21 +2314,22 @@
       return map[n] || String(n);
     }
 
+    const PARSHA_KEY = 'heb_parshiot_v1';
+    const parshaCache = safeParse(localStorage.getItem(PARSHA_KEY)) || {};
     var _hcInflight = {};
     async function fetchParshiotForYear(y) {
-      if (!db.parshiotCache) db.parshiotCache = {};
-      if (db.parshiotCache['yearv2_' + y] || _hcInflight[y]) return;
+      if (parshaCache['yearv2_' + y] || _hcInflight[y]) return;
       _hcInflight[y] = 1;
       try {
         var res = await fetch('https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=' + y + '&month=x&ss=on&s=on&i=on&lg=h');
         if (!res.ok) return;
         var data = await res.json();
         (data.items || []).forEach(function (it) {
-          if (it.category === 'parashat' && it.date) db.parshiotCache[it.date] = it.hebrew.replace('פרשת ', '');
+          if (it.category === 'parashat' && it.date) parshaCache[it.date] = it.hebrew.replace('פרשת ', '');
         });
-        db.parshiotCache['yearv2_' + y] = true;
-        saveDB();
-        renderCurrentView();
+        parshaCache['yearv2_' + y] = true;
+        try { localStorage.setItem(PARSHA_KEY, JSON.stringify(parshaCache)); } catch (e) { }
+        renderHeaderToday(); renderCurrentView();
       } catch (e) { } finally { delete _hcInflight[y]; }
     }
 
@@ -2241,7 +2378,7 @@
       } else if (monthName.includes('כסלו')) {
         if (dayNum >= 25) { holiday = 'חנוכה 🕎'; holidayType = 'celebration'; }
       } else if (monthName.includes('טבת')) {
-        if (dayNum <= 3) { holiday = 'חנוכה 🕎'; holidayType = 'celebration'; }
+        if (dayNum <= 2 || (dayNum === 3 && lastKislevDay(date) === 29)) { holiday = 'חנוכה 🕎'; holidayType = 'celebration'; }
         else if (dayNum === 10) { holiday = 'צום י׳ בטבת'; holidayType = 'fast'; }
       } else if (monthName.includes('שבט')) {
         if (dayNum === 15) { holiday = 'ט״ו בשבט 🌳'; holidayType = 'celebration'; }
@@ -2258,7 +2395,7 @@
       let shabbat = '';
       if (date.getDay() === 6) {
         const dKey = formatDateKey(date);
-        const parasha = (db.parshiotCache && db.parshiotCache[dKey]);
+        const parasha = parshaCache[dKey] || (db.parshiotCache && db.parshiotCache[dKey]);
         shabbat = parasha ? `פרשת ${parasha}` : 'שבת קודש';
         if (!parasha) fetchParshiotForYear(date.getFullYear());
       }
@@ -2539,7 +2676,10 @@
           </div>
         `;
       }
-      document.getElementById('homeTodayScheduleList').innerHTML = slotsHtml;
+      const homeHours = document.getElementById('homeTodayScheduleList');
+      homeHours.innerHTML = slotsHtml;
+      scrollToHour(homeHours, homeHours.querySelector('.now-slot'));
+      renderHomeQuickTasks();
 
       fetchAndRenderWeather();
     }
@@ -2846,8 +2986,10 @@
           row.appendChild(track);
         }
 
+        appendHourEvents(row, dateKey, h);
         scheduleContainer.appendChild(row);
       }
+      scrollToHour(scheduleContainer, isToday ? scheduleContainer.querySelector('.current-hour') : null);
 
       renderDailyGoals(dateKey);
       loadDailyReflection(dateKey);
@@ -3085,7 +3227,7 @@
         const ev = db.weeklyTimelineEvents[dKey][evIdx];
         ev.startTime = startTime; ev.endTime = endTime; ev.detail = detail;
         lastAddedEventId = ev.id;
-        saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
+        saveDB(); closeScheduleBlockModal(); renderCurrentView();
         return;
       }
 
@@ -3101,14 +3243,14 @@
       const srcEl = sourceEl || document.getElementById(`paletteBlock_${blk.id}`);
       animateBlockFlight(srcEl, targetCol, blk);
 
-      saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
+      saveDB(); closeScheduleBlockModal(); renderCurrentView();
     }
 
     function deleteCurrentEditingTimelineEvent() {
       if (!editingTimelineEventCtx) return;
       const { dKey, evIdx } = editingTimelineEventCtx;
       db.weeklyTimelineEvents[dKey].splice(evIdx, 1);
-      saveDB(); closeScheduleBlockModal(); renderWeeklyTimelineView();
+      saveDB(); closeScheduleBlockModal(); renderCurrentView();
     }
 
     function renderWeeklyTimelineView() {
@@ -3191,6 +3333,11 @@
         daysColumnsGrid.appendChild(col);
       }
       lastAddedEventId = null;
+      const sc = document.getElementById('weeklyTimelineScroll');
+      if (sc.dataset.week !== formatDateKey(startOfWeek)) {
+        sc.dataset.week = formatDateKey(startOfWeek);
+        sc.scrollTop = Math.max(0, (Math.min(nowDec, 16) - startHour - 1) * hourHeight);
+      }
     }
 
     function promptAddTimelineEvent(dKey, defStart = "09:00", defEnd = "10:30") {
@@ -3251,10 +3398,10 @@
 
       const weeklyBox = (db.weeklyBoxes && db.weeklyBoxes[weekKey]) || { core: [], tasks: [], habits: [] };
       const weekGoals = [...(weeklyBox.core || []), ...(weeklyBox.tasks || []), ...(weeklyBox.habits || [])];
-      document.getElementById('prevBarWeeklyGoals').innerHTML = weekGoals.length === 0 ? '<div style="color:#64748b; font-size:0.8rem;">אין יעדים לשבוע זה</div>' : weekGoals.map(g => `<div class="preview-item-row"><span>${g.done ? '✔' : '▫'}</span><span>${escapeHtml(g.text)}</span></div>`).join('');
+      document.getElementById('prevBarWeeklyGoals').innerHTML = weekGoals.length === 0 ? '<div style="color:#64748b; font-size:0.8rem;">אין יעדים לשבוע זה</div>' : weekGoals.map((g, i) => `<div class="preview-item-row" onclick="togglePreviewItem('week', ${i})"><span>${g.done ? '✔' : '▫'}</span><span>${escapeHtml(g.text)}</span></div>`).join('');
 
       const dGoals = (db.dailyGoals && db.dailyGoals[dKey]) || [];
-      document.getElementById('prevBarDailyTasks').innerHTML = dGoals.length === 0 ? '<div style="color:#64748b; font-size:0.8rem;">אין מטלות ליום זה</div>' : dGoals.map(g => `<div class="preview-item-row"><span>${g.done ? '✔' : '▫'}</span><span>${escapeHtml(g.text)}</span></div>`).join('');
+      document.getElementById('prevBarDailyTasks').innerHTML = dGoals.length === 0 ? '<div style="color:#64748b; font-size:0.8rem;">אין מטלות ליום זה</div>' : dGoals.map((g, i) => `<div class="preview-item-row" onclick="togglePreviewItem('day', ${i})"><span>${g.done ? '✔' : '▫'}</span><span>${escapeHtml(g.text)}</span></div>`).join('');
       bar.style.display = 'flex';
     }
 
@@ -3796,6 +3943,7 @@
       let totalRewards = 0;
       (db.projects || []).forEach(p => { totalRewards += countCompletedAndStepsInProject(p).rewardsEarned; });
       badge.textContent = totalRewards;
+      renderGoalsDrawerList();
     }
 
     /* ===== 6. שנתית ===== */
@@ -3887,6 +4035,7 @@
     }
     function renderQuickTasks() {
       const list = document.getElementById('quickTasksList'), badge = document.getElementById('quickNotesBadge'), tasks = db.quickTasks || [];
+      if (activeView === 'home') renderHomeQuickTasks();
       const pending = tasks.filter(t => !t.done).length;
       badge.style.display = pending > 0 ? 'inline-block' : 'none'; badge.textContent = pending;
       list.innerHTML = tasks.length === 0 ? '<div style="color:#a8a29e; font-size:0.8rem; text-align:center;">אין משימות בפנקס.</div>' : tasks.map((t, idx) => `<div class="quick-task-item ${t.done ? 'done' : ''}"><div style="display:flex; align-items:center; gap:8px; flex:1; cursor:pointer;" onclick="db.quickTasks[${idx}].done=!db.quickTasks[${idx}].done; saveDB(); renderQuickTasks();"><input type="checkbox" ${t.done ? 'checked' : ''}><span>${escapeHtml(t.text)}</span></div><button onclick="db.quickTasks.splice(${idx},1); saveDB(); renderQuickTasks();" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button></div>`).join('');
@@ -3985,28 +4134,170 @@
     }
 
     /* ===== שמירה וסנכרון ===== */
+    /* ===== שמירה, גיבוי וסנכרון =====
+       הכלל: לא כותבים לענן לפני ששמענו מהשרת מה יש בו, ואף פעם לא דורסים תוכן בלי לשמור עותק. */
     var cloudReady = false, saveTimer = null, quotaWarned = false;
+    const SYNC_KEY = 'heb_sync_v1';
+    const CLOUD_LIMIT = 950000;
+    let cloudChoosing = false, cloudRemote = null, imagesWarned = false;
+    const sentStamps = new Set();
+    const cloneData = o => JSON.parse(JSON.stringify(o));
+
     function setSyncStatus(st, msg) {
       var el = document.getElementById('syncStatus'); if (!el) return;
-      var m = { ok: ['#22c55e', '●'], saving: ['#fbbf24', '●'], error: ['#ef4444', '⚠'] }[st];
-      el.style.color = m[0]; el.textContent = m[1]; el.title = msg || '';
+      var m = { ok: ['#22c55e', '●', 'מסונכרן'], saving: ['#fbbf24', '●', 'שומר...'], error: ['#ef4444', '⚠', 'לא סונכרן, נשמר במכשיר'] }[st];
+      el.style.color = m[0]; el.textContent = m[1]; el.title = msg || m[2];
     }
-    function backupSnapshot() { try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: Date.now(), data: db })); } catch (e) { } }
+
+    /* כמה תוכן אישי יש (ברירות המחדל לא נספרות) */
+    function countContent(d) {
+      if (!d) return 0;
+      const len = v => Array.isArray(v) ? v.length : Object.keys(v || {}).length;
+      const sum = (o, f) => Object.values(o || {}).reduce((t, v) => t + f(v), 0);
+      const defaults = new Set(defaultCreationsList.flatMap(c => c.items));
+      return sum(d.entries, len) + sum(d.schedules, len) + sum(d.dailyGoals, len) + sum(d.weeklyTimelineEvents, len) + sum(d.dailyReflections, () => 1)
+        + sum(d.weeklyBoxes, w => len(w.core) + len(w.tasks) + len(w.habits))
+        + len(d.semesterExams) + len(d.fitnessTracker) + len(d.quickTasks) + len(d.stickyNotes) + len(d.yearlyGoals) + len(d.cookingRecipes)
+        + (d.topicDocs || []).reduce((t, x) => t + len(x.notes), 0)
+        + (d.projects || []).reduce((t, p) => t + len(p.tasks) + len(p.steps) + (p.done ? 1 : 0) + (p.goalId ? 0 : 1), 0)
+        + (d.creationsList || []).flatMap(c => c.items || []).filter(i => !defaults.has(i)).length
+        + (d.notesCredo ? 1 : 0);
+    }
+
+    /* שני מקומות גיבוי: האחרון, והמלא ביותר. כך גיבוי דל לא דורס גיבוי טוב */
+    function backupSnapshot(data) {
+      data = data || db;
+      if (!countContent(data)) return;
+      try {
+        const old = safeParse(localStorage.getItem(BACKUP_KEY));
+        if (old && old.data && countContent(old.data) > countContent(data)) localStorage.setItem(BACKUP_KEY + '_full', JSON.stringify(old));
+        localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: Date.now(), data }));
+      } catch (e) { }
+    }
     function restoreLastBackup() {
       var raw = safeParse(localStorage.getItem(BACKUP_KEY));
       if (!raw || !raw.data) return showCustomAlert('אין גיבוי', 'לא נמצא גיבוי קודם.', 'ℹ️');
       showCustomConfirm('שחזור גיבוי', `לשחזר מ-${new Date(raw.at).toLocaleString('he-IL')}?`, () => { backupSnapshot(); db = raw.data; normalizeDb(); saveDB(); renderAll(); });
     }
-    function saveDB() {
-      db._updatedAt = Date.now();
+
+    function persistLocal() {
       try { localStorage.setItem(MAIN_KEY, JSON.stringify(db)); }
       catch (e) { if (!quotaWarned) { quotaWarned = true; showCustomAlert('האחסון מלא', 'הורד גיבוי עכשיו.', '⚠️'); } }
+    }
+    function saveDB() {
+      db._updatedAt = Math.max(Date.now(), (db._updatedAt || 0) + 1);
+      persistLocal();
       clearTimeout(saveTimer); saveTimer = setTimeout(syncStateToCloud, 800);
     }
+
+    const lastSync = () => (safeParse(localStorage.getItem(SYNC_KEY)) || {})[currentUser.uid];
+    function markSynced(at) {
+      const all = safeParse(localStorage.getItem(SYNC_KEY)) || {};
+      all[currentUser.uid] = at;
+      try { localStorage.setItem(SYNC_KEY, JSON.stringify(all)); } catch (e) { }
+    }
+    /* חתימה להשוואת תוכן, בלי חותמות זמן ושדות טכניים */
+    function contentSignature(v) {
+      const skip = ['_updatedAt', 'parshiotCache', '_goalsMerged', '_stepsResetV3', '_stripped', 'img', 'imageData'];
+      if (Array.isArray(v)) return '[' + v.map(contentSignature).join(',') + ']';
+      if (v && typeof v === 'object') return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined && !skip.includes(k)).map(k => k + ':' + contentSignature(v[k])).join(',') + '}';
+      return JSON.stringify(v == null ? null : v);
+    }
+    const withImages = d => [...Object.values(d.entries || {}).flat(), ...(d.cookingRecipes || [])];
+    /* יומן גדול מדי למסמך בענן: הטקסט מסתנכרן והתמונות נשארות במכשיר */
+    function cloudCopy() {
+      const data = cloneData(db);
+      delete data._stripped;
+      if (new Blob([JSON.stringify(data)]).size > CLOUD_LIMIT) {
+        data._stripped = [];
+        for (const it of withImages(data)) if (it.img) { data._stripped.push(it.id); it.img = null; }
+      }
+      return data;
+    }
+
     function syncStateToCloud() {
-      if (!(isCloudConfigured && currentUser && firestoreDb && cloudReady)) return Promise.resolve(false);
+      if (!(isCloudConfigured && currentUser && firestoreDb && cloudReady && !cloudChoosing)) return Promise.resolve(false);
       setSyncStatus('saving');
-      return firestoreDb.collection('users').doc(currentUser.uid).set({ journalData: JSON.parse(JSON.stringify(db)), lastUpdated: firebase.firestore.FieldValue.serverTimestamp(), userEmail: currentUser.email || '' }).then(() => { setSyncStatus('ok'); return true; }).catch(() => { setSyncStatus('error'); return false; });
+      const data = cloudCopy(), at = data._updatedAt || 0;
+      if (data._stripped && data._stripped.length && !imagesWarned) {
+        imagesWarned = true;
+        showCustomAlert('התמונות גדולות מדי לענן', 'הטקסט ממשיך להסתנכרן. התמונות נשמרות רק במכשיר הזה, כדאי להוריד קובץ גיבוי.', '🖼️');
+      }
+      sentStamps.add(at);
+      return firestoreDb.collection('users').doc(currentUser.uid)
+        .set({ journalData: data, lastUpdated: firebase.firestore.FieldValue.serverTimestamp(), userEmail: currentUser.email || '' })
+        .then(() => { markSynced(at); setSyncStatus('ok'); return true; })
+        .catch(e => { console.warn(e); setSyncStatus('error'); return false; });
+    }
+
+    function adoptCloud(remote) {
+      backupSnapshot();
+      const local = new Map(withImages(db).filter(i => i.img).map(i => [i.id, i.img]));
+      for (const it of withImages(remote)) if ((remote._stripped || []).includes(it.id) && local.has(it.id)) it.img = local.get(it.id);
+      delete remote._stripped;
+      db = remote; normalizeDb();
+      persistLocal(); markSynced(db._updatedAt || 0); setSyncStatus('ok'); renderAll();
+    }
+
+    /* מנרמלים את גרסת הענן כמו את המקומית, כדי להשוות תפוחים לתפוחים */
+    function normalizedCopy(data) {
+      const keep = db; db = cloneData(data);
+      try { normalizeDb(); return db; } finally { db = keep; }
+    }
+
+    function onCloudSnapshot(doc) {
+      /* לא מחליטים לפי זיכרון מקומי של Firebase, רק לפי תשובה מהשרת */
+      if (doc.metadata && (doc.metadata.fromCache || doc.metadata.hasPendingWrites)) return;
+      const raw = doc.exists ? doc.data().journalData : null;
+      if (!raw) { cloudReady = true; syncStateToCloud(); return; }
+      const remote = normalizedCopy(raw);
+      if (cloudChoosing) { cloudRemote = remote; return; }
+      cloudReady = true;
+      const at = remote._updatedAt || 0, mine = lastSync(), local = db._updatedAt || 0;
+      if (sentStamps.has(at)) { markSynced(at); setSyncStatus('ok'); return; }
+      if (mine !== undefined && at === mine) { if (local !== mine) syncStateToCloud(); else setSyncStatus('ok'); return; }
+      if (contentSignature(remote) === contentSignature(db)) { db._updatedAt = at; persistLocal(); markSynced(at); setSyncStatus('ok'); return; }
+      if (!countContent(db)) return adoptCloud(remote);
+      if (!countContent(remote)) { syncStateToCloud(); return; }
+      if (mine === undefined || local !== mine) { askWhichData(remote); return; }
+      adoptCloud(remote);
+    }
+
+    function askWhichData(remote) {
+      cloudChoosing = true; cloudRemote = remote; setSyncStatus('saving', 'מחכה לבחירה');
+      const when = d => d._updatedAt && d._updatedAt < 4102444800000 ? new Date(d._updatedAt).toLocaleString('he-IL') : 'לא ידוע';
+      document.getElementById('syncChoiceInfo').innerHTML =
+        `<div class="sync-choice-row">☁️ בענן: ${countContent(remote)} פריטים, עודכן ${when(remote)}</div>
+         <div class="sync-choice-row">📱 כאן: ${countContent(db)} פריטים, עודכן ${when(db)}</div>`;
+      document.getElementById('syncChoice').style.display = 'flex';
+    }
+    function chooseData(useCloud) {
+      document.getElementById('syncChoice').style.display = 'none';
+      cloudChoosing = false;
+      if (useCloud) return adoptCloud(cloudRemote);
+      backupSnapshot(cloudRemote);
+      try { localStorage.setItem(BACKUP_KEY + '_cloud', JSON.stringify({ at: Date.now(), data: cloudRemote })); } catch (e) { }
+      saveDB();
+    }
+
+    function initAuthListener() {
+      if (!isCloudConfigured || !auth) return;
+      auth.onAuthStateChanged(user => {
+        currentUser = user; cloudReady = false; cloudChoosing = false;
+        document.getElementById('syncChoice').style.display = 'none';
+        const container = document.getElementById('authContainer');
+        if (user) {
+          const name = user.displayName || user.email.split('@')[0];
+          const photo = user.photoURL || 'https://cdn-icons-png.flaticon.com/512/847/847969.png';
+          container.innerHTML = `<div class="user-badge"><img src="${photo}" alt=""><span>${escapeHtml(name)}</span><span id="syncStatus" style="color:#fbbf24;">●</span><button onclick="handleLogout()" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.75rem;">יציאה</button></div>`;
+        } else container.innerHTML = `<button class="btn-google" onclick="openAuthModal()">👤 כניסה</button>`;
+        if (cloudSyncUnsubscribe) { cloudSyncUnsubscribe(); cloudSyncUnsubscribe = null; }
+        if (user) {
+          cloudSyncUnsubscribe = firestoreDb.collection('users').doc(user.uid)
+            .onSnapshot({ includeMetadataChanges: true }, onCloudSnapshot, e => { console.warn(e); cloudReady = false; setSyncStatus('error'); });
+        }
+      });
+      window.addEventListener('online', syncStateToCloud);
     }
 
     function openAuthModal() { document.getElementById('authModal').style.display = 'flex'; }
@@ -4020,30 +4311,6 @@
     }
     async function handleForgotPassword() { const email = document.getElementById('authEmailInput').value.trim(); if (!email) return; await auth.sendPasswordResetEmail(email); showCustomAlert("נשלח", `קישור לאיפוס נשלח ל-${email}`, "✉️"); }
     function handleLogout() { if (auth) auth.signOut().then(() => location.reload()); }
-
-    function initAuthListener() {
-      if (!isCloudConfigured || !auth) return;
-      auth.onAuthStateChanged(user => {
-        currentUser = user; cloudReady = false;
-        const container = document.getElementById('authContainer');
-        if (user) {
-          const name = user.displayName || user.email.split('@')[0];
-          const photo = user.photoURL || 'https://cdn-icons-png.flaticon.com/512/847/847969.png';
-          container.innerHTML = `<div class="user-badge"><img src="${photo}"><span>${escapeHtml(name)}</span><span id="syncStatus" style="color:#22c55e;">●</span><button onclick="handleLogout()" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.75rem;">יציאה</button></div>`;
-        } else container.innerHTML = `<button class="btn-google" onclick="openAuthModal()">👤 כניסה</button>`;
-        if (cloudSyncUnsubscribe) { cloudSyncUnsubscribe(); cloudSyncUnsubscribe = null; }
-        if (user) {
-          cloudSyncUnsubscribe = firestoreDb.collection('users').doc(user.uid).onSnapshot(doc => {
-            if (doc.metadata && doc.metadata.hasPendingWrites) return;
-            cloudReady = true;
-            if (doc.exists && doc.data().journalData && ((doc.data().journalData._updatedAt || 0) > (db._updatedAt || 0))) {
-              backupSnapshot(); db = doc.data().journalData; normalizeDb();
-              localStorage.setItem(MAIN_KEY, JSON.stringify(db)); renderAll();
-            } else syncStateToCloud();
-          });
-        }
-      });
-    }
 
     function copyBackupToDocs() { navigator.clipboard.writeText(JSON.stringify(db)).then(() => showCustomAlert("הועתק", "קוד הגיבוי הועתק ללוח.", "📋")); }
     async function saveToFixedFile() {
@@ -4078,6 +4345,10 @@
     function sendToPhone() {
       const now = new Date(), dk = formatDateKey(now), L = [`📅 ${now.toLocaleDateString('he-IL')}`];
       (db.dailyGoals[dk] || []).filter(t => !t.done).forEach(t => L.push(`☐ ${t.text}`));
+      const open = (db.quickTasks || []).filter(t => !t.done);
+      if (open.length) L.push('', '📝 פנקס', ...open.map(t => `☐ ${t.text}`));
+      const pinned = (db.stickyNotes || []).filter(n => n.pinned);
+      if (pinned.length) L.push('', '📌 פתקים', ...pinned.map(n => `• ${[n.title, n.text].filter(Boolean).join(': ')}`));
       const txt = L.join('\n');
       if (navigator.share) navigator.share({ title: 'מטלות להיום', text: txt }).catch(() => { });
       else navigator.clipboard.writeText(txt).then(() => showCustomAlert('הועתק', 'הרשימה הועתקה.', '📲'));
@@ -4085,6 +4356,10 @@
     function exportGoogleCalendarICS() {
       let ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hebrew Life Journal//HE"];
       Object.keys(db.entries || {}).forEach(dKey => db.entries[dKey].forEach(e => ics.push("BEGIN:VEVENT", `SUMMARY:${e.title}`, `DTSTART;VALUE=DATE:${dKey.replace(/-/g, '')}`, "END:VEVENT")));
+      Object.keys(db.weeklyTimelineEvents || {}).forEach(dKey => db.weeklyTimelineEvents[dKey].forEach(e => {
+        const at = t => dKey.replace(/-/g, '') + 'T' + String(t || '09:00').split(':').map(x => x.padStart(2, '0')).join('') + '00';
+        ics.push("BEGIN:VEVENT", `SUMMARY:${e.title}${e.detail ? ' - ' + e.detail : ''}`, `DTSTART:${at(e.startTime)}`, `DTEND:${at(e.endTime)}`, "END:VEVENT");
+      }));
       ics.push("END:VCALENDAR");
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics.join("\r\n")], { type: 'text/calendar' })); a.download = `יומן_${formatDateKey(new Date())}.ics`; a.click();
     }
@@ -4099,6 +4374,96 @@
       });
       H.push('</body></html>');
       const w = window.open('', '_blank'); w.document.write(H.join('')); w.document.close(); setTimeout(() => w.print(), 350);
+    }
+
+    /* ===== תוספות סידור ===== */
+    function lastKislevDay(date) {
+      const d = new Date(date);
+      d.setDate(d.getDate() - getHebrewDayNumber(d));
+      return getHebrewDayNumber(d);
+    }
+    function getHebrewDayNumber(date) {
+      return parseInt(new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric' }).format(date), 10);
+    }
+
+    /* גוללים רק את רשימת השעות (לא את הדף), כך שהשעה הנוכחית ליד ראש החלון */
+    function scrollToHour(list, row) {
+      if (!row) { list.scrollTop = 0; return; }
+      const prev = row.previousElementSibling || row;
+      list.scrollTop += prev.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    }
+
+    /* אירועים מהלוח השבועי בתוך התצוגה היומית */
+    function appendHourEvents(row, dateKey, h) {
+      const evs = (db.weeklyTimelineEvents && db.weeklyTimelineEvents[dateKey]) || [];
+      const here = evs.map((ev, i) => ({ ev, i, sh: Math.max(5, parseInt(ev.startTime || '9', 10)) })).filter(x => x.sh === h);
+      if (!here.length) return;
+      const track = document.createElement('div');
+      track.className = 'hour-inline-slots-track';
+      here.forEach(({ ev, i }) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'inline-mid-pill day-event-pill';
+        pill.style.borderRightColor = ev.color || '#38bdf8';
+        pill.style.background = hexToRgba(ev.color || '#38bdf8', 0.3);
+        pill.innerHTML = `<span><strong>${escapeHtml(ev.title)}</strong>${ev.detail ? ' • ' + escapeHtml(ev.detail) : ''}</span><bdi dir="ltr">${escapeHtml(ev.startTime)}-${escapeHtml(ev.endTime)}</bdi>`;
+        pill.onclick = () => openEditTimelineEventModal(dateKey, i);
+        track.appendChild(pill);
+      });
+      row.appendChild(track);
+    }
+
+    function renderHomeQuickTasks() {
+      const box = document.getElementById('homeQuickTasksBox');
+      if (!box) return;
+      const open = (db.quickTasks || []).map((t, i) => ({ t, i })).filter(x => !x.t.done);
+      box.innerHTML = !open.length ? '' : `<div class="home-pad-title">📝 מהפנקס (${open.length})</div>
+        <div class="home-pad-list">${open.map(({ t, i }) => `<label class="home-item-row home-pad-row"><input type="checkbox" onchange="db.quickTasks[${i}].done=true; saveDB(); renderQuickTasks();"><span>${escapeHtml(t.text)}</span></label>`).join('')}</div>`;
+    }
+
+    function renderGoalsDrawerList() {
+      const box = document.getElementById('semGoalsListContainer');
+      if (!box) return;
+      const goals = (db.projects || []).map((p, i) => ({ p, i })).filter(x => x.p.goalId || x.p.topicId === 'ptopic_courses');
+      if (!goals.length) { box.innerHTML = '<div style="color:#a1a1aa; font-size:0.85rem; text-align:center; padding:14px;">אין יעדים עדיין. הוסף כרטיסייה בלשונית פרויקטים.</div>'; return; }
+      box.innerHTML = goals.map(({ p, i }) => {
+        const tasks = (p.tasks || []).filter(t => !t.hiddenFuture), done = tasks.filter(t => t.done).length;
+        const pct = p.done ? 100 : (tasks.length ? Math.round(done / tasks.length * 100) : 0);
+        const color = p.color || '#f97316';
+        return `<div class="drawer-goal ${p.done ? 'done' : ''}" style="border-right-color:${escapeHtml(color)};">
+          <div class="drawer-goal-top">
+            <label><input type="checkbox" ${p.done ? 'checked' : ''} onchange="toggleProjectDone(${i})"><span>${escapeHtml(p.title)}</span></label>
+            <button class="btn-tool" onclick="openStepsModal(${i})">+ צעד</button>
+          </div>
+          <div class="project-progress-wrap"><div class="project-progress-fill" style="width:${pct}%; background:${escapeHtml(color)};"></div></div>
+          <small>${(p.steps || []).length} צעדים${tasks.length ? ` • ${done} מתוך ${tasks.length} משימות` : ''}</small>
+        </div>`;
+      }).join('');
+    }
+
+    /* הוספת מטלה או יעד שבועי ישירות מהלוח החודשי */
+    function addPreviewItem(kind) {
+      const inp = document.getElementById(kind === 'week' ? 'prevWeekInput' : 'prevDayInput');
+      const text = inp.value.trim();
+      if (!text || !selectedPreviewDate) return;
+      if (kind === 'week') {
+        const k = getWeekKey(selectedPreviewDate);
+        const boxObj = db.weeklyBoxes[k] || (db.weeklyBoxes[k] = { core: [], tasks: [], habits: [] });
+        (boxObj.tasks || (boxObj.tasks = [])).push({ text, done: false });
+      } else {
+        const k = formatDateKey(selectedPreviewDate);
+        (db.dailyGoals[k] || (db.dailyGoals[k] = [])).push({ text, done: false });
+      }
+      inp.value = ''; saveDB(); updateMonthPreviewBar(selectedPreviewDate);
+    }
+    function togglePreviewItem(kind, idx) {
+      if (!selectedPreviewDate) return;
+      let item;
+      if (kind === 'week') {
+        const b = db.weeklyBoxes[getWeekKey(selectedPreviewDate)] || {};
+        item = [...(b.core || []), ...(b.tasks || []), ...(b.habits || [])][idx];
+      } else item = (db.dailyGoals[formatDateKey(selectedPreviewDate)] || [])[idx];
+      if (item) { item.done = !item.done; saveDB(); updateMonthPreviewBar(selectedPreviewDate); }
     }
 
     function init() {
